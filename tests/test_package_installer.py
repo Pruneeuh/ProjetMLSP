@@ -25,8 +25,52 @@ notebook_spec.loader.exec_module(notebook_installer)
 
 
 class PackageInstallerTests(unittest.TestCase):
+    def test_entropy_notebook_reuses_fusion_and_runs_shap_without_installing(self):
+        notebook = json.loads(path.with_name("_pipeline_entropies_notebook.ipynb").read_text(encoding="utf-8"))
+        setup = "".join(notebook["cells"][1]["source"])
+        pipeline = "".join(notebook["cells"][5]["source"])
+        commands = []
+
+        class FakeProcess:
+            stdout = []
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def wait(self):
+                return 0
+
+        def launch(command, **kwargs):
+            commands.append(command)
+            return FakeProcess()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("requirement.txt", "00_pipeline.py", "00_notebook_install.py"):
+                (root / name).touch()
+            fusion = root / "sorties" / "04_fusion" / "20261128_202458_943083"
+            fusion.mkdir(parents=True)
+            with patch.object(Path, "cwd", return_value=root), \
+                 patch.object(subprocess, "Popen", side_effect=launch):
+                scope = {}
+                exec(setup, scope)
+                with self.assertRaisesRegex(FileNotFoundError, "partition_sujets.csv"):
+                    exec(pipeline, scope)
+                self.assertEqual(commands, [])
+                for name in ("fusion.json", "partition_sujets.csv", "fenetres_communes.csv",
+                             "fenetres_depression.csv", "fenetres_schizophrenie.csv", "fenetres_anxiete.csv"):
+                    (fusion / name).touch()
+                exec(pipeline, scope)
+        self.assertEqual(len(commands), 1)
+        self.assertEqual(Path(commands[0][2]).name, "00_pipeline.py")
+        self.assertEqual(commands[0][3:9], ["--etapes", "5", "6", "9", "10", "--entropies-seules"])
+        self.assertEqual(commands[0][9:], ["--fusion", str(fusion)])
+
     def test_notebook_can_run_pipeline_after_kernel_restart_without_reinstalling(self):
-        notebook = json.loads(path.with_name("00_pipeline_notebook.ipynb").read_text(encoding="utf-8"))
+        notebook = json.loads(path.with_name("_pipeline_notebook.ipynb").read_text(encoding="utf-8"))
         first = "".join(notebook["cells"][1]["source"])
         pipeline = "".join(notebook["cells"][5]["source"])
         commands = []

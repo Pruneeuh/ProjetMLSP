@@ -62,7 +62,7 @@ python -m ipykernel install --user --name projetmlsp-valeria \
 ```
 
 Démarrer Jupyter avec les modules chargés et sélectionner ce noyau. Le notebook
-`00_pipeline_notebook.ipynb` installe les dépendances pour le noyau sélectionné, vérifie
+`_pipeline_notebook.ipynb` installe les dépendances pour le noyau sélectionné, vérifie
 `pip check`, puis lance le pipeline. Après installation, redémarrer le noyau, relancer la
 première cellule et passer directement à la cellule du pipeline. Régler le chemin du dépôt
 dans la première cellule si nécessaire.
@@ -122,6 +122,8 @@ même partition par participant. Les références d'amplitude restent des modèl
 Les recherches automatiques des résultats les plus récents peuvent ensuite choisir ces
 nouveaux dossiers ; préciser les chemins pour sélectionner une autre analyse. Modifier le
 code peut rendre incompatibles les anciens checkpoints 05/06.
+Le notebook `_pipeline_entropies_notebook.ipynb` propose le même lancement sur Valeria ;
+vérifier le chemin de fusion dans sa première cellule. L'installation y est facultative.
 
 ### 01 — Chargement et doublons
 
