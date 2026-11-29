@@ -8,4 +8,12 @@ outputs/window_*.csv
 __pycache__/
 outputs/*_extra_features.csv
 outputs/extra_features.log
-sorties/
+sorties/*
+!sorties/03_extraction/
+!sorties/04_fusion/
+!sorties/05_binaire/
+!sorties/06_multiclasse/
+!sorties/07_reseaux_neurones/
+!sorties/08_statistiques/
+!sorties/09_interpretabilite/
+!sorties/10_synthese/
