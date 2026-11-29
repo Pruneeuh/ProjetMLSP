@@ -17,3 +17,4 @@ sorties/*
 !sorties/08_statistiques/
 !sorties/09_interpretabilite/
 !sorties/10_synthese/
+sorties/03_extraction/**/*.npz

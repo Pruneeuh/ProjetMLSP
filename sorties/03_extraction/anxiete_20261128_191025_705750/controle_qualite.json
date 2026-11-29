@@ -1,0 +1,51 @@
+{
+  "portee": "Prétraitement individuel ; qualité descriptive sans exclusion automatique.",
+  "pretraitement": {
+    "bandpass": [
+      0.5,
+      45.0
+    ],
+    "fs_cible": 128,
+    "notch": null
+  },
+  "bases": [
+    "depression",
+    "schizophrenie",
+    "anxiete"
+  ],
+  "n_alertes": 277,
+  "figures": [
+    "psd_par_base.png",
+    "amplitude_par_base.png",
+    "durees.png",
+    "puissances_relatives.png"
+  ],
+  "confusions_signalees": [
+    {
+      "base": "depression",
+      "variable": "n_canaux_origine",
+      "auc_trouble": 0.10983397190293745,
+      "moyenne_temoins": 21.62962962962963,
+      "moyenne_trouble": 20.06896551724138,
+      "valeurs_distinctes": 2
+    }
+  ],
+  "arguments": {
+    "bases": [],
+    "donnees": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/01_donnees",
+    "sortie": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/02_controle_qualite/20261128_155750_384944",
+    "notch": null,
+    "seuil_plat": 0.5,
+    "seuil_sature": 200.0,
+    "part_saturee": 0.01,
+    "seuil_secteur": 10.0,
+    "seuil_confusion": 0.75
+  },
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scipy": "1.18.1+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "matplotlib": "3.11.1+computecanada"
+  }
+}
