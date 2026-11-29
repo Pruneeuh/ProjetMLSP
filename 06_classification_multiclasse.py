@@ -382,7 +382,7 @@ def plot_site_controls(site_summary, out):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fusion", type=Path, default=None, help="Dossier de 04_fusion (défaut : le plus récent).")
-    p.add_argument("--caracteristiques", choices=["classiques", "etendues", "etendues_puissances"],
+    p.add_argument("--caracteristiques", choices=["classiques", "etendues", "entropies", "etendues_puissances"],
                    default="etendues_puissances",
                    help="Jeu de variables (défaut : entropies étendues, multiéchelles et puissances de 04).")
     p.add_argument("--harmonisations", nargs="+", choices=eh.HARMONISATIONS, default=eh.HARMONISATIONS)
@@ -415,7 +415,10 @@ def main():
     p.add_argument("--sans-permutations", action="store_true")
     p.add_argument("--sans-lodo", action="store_true")
     p.add_argument("--reprendre", action="store_true", help="Réutiliser les calculs terminés compatibles.")
+    p.add_argument("--sortie-entropies", action="store_true", help="Identifier le dossier de sortie comme entropies seules.")
     args = p.parse_args()
+    if args.sortie_entropies and args.caracteristiques != "entropies":
+        p.error("--sortie-entropies exige --caracteristiques entropies.")
     if (args.plis < 2 or args.repetitions < 1 or args.permutations < 0
             or (args.plis_internes is not None and args.plis_internes < 2)
             or (args.tirages_tuning is not None and args.tirages_tuning < 1)):
@@ -465,7 +468,7 @@ def main():
                    harmonisation="aucune"),
               dict(modele="reference_amplitude", caracteristiques="amplitude", kind="regression_logistique",
                    harmonisation="aucune")]
-    out = nouveau_dossier("multiclasse")
+    out = nouveau_dossier("multiclasse", suffixe="entropies" if args.sortie_entropies else "")
     figures, site_summary, perm, lodo_summary = [], None, None, None
     tuning = []
     try:

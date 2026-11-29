@@ -13,9 +13,11 @@ import pandas as pd
 
 import eeg_gpu_entropies
 import eeg_reprise
+import eeg_utils
 from eeg_modeles_sauvegardes import ecrire_manifeste, empreintes_fusion
 from eeg_config import BANDS, BASES, MEASURES, MESURES_ETENDUES, MULTIECHELLE, PUISSANCES
 from eeg_donnees import agreger, agreger_multiechelle, charger_extraction
+from eeg_fenetres import charger_fenetres
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -257,6 +259,57 @@ class ExtendedFeatureTests(unittest.TestCase):
         self.assertEqual(result.exception.code, 0)
         self.assertEqual(len(commands), 3)
         self.assertTrue(all("--rapids" not in command for command in commands))
+
+    def test_entropy_pipeline_routes_fusion_models_and_shap_to_distinct_outputs(self):
+        commands = []
+
+        class FakeProcess:
+            def __init__(self, cmd):
+                step = Path(cmd[1]).name[:2]
+                self.stdout = [f"SORTIE : {Path(cmd[1]).parent / (step + '_entropies')}\n"]
+
+            def wait(self):
+                return 0
+
+        def launch(cmd, **kwargs):
+            commands.append(cmd)
+            return FakeProcess(cmd)
+
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(pipeline, "SCRIPT_DIR", Path(tmp)), \
+             patch.object(pipeline.subprocess, "Popen", side_effect=launch), \
+             patch.object(sys, "argv", ["00_pipeline.py", "--etapes", "5", "6", "9", "10",
+                                        "--entropies-seules", "--fusion", "saved_fusion"]), \
+             self.assertRaises(SystemExit) as result:
+            pipeline.main()
+        self.assertEqual(result.exception.code, 0)
+        by_step = {Path(cmd[1]).name[:2]: cmd for cmd in commands}
+        self.assertEqual(list(by_step), ["05", "06", "09", "10"])
+        for step in ("05", "06", "09"):
+            cmd = by_step[step]
+            self.assertEqual(cmd[cmd.index("--caracteristiques") + 1], "entropies")
+            self.assertEqual(cmd[cmd.index("--fusion") + 1], "saved_fusion")
+            self.assertIn("--sortie-entropies", cmd)
+        self.assertIn("--shap", by_step["09"])
+        self.assertIn("--sortie-entropies", by_step["10"])
+        for step, option in (("05", "--binaire"), ("06", "--multiclasse")):
+            self.assertTrue(by_step["09"][by_step["09"].index(option) + 1].endswith(step + "_entropies"))
+        for step, option in (("05", "--binaire"), ("06", "--multiclasse"), ("09", "--interpretabilite")):
+            self.assertTrue(by_step["10"][by_step["10"].index(option) + 1].endswith(step + "_entropies"))
+
+    def test_entropy_output_does_not_replace_existing_run(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(eeg_utils, "horodatage", return_value="20261128_123456_000000"):
+            original = eeg_utils.nouveau_dossier("binaire", racine=tmp)
+            (original / "result.csv").write_text("original", encoding="utf-8")
+            entropy = eeg_utils.nouveau_dossier("binaire", racine=tmp, suffixe="entropies")
+            self.assertEqual(entropy.name, "20261128_123456_000000_entropies")
+            self.assertEqual((original / "result.csv").read_text(encoding="utf-8"), "original")
+
+    def test_entropy_interpretation_requires_matching_model_runs(self):
+        with patch.object(sys, "argv", ["00_pipeline.py", "--etapes", "9", "--entropies-seules"]), \
+             self.assertRaises(SystemExit) as result:
+            pipeline.main()
+        self.assertNotEqual(result.exception.code, 0)
 
     def test_pipeline_recalculer_disables_model_resume(self):
         commands = []
@@ -629,7 +682,8 @@ class ExtendedFeatureTests(unittest.TestCase):
             self.assertTrue((resumed_interpretation / "importance_groupes.csv").is_file())
 
             binary_folds, multiclass_folds = [], []
-            for feature_set, count in (("classiques", 100), ("etendues", 240), ("etendues_puissances", 280)):
+            for feature_set, count in (("classiques", 100), ("etendues", 240), ("entropies", 220),
+                                       ("etendues_puissances", 280)):
                 bout = root / f"binary_{feature_set}"
                 bout.mkdir()
                 selection = [] if feature_set == "etendues_puissances" else ["--caracteristiques", feature_set]
@@ -641,6 +695,12 @@ class ExtendedFeatureTests(unittest.TestCase):
                      patch.object(binary, "tune_and_fit", wraps=binary.tune_and_fit) as tune:
                     binary.main()
                 depression_windows = pd.read_csv(fused / "fenetres_depression.csv")
+                if feature_set == "entropies":
+                    entropy, _, _, _, _ = charger_fenetres(fused, "depression", "entropies")
+                    combined, _, _, _, _ = charger_fenetres(fused, "depression", "etendues_puissances")
+                    expected = [c for c in combined if c.rsplit("|", 1)[-1] not in {"LZC", "LogPower", "RelPower"}]
+                    self.assertEqual(list(entropy.columns), expected)
+                    pd.testing.assert_frame_equal(entropy, combined[expected])
                 first_feature = f"F7|{BANDS[0]}|{MEASURES[0]}"
                 expected_train = set(depression_windows.loc[depression_windows.partition.eq("train"), first_feature])
                 actual_train = set(tune.call_args_list[0][0][1][:, 0])
@@ -680,6 +740,19 @@ class ExtendedFeatureTests(unittest.TestCase):
                                         .set_index("subject_id")["pli"].sort_index())
                 params = json.loads((mout / "controle_multiclasse.json").read_text(encoding="utf-8"))
                 self.assertEqual(params["arguments"]["caracteristiques"], feature_set)
+                if feature_set == "entropies":
+                    iout = root / "interpretation_entropies"
+                    iout.mkdir()
+                    argv = ["09", "--binaire", str(bout), "--multiclasse", str(mout),
+                            "--fusion", str(fused), "--taches", "binaire_depression", "multiclasse",
+                            "--caracteristiques", "entropies", "--sortie-entropies",
+                            "--tirages", "1", "--shap", "--shap-fond", "4", "--cpu"]
+                    with patch.object(sys, "argv", argv), \
+                         patch.object(interpretation, "nouveau_dossier", return_value=iout):
+                        interpretation.main()
+                    variables = pd.read_csv(iout / "shap_valeurs.csv")["variable"]
+                    self.assertFalse(variables.str.contains(r"\|(LZC|LogPower|RelPower)$").any())
+                    self.assertTrue(variables.str.contains(r"\|RCMSE_01$").any())
                 if feature_set == "etendues_puissances":
                     iout = root / "interpretation"
                     iout.mkdir()

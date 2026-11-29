@@ -120,6 +120,7 @@ def main():
     profond.add_argument("--profond", type=Path, default=None)
     profond.add_argument("--sans-profond", action="store_true", help="Ne pas inclure les résultats de l'étape 07.")
     p.add_argument("--interpretabilite", type=Path, default=None)
+    p.add_argument("--sortie-entropies", action="store_true", help="Identifier le dossier de sortie comme entropies seules.")
     p.add_argument("--bootstrap", type=int, default=1000)
     p.add_argument("--graine", type=int, default=GRAINE)
     p.add_argument("--reference", default="regression_logistique", help="Modèle de comparaison.")
@@ -147,7 +148,7 @@ def main():
         frames.append(df)
     if not frames:
         p.exit(1, "Aucun fichier de prédictions trouvé.\n")
-    out = nouveau_dossier("synthese")
+    out = nouveau_dossier("synthese", suffixe="entropies" if args.sortie_entropies else "")
     notes = ["Les résultats test 80/20 portent sur les mêmes sujets test pour toutes les répétitions ; "
              "la sélection du meilleur modèle sur ce test rend sa performance optimiste."]
     if dossiers["binaire"] is not None:

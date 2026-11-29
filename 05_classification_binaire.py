@@ -22,7 +22,7 @@ fenêtres test sont moyennées par sujet. Les répétitions utilisent le même t
 Recherche aléatoire en plis groupés sur train seulement (sauf référence majoritaire).
 Les ablations et permutations utilisent une validation croisée sur train seulement.
 --sans-tuning désactive la recherche ; --profil-tuning quick permet un essai rapide.
---caracteristiques : classiques, etendues, ou etendues_puissances (défaut).
+--caracteristiques : classiques, etendues, entropies, ou etendues_puissances (défaut).
 Les jeux étendus exigent les caractéristiques correspondantes dans l'extraction 03.
 
 Usage :
@@ -242,7 +242,7 @@ def main():
     p.add_argument("--canaux-origine", type=int, default=None,
                    help="Dépression : garder les fichiers d'origine à ce nombre de canaux (20 ou 22).")
     p.add_argument("--modeles", nargs="+", choices=MODELES, default=DEFAUT)
-    p.add_argument("--caracteristiques", choices=["classiques", "etendues", "etendues_puissances"],
+    p.add_argument("--caracteristiques", choices=["classiques", "etendues", "entropies", "etendues_puissances"],
                    default="etendues_puissances",
                    help="Jeu de variables (défaut : entropies étendues, multiéchelles et puissances).")
     p.add_argument("--sans-reference-amplitude", action="store_true")
@@ -262,9 +262,12 @@ def main():
     calcul.add_argument("--rapids", action="store_true", help="Essayer RAPIDS pour les modèles compatibles.")
     p.add_argument("--ablation", action="store_true", help="Contribution de chaque mesure et de chaque bande.")
     p.add_argument("--reprendre", action="store_true", help="Réutiliser les calculs terminés compatibles.")
+    p.add_argument("--sortie-entropies", action="store_true", help="Identifier le dossier de sortie comme entropies seules.")
     p.add_argument("--permutations", type=int, default=0)
     p.add_argument("--permutation-modeles", nargs="+", choices=MODELES, default=["regression_logistique"])
     args = p.parse_args()
+    if args.sortie_entropies and args.caracteristiques != "entropies":
+        p.error("--sortie-entropies exige --caracteristiques entropies.")
     if (args.plis < 2 or args.repetitions < 1 or args.permutations < 0
             or (args.plis_internes is not None and args.plis_internes < 2)
             or (args.tirages_tuning is not None and args.tirages_tuning < 1)):
@@ -281,7 +284,7 @@ def main():
         + ("RAPIDS actif : voir ses journaux GPU/CPU." if RAPIDS_ACTIF else "autres modèles sur CPU."))
     start = time.time()
     suffix = f"canaux{args.canaux_origine}" if args.canaux_origine else ""
-    out = nouveau_dossier("binaire", prefixe=suffix)
+    out = nouveau_dossier("binaire", prefixe=suffix, suffixe="entropies" if args.sortie_entropies else "")
     collect = dict(rows=[], preds=[], ablation=[], perms=[], infos={}, modeles=[], out=out)
     entete("CLASSIFICATION BINAIRE TROUBLE / TÉMOINS (une base à la fois)")
     try:

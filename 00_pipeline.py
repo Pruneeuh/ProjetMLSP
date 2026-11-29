@@ -97,8 +97,19 @@ def main():
     p.add_argument("--cpu-entropies", action="store_true", help="Forcer le CPU pour l'extraction 03.")
     p.add_argument("--continuer", action="store_true", help="Continuer après un échec, sauf pour les étapes 01–04.")
     p.add_argument("--recalculer", action="store_true", help="Recalculer 01–06 sans réutiliser leurs calculs.")
+    p.add_argument("--entropies-seules", action="store_true",
+                   help="Utiliser seulement les entropies en 05/06/09 et identifier les sorties.")
+    p.add_argument("--fusion", type=Path, default=None,
+                   help="Fusion 04 existante à utiliser pour les étapes 05–09 (sans exécuter 04).")
     args = p.parse_args()
     etapes = [e for e in args.etapes if not (args.sans_reseaux and e == 7)]
+    if args.fusion is not None and 4 in etapes:
+        p.error("--fusion exige de ne pas exécuter l'étape 04.")
+    if args.entropies_seules:
+        if 9 in etapes and not {5, 6}.issubset(etapes):
+            p.error("--entropies-seules avec 09 exige les étapes 05 et 06 dans le même lancement.")
+        if 10 in etapes and not {5, 6, 9}.issubset(etapes):
+            p.error("--entropies-seules avec 10 exige les étapes 05, 06 et 09 dans le même lancement.")
     journal = SCRIPT_DIR / "sorties" / f"journal_pipeline_{datetime.now():%Y%m%d_%H%M%S}"
     journal.mkdir(parents=True, exist_ok=True)
     pretraitement = SCRIPT_DIR / "sorties" / "02_controle_qualite" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
@@ -116,6 +127,11 @@ def main():
             continue
         cmd = [sys.executable, str(SCRIPT_DIR / ETAPES[e])]
         cmd += OPTIONS_ANALYSE.get(e, [])
+        if args.entropies_seules:
+            if e in (5, 6, 9):
+                cmd[cmd.index("etendues_puissances")] = "entropies"
+            if e in (5, 6, 9, 10):
+                cmd.append("--sortie-entropies")
         if e in (5, 6) and not args.recalculer:
             cmd.append("--reprendre")
         if args.sans_rapids and "--rapids" in cmd:
@@ -162,6 +178,8 @@ def main():
                 cmd += [f"--{base}", str(path)]
         if e in (5, 6, 7, 8, 9) and 4 in resultats:
             cmd += ["--fusion", str(resultats[4][0])]
+        elif e in (5, 6, 7, 8, 9) and args.fusion is not None:
+            cmd += ["--fusion", str(args.fusion)]
         if e == 9:
             for step, option in ((5, "--binaire"), (6, "--multiclasse")):
                 if step in resultats:

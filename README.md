@@ -108,6 +108,21 @@ des résultats incompatibles. `--recalculer` force 01–06 ; les données source
 disponibles pour vérifier le cache. Les étapes 07–10 ne sont pas mises en cache. Une erreur
 en 01–04 arrête toujours le lanceur.
 
+Pour comparer les modèles sur fenêtres avec les entropies étendues et multiéchelles,
+sans variables de puissance ni complexité de Lempel–Ziv (LZC), réutiliser explicitement
+la fusion de référence :
+
+```bash
+python 00_pipeline.py --etapes 5 6 9 10 --entropies-seules --fusion sorties/04_fusion/<dossier_de_reference>
+```
+
+Les étapes 05/06, SHAP (09) et la synthèse (10) écrivent de nouveaux dossiers horodatés
+terminés par `_entropies`, sans écraser les résultats existants. La fusion conserve la
+même partition par participant. Les références d'amplitude restent des modèles séparés.
+Les recherches automatiques des résultats les plus récents peuvent ensuite choisir ces
+nouveaux dossiers ; préciser les chemins pour sélectionner une autre analyse. Modifier le
+code peut rendre incompatibles les anciens checkpoints 05/06.
+
 ### 01 — Chargement et doublons
 
 Lit Mumtaz en yeux fermés, Borisov et Sakib ; conserve respectivement 19, 16 et 14 canaux

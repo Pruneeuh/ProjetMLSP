@@ -241,7 +241,7 @@ def main():
     p.add_argument("--modele", choices=["regression_logistique", "mlp", "svm", "svm_rbf", "knn",
                                         "foret_aleatoire", "lda", "xgboost", "lightgbm"],
                    default="regression_logistique")
-    p.add_argument("--caracteristiques", choices=["classiques", "etendues", "etendues_puissances"], default=None)
+    p.add_argument("--caracteristiques", choices=["classiques", "etendues", "entropies", "etendues_puissances"], default=None)
     p.add_argument("--harmonisation", choices=["aucune", "zscore"], default="zscore")
     p.add_argument("--repetitions", type=int, default=None, help="Nombre de modèles sauvegardés à expliquer (défaut : tous).")
     p.add_argument("--tirages", type=int, default=5)
@@ -250,16 +250,19 @@ def main():
     calcul.add_argument("--cpu", action="store_true")
     calcul.add_argument("--rapids", action="store_true")
     p.add_argument("--shap", action="store_true")
+    p.add_argument("--sortie-entropies", action="store_true", help="Identifier le dossier de sortie comme entropies seules.")
     p.add_argument("--shap-sujets", type=int, default=40, help="Maximum de participants test expliqués.")
     p.add_argument("--shap-fond", type=int, default=20, help="Maximum de participants d'entraînement pour le fond SHAP.")
     p.add_argument("--shap-echantillons", type=int, default=100)
     args = p.parse_args()
+    if args.sortie_entropies and args.caracteristiques != "entropies":
+        p.error("--sortie-entropies exige --caracteristiques entropies.")
     if (args.repetitions is not None and args.repetitions < 1) or min(
             args.tirages, args.shap_sujets, args.shap_fond, args.shap_echantillons) < 1:
         p.error("Nombre de répétitions, tirages ou paramètres SHAP invalide.")
     args.binaire = args.binaire or dernier_dossier("binaire", contient="predictions_test.csv")
     args.multiclasse = args.multiclasse or dernier_dossier("multiclasse", contient="predictions_test.csv")
-    out = nouveau_dossier("interpretabilite")
+    out = nouveau_dossier("interpretabilite", suffixe="entropies" if args.sortie_entropies else "")
     entete("INTERPRÉTABILITÉ DES MODÈLES SUR FENÊTRES")
     log("Modèles sauvegardés en 05/06 ; interprétation exploratoire sur leurs participants test.")
     collect = dict(imp=[], coef=[], shap=[], sources={})

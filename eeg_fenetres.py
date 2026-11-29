@@ -92,6 +92,8 @@ def charger_fenetres(dossier=None, base=None, choix="etendues_puissances", canau
                 f"{path} : désaccord {col} avec la partition sauvegardée.")
     channels = info["canaux_communs"] if base is None or canaux_communs else info["canaux_par_base"][base]
     measures = list(MEASURES)
+    if choix == "entropies":
+        measures.remove("LZC")
     if choix != "classiques":
         measures += MESURES_ETENDUES
     if choix == "etendues_puissances":

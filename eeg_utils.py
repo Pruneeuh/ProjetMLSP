@@ -50,9 +50,11 @@ def dossier_etape(etape, racine=None):
     return Path(racine or SORTIES) / DOSSIERS[etape]
 
 
-def nouveau_dossier(etape, prefixe="", racine=None):
+def nouveau_dossier(etape, prefixe="", racine=None, suffixe=""):
     """Crée sorties/<étape>/<préfixe>_<date>/ et le renvoie."""
     nom = f"{prefixe}_{horodatage()}" if prefixe else horodatage()
+    if suffixe:
+        nom = f"{nom}_{suffixe}"
     out = dossier_etape(etape, racine) / nom
     out.mkdir(parents=True, exist_ok=False)
     return out
