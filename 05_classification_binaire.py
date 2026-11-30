@@ -3,6 +3,7 @@
 Entrée  : fusion de l'étape 04 (--fusion), fenêtres et partition groupée persistée
 Sortie  : sorties/05_binaire/<date>/
     metriques_par_repetition.csv, resume.csv, predictions_test.csv
+    cv_train_metriques.csv, cv_train_resume.csv, cv_train_predictions.csv (--validation-croisee)
     ablation.csv               (--ablation) régression logistique sur une seule mesure / une seule bande
     permutations.csv           (--permutations N) test de permutation au niveau des sujets
     modeles/ et modeles.json   modèles principaux ajustés et provenance pour l'étape 09
@@ -51,7 +52,7 @@ from sklearn.metrics import confusion_matrix
 
 from eeg_config import BASES, CLASSES_BINAIRES, GRAINE, NOM_TROUBLE
 from eeg_donnees import dossier_fusion_defaut
-from eeg_fenetres import charger_fenetres, moyenner_sujets, plis_groupes
+from eeg_fenetres import charger_fenetres, evaluer_cv_train, moyenner_sujets, plis_groupes
 from eeg_modeles_sauvegardes import ecrire_manifeste, empreintes_fusion, sauvegarder_modele
 from eeg_reprise import Reprise
 from eeg_utils import (Compteur, arguments_dict, ecrire_json, entete, fmt_table, log,
@@ -152,6 +153,31 @@ def analyser_base(base, args, collect):
             f"{sub.exactitude_equilibree.std(ddof=1) if len(sub) > 1 else 0:.3f}, AUC {sub.auc.mean():.3f}  "
             f"({time.time() - t0:.0f} s)")
 
+    if args.validation_croisee:
+        log(f"  CV complémentaire : {args.plis} plis groupés sur train uniquement")
+        mt = meta.iloc[train].reset_index(drop=True)
+        yt, gt = y[train], groups[train]
+        for nom, feat in specs:
+            x = inputs[feat].to_numpy(float)[train]
+            kind = "regression_logistique" if nom.startswith("reference_") and nom != "reference_majoritaire" else nom
+
+            def predire(tr, va):
+                log(f"    {nom} : ajustement du pli externe ({len(va)} fenêtres validation)")
+                p, _, _ = cv_proba(kind, x, yt, gt, [(tr, va)], args.graine, args)
+                return p[va]
+
+            metrics, predictions = evaluer_cv_train(
+                mt, yt, yt, args.plis, args.graine, [0, 1], predire, collect["reprise"],
+                ["cv_train", base, nom, feat])
+            for frame in (metrics, predictions):
+                frame["tache"] = task
+                frame["modele"] = nom
+                frame["caracteristiques"] = args.caracteristiques if feat == "entropies" else feat
+            collect["cv_metrics"].append(metrics)
+            collect["cv_preds"].append(predictions)
+            log(f"    {nom} : exactitude équilibrée hors pli regroupée "
+                f"{metrics.loc[metrics.pli.eq(0), 'exactitude_equilibree'].iloc[0]:.3f}")
+
     if args.ablation:
         log("  Ablation sur les seuls sujets d'entraînement (validation croisée groupée) :")
         folds_train = [plis_groupes(y[train], groups[train], args.plis, args.graine + r)
@@ -247,6 +273,8 @@ def main():
                    help="Jeu de variables (défaut : entropies étendues, multiéchelles et puissances).")
     p.add_argument("--sans-reference-amplitude", action="store_true")
     p.add_argument("--plis", type=int, default=5)
+    p.add_argument("--validation-croisee", action="store_true",
+                   help="CV complémentaire groupée sur train uniquement, avec réglage interne.")
     p.add_argument("--repetitions", type=int, default=3, help="Nombre de répétitions (défaut : 3).")
     p.add_argument("--graine", type=int, default=GRAINE)
     p.add_argument("--c", type=float, default=1.0, help="C de la régression logistique avec --sans-tuning.")
@@ -285,7 +313,7 @@ def main():
     start = time.time()
     suffix = f"canaux{args.canaux_origine}" if args.canaux_origine else ""
     out = nouveau_dossier("binaire", prefixe=suffix, suffixe="entropies" if args.sortie_entropies else "")
-    collect = dict(rows=[], preds=[], ablation=[], perms=[], infos={}, modeles=[], out=out)
+    collect = dict(rows=[], preds=[], cv_metrics=[], cv_preds=[], ablation=[], perms=[], infos={}, modeles=[], out=out)
     entete("CLASSIFICATION BINAIRE TROUBLE / TÉMOINS (une base à la fois)")
     try:
         args.fusion = args.fusion or dossier_fusion_defaut()
@@ -305,6 +333,12 @@ def main():
     summary.to_csv(out / "resume.csv", index=False)
     preds = pd.concat(collect["preds"], ignore_index=True)
     preds.to_csv(out / "predictions_test.csv", index=False)
+    if args.validation_croisee:
+        cv_metrics = pd.concat(collect["cv_metrics"], ignore_index=True)
+        cv_metrics.to_csv(out / "cv_train_metriques.csv", index=False)
+        summarise(cv_metrics.loc[cv_metrics.pli.ne(0)].drop(columns="pli"),
+                  ["tache", "modele", "caracteristiques"]).to_csv(out / "cv_train_resume.csv", index=False)
+        pd.concat(collect["cv_preds"], ignore_index=True).to_csv(out / "cv_train_predictions.csv", index=False)
     if collect["ablation"]:
         pd.DataFrame(collect["ablation"]).to_csv(out / "ablation.csv", index=False)
     if collect["perms"]:

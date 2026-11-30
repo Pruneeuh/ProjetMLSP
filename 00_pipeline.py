@@ -99,6 +99,8 @@ def main():
     p.add_argument("--recalculer", action="store_true", help="Recalculer 01–06 sans réutiliser leurs calculs.")
     p.add_argument("--entropies-seules", action="store_true",
                    help="Utiliser seulement les entropies en 05/06/09 et identifier les sorties.")
+    p.add_argument("--validation-croisee", action="store_true",
+                   help="Ajouter une CV groupée complémentaire sur train aux étapes 05 et 06.")
     p.add_argument("--fusion", type=Path, default=None,
                    help="Fusion 04 existante à utiliser pour les étapes 05–09 (sans exécuter 04).")
     args = p.parse_args()
@@ -134,6 +136,8 @@ def main():
                 cmd.append("--sortie-entropies")
         if e in (5, 6) and not args.recalculer:
             cmd.append("--reprendre")
+        if e in (5, 6) and args.validation_croisee:
+            cmd.append("--validation-croisee")
         if args.sans_rapids and "--rapids" in cmd:
             cmd.remove("--rapids")
         calcul, gpu_info = None, None

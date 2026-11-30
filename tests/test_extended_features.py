@@ -279,7 +279,7 @@ class ExtendedFeatureTests(unittest.TestCase):
              patch.object(pipeline, "SCRIPT_DIR", Path(tmp)), \
              patch.object(pipeline.subprocess, "Popen", side_effect=launch), \
              patch.object(sys, "argv", ["00_pipeline.py", "--etapes", "5", "6", "9", "10",
-                                        "--entropies-seules", "--fusion", "saved_fusion"]), \
+                                        "--entropies-seules", "--fusion", "saved_fusion", "--validation-croisee"]), \
              self.assertRaises(SystemExit) as result:
             pipeline.main()
         self.assertEqual(result.exception.code, 0)
@@ -291,6 +291,9 @@ class ExtendedFeatureTests(unittest.TestCase):
             self.assertEqual(cmd[cmd.index("--fusion") + 1], "saved_fusion")
             self.assertIn("--sortie-entropies", cmd)
         self.assertIn("--shap", by_step["09"])
+        self.assertIn("--validation-croisee", by_step["05"])
+        self.assertIn("--validation-croisee", by_step["06"])
+        self.assertNotIn("--validation-croisee", by_step["09"])
         self.assertIn("--sortie-entropies", by_step["10"])
         for step, option in (("05", "--binaire"), ("06", "--multiclasse")):
             self.assertTrue(by_step["09"][by_step["09"].index(option) + 1].endswith(step + "_entropies"))
@@ -682,15 +685,17 @@ class ExtendedFeatureTests(unittest.TestCase):
             self.assertTrue((resumed_interpretation / "importance_groupes.csv").is_file())
 
             binary_folds, multiclass_folds = [], []
+            binary_cv_folds, multiclass_cv_folds = [], []
             for feature_set, count in (("classiques", 100), ("etendues", 240), ("entropies", 220),
                                        ("etendues_puissances", 280)):
                 bout = root / f"binary_{feature_set}"
                 bout.mkdir()
                 selection = [] if feature_set == "etendues_puissances" else ["--caracteristiques", feature_set]
                 diagnostics = ["--ablation", "--permutations", "1"] if feature_set == "classiques" else []
+                cv = ["--validation-croisee"] if feature_set in ("entropies", "etendues_puissances") else []
                 argv = ["05", "--bases", "depression", "--fusion", str(fused),
                         "--modeles", "regression_logistique", "--sans-reference-amplitude",
-                        "--plis", "3", "--repetitions", "1", *selection, *diagnostics, "--sans-tuning", "--cpu"]
+                        "--plis", "3", "--repetitions", "1", *selection, *diagnostics, *cv, "--sans-tuning", "--cpu"]
                 with patch.object(sys, "argv", argv), patch.object(binary, "nouveau_dossier", return_value=bout), \
                      patch.object(binary, "tune_and_fit", wraps=binary.tune_and_fit) as tune:
                     binary.main()
@@ -716,13 +721,23 @@ class ExtendedFeatureTests(unittest.TestCase):
                 if diagnostics:
                     self.assertTrue((bout / "ablation.csv").is_file())
                     self.assertTrue((bout / "permutations.csv").is_file())
+                if cv:
+                    cv_pred = pd.read_csv(bout / "cv_train_predictions.csv")
+                    self.assertEqual(set(cv_pred.subject_id), set(split.loc[(split.base == "depression") &
+                                                                           (split.partition == "train"), "subject_id"]))
+                    cv_metrics = pd.read_csv(bout / "cv_train_metriques.csv")
+                    self.assertEqual(set(cv_metrics.pli), {0, 1, 2, 3})
+                    cv_summary = pd.read_csv(bout / "cv_train_resume.csv")
+                    self.assertAlmostEqual(cv_summary.iloc[0].exactitude_equilibree,
+                                           cv_metrics.loc[cv_metrics.pli.ne(0), "exactitude_equilibree"].mean())
+                    binary_cv_folds.append(cv_pred.set_index("subject_id")["pli"].sort_index())
 
                 mout = root / f"multiclass_{feature_set}"
                 mout.mkdir()
                 lodo = [] if feature_set == "etendues_puissances" else ["--sans-lodo"]
                 argv = ["06", "--fusion", str(fused), "--modeles", "regression_logistique",
                         "--harmonisations", "zscore", "--plis", "3", "--repetitions", "1",
-                        "--sans-permutations", *lodo, "--sans-tuning", "--cpu", *selection]
+                        "--sans-permutations", *lodo, "--sans-tuning", "--cpu", *selection, *cv]
                 with patch.object(sys, "argv", argv), patch.object(multiclass, "nouveau_dossier", return_value=mout):
                     multiclass.main()
                 result = pd.read_csv(mout / "multiclasse_metriques.csv")
@@ -740,6 +755,14 @@ class ExtendedFeatureTests(unittest.TestCase):
                                         .set_index("subject_id")["pli"].sort_index())
                 params = json.loads((mout / "controle_multiclasse.json").read_text(encoding="utf-8"))
                 self.assertEqual(params["arguments"]["caracteristiques"], feature_set)
+                if cv:
+                    cv_pred = pd.read_csv(mout / "cv_train_predictions.csv")
+                    selected_cv = cv_pred[(cv_pred.modele == "regression_logistique") &
+                                          (cv_pred.harmonisation == "aucune")]
+                    self.assertEqual(set(selected_cv.subject_id), set(split.loc[split.partition == "train", "subject_id"]))
+                    self.assertEqual(set(pd.read_csv(mout / "cv_train_metriques.csv").pli), {0, 1, 2, 3})
+                    self.assertTrue((mout / "cv_train_resume.csv").is_file())
+                    multiclass_cv_folds.append(selected_cv.set_index("subject_id")["pli"].sort_index())
                 if feature_set == "entropies":
                     iout = root / "interpretation_entropies"
                     iout.mkdir()
@@ -788,6 +811,8 @@ class ExtendedFeatureTests(unittest.TestCase):
                         interpretation.lire_manifeste(mout, fused)
             for folds in binary_folds[1:]:
                 pd.testing.assert_series_equal(binary_folds[0], folds)
+            pd.testing.assert_series_equal(binary_cv_folds[0], binary_cv_folds[1])
+            pd.testing.assert_series_equal(multiclass_cv_folds[0], multiclass_cv_folds[1])
             for folds in multiclass_folds[1:]:
                 pd.testing.assert_series_equal(multiclass_folds[0], folds)
 

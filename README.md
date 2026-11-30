@@ -125,6 +125,40 @@ code peut rendre incompatibles les anciens checkpoints 05/06.
 Le notebook `_pipeline_entropies_notebook.ipynb` propose le même lancement sur Valeria ;
 vérifier le chemin de fusion dans sa première cellule. L'installation y est facultative.
 
+#### Validation croisée complémentaire
+
+L'option `--validation-croisee` ajoute aux étapes 05 et 06 une validation croisée
+**à 5 plis externes groupés par défaut**, sur les seuls participants de la partition
+d'entraînement. Le test fixe reste inchangé pour les résultats principaux et SHAP.
+Le réglage interne, la sélection des variables et l'harmonisation sont réajustés dans
+chaque pli externe. Les deux notebooks activent cette option ; retirer l'option pour
+l'omettre. Cette analyse est coûteuse : chaque modèle est réentraîné cinq fois en
+plus de son réglage interne.
+
+Pour comparer les deux jeux sur la même fusion :
+
+```bash
+python 00_pipeline.py --etapes 5 6 9 10 --fusion sorties/04_fusion/<dossier_de_reference> --validation-croisee
+python 00_pipeline.py --etapes 5 6 9 10 --fusion sorties/04_fusion/<dossier_de_reference> --validation-croisee --entropies-seules
+```
+
+Les deux étapes écrivent `cv_train_metriques.csv` (lignes par pli 1–5 et ligne 0
+regroupant les prédictions hors pli), `cv_train_resume.csv` (moyenne et écart-type des
+scores par pli) et `cv_train_predictions.csv` (une prédiction par participant et modèle).
+L'écart-type des plis n'est pas un intervalle de confiance.
+Les plis sont identiques entre jeux pour une fusion et une graine
+identiques. Une seule CV à 5 plis est effectuée, indépendamment des trois répétitions
+du holdout ; les plis ne sont pas cinq tests indépendants. Les métriques CV sont calculées
+par participant, tandis que le critère interne de réglage reste par fenêtre.
+Chaque strate doit contenir au moins cinq groupes sur train ; sinon l'analyse s'arrête
+explicitement. Les groupes déjà calculés sont repris pli par pli uniquement si les
+signatures de reprise sont compatibles. Le changement de code et d'options peut rendre
+les anciens checkpoints incompatibles et imposer un recalcul.
+
+Le résultat principal reste estimé sur un seul split holdout et peut varier selon la
+partition. La CV sur train est complémentaire : elle ne corrige ni le choix du meilleur
+modèle sur le test déjà observé, ni les effets potentiels de site.
+
 ### 01 — Chargement et doublons
 
 Lit Mumtaz en yeux fermés, Borisov et Sakib ; conserve respectivement 19, 16 et 14 canaux

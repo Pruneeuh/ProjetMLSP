@@ -5,11 +5,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, train_test_split
 
 from eeg_config import BANDS, BASES, GRAINE, MEASURES, MESURES_ETENDUES, MULTIECHELLE, PUISSANCES
 from eeg_donnees import dossier_fusion_defaut
-from eeg_utils import make_folds, require
+from eeg_utils import make_folds, multiclass_scores, require
 
 
 META = ["subject_id", "window", "base", "label_binaire", "classe", "groupe", "partition",
@@ -136,3 +136,54 @@ def plis_groupes(strata, groups, n_splits, seed, min_par_strate=2):
                        must_have=group_strata, min_par_strate=min_par_strate)
     return [(np.flatnonzero(np.isin(groups, group_values[tr])),
              np.flatnonzero(np.isin(groups, group_values[te]))) for tr, te in folds]
+
+
+def evaluer_cv_train(meta, y, strata, n_splits, seed, labels, predire_pli, reprise, cle):
+    """Évaluer chaque participant train hors pli ; conserver le test 04 intact."""
+    meta = meta.reset_index(drop=True)
+    y = np.asarray(y)
+    require(meta["partition"].eq("train").all(), "La CV complémentaire accepte uniquement les sujets train.")
+    require(len(meta) == len(y) == len(strata), "Dimensions incohérentes pour la CV complémentaire.")
+    groups = meta["groupe"].to_numpy()
+    frame = pd.DataFrame({"groupe": groups, "strate": np.asarray(strata)})
+    require(frame.groupby("groupe")["strate"].nunique().eq(1).all(), "Groupe à strates mixtes.")
+    unique = frame.drop_duplicates("groupe").sort_values("groupe")
+    require(unique["strate"].value_counts().min() >= n_splits,
+            f"CV complémentaire : chaque strate doit contenir au moins {n_splits} groupes.")
+    group_values = unique["groupe"].to_numpy()
+    splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    folds = [(np.flatnonzero(np.isin(groups, group_values[tr])),
+              np.flatnonzero(np.isin(groups, group_values[va])))
+             for tr, va in splitter.split(group_values, unique["strate"])]
+    proba = np.zeros((len(y), len(labels)), dtype=float)
+    fold_id = np.zeros(len(y), dtype=int)
+    for k, (tr, va) in enumerate(folds, 1):
+        require(set(y[tr]) == set(labels) and set(y[va]) == set(labels),
+                f"CV complémentaire : classes absentes du pli {k} ; réduire --plis.")
+        fold_key = [*cle, k]
+        predicted = reprise.charger(fold_key)
+        if predicted is None:
+            predicted = predire_pli(tr, va)
+            require(np.shape(predicted) == (len(va), len(labels)) and np.isfinite(predicted).all(),
+                    f"CV complémentaire : probabilités invalides au pli {k}.")
+            reprise.enregistrer(fold_key, predicted)
+        require(np.shape(predicted) == (len(va), len(labels)) and np.isfinite(predicted).all(),
+                f"CV complémentaire : checkpoint invalide au pli {k}.")
+        proba[va] = predicted
+        fold_id[va] = k
+    require((fold_id > 0).all(), "CV complémentaire : fenêtres non évaluées.")
+    participants, subject_proba = moyenner_sujets(meta, y, proba)
+    subject_folds = pd.Series(fold_id, index=meta["subject_id"]).groupby(level=0)
+    require(subject_folds.nunique().eq(1).all(), "CV complémentaire : sujet présent dans plusieurs plis.")
+    participants["pli"] = subject_folds.first().reindex(participants.index).to_numpy()
+    rows = []
+    for k in [0, *range(1, n_splits + 1)]:
+        mask = np.ones(len(participants), dtype=bool) if k == 0 else participants["pli"].eq(k).to_numpy()
+        scores, _ = multiclass_scores(participants["classe"].to_numpy()[mask], subject_proba[mask], labels)
+        rows.append(dict(pli=k, n_sujets=int(mask.sum()), **scores))
+    _, pred = multiclass_scores(participants["classe"].to_numpy(), subject_proba, labels)
+    predictions = participants.reset_index()[["subject_id", "groupe", "base", "classe", "pli"]]
+    predictions["prediction"] = pred
+    for i, label in enumerate(labels):
+        predictions[f"proba_{label}"] = subject_proba[:, i]
+    return pd.DataFrame(rows), predictions

@@ -4,6 +4,7 @@ harmonisation dans les plis, contrôles de l'effet de site, permutations et leav
 Entrée  : sorties/04_fusion/<date>/ (la plus récente, ou --fusion <dossier>)
 Sortie  : sorties/06_multiclasse/<date>/
     multiclasse_metriques.csv, multiclasse_resume.csv, predictions_test.csv
+    cv_train_metriques.csv, cv_train_resume.csv, cv_train_predictions.csv (--validation-croisee)
     matrice_confusion_<modèle>__<harmonisation>.png  (4 classes + témoins séparés par base)
     controle_site_metriques.csv, controle_site_resume.csv, controle_site_temoins.png
     permutations.csv, lodo_metriques.csv, lodo_resume.csv
@@ -59,7 +60,7 @@ from sklearn.metrics import confusion_matrix, recall_score
 import eeg_harmonisation as eh
 from eeg_config import BASES, CLASS_OF_BASE, CLASSES, GRAINE
 from eeg_donnees import dossier_fusion_defaut
-from eeg_fenetres import charger_fenetres, moyenner_sujets, plis_groupes
+from eeg_fenetres import charger_fenetres, evaluer_cv_train, moyenner_sujets, plis_groupes
 from eeg_modeles_sauvegardes import ecrire_manifeste, empreintes_fusion, sauvegarder_modele
 from eeg_reprise import Reprise
 from eeg_utils import (Compteur, arguments_dict, ecrire_json, entete, fmt_table, log,
@@ -172,6 +173,39 @@ def main_analysis(x_by_feat, meta, args, specs, tuning, holdout=False, sauvegard
                 log(f"  {spec['modele']:<26s} {spec['harmonisation']:<15s} répétition 1 : "
                     f"{row['exactitude_equilibree']:.3f} ({time.time() - t0:.1f} s)")
     return pd.DataFrame(rows), pd.concat(preds, ignore_index=True), confusion, detail
+
+
+def validation_croisee_train(x_by_feat, meta, args, specs, reprise):
+    y = meta["classe"].to_numpy()
+    bases = meta["base"].to_numpy()
+    groups = meta["groupe"].to_numpy()
+    strata = strates(meta)
+    metrics_all, predictions_all = [], []
+    for spec in specs:
+        x = x_by_feat[spec["caracteristiques"]]
+
+        def predire(tr, va):
+            log(f"  {spec['modele']} [{spec['harmonisation']}] : ajustement du pli externe "
+                f"({len(va)} fenêtres validation)")
+            p, _, _ = cross_val_proba(y, [(tr, va)], x, bases, y == 0, groups, strata,
+                                      spec["harmonisation"], spec["kind"], len(CLASSES),
+                                      args.graine, args)
+            return p[va]
+
+        metrics, predictions = evaluer_cv_train(
+            meta, y, strata, args.plis, args.graine, list(range(len(CLASSES))), predire, reprise,
+            ["cv_train", spec["modele"], spec["caracteristiques"], spec["harmonisation"]])
+        for frame in (metrics, predictions):
+            frame["tache"] = "multiclasse"
+            frame["modele"] = spec["modele"]
+            frame["harmonisation"] = spec["harmonisation"]
+            frame["caracteristiques"] = (args.caracteristiques if spec["caracteristiques"] == "entropies"
+                                        else spec["caracteristiques"])
+        metrics_all.append(metrics)
+        predictions_all.append(predictions)
+        log(f"  {spec['modele']} [{spec['harmonisation']}] : exactitude équilibrée hors pli regroupée "
+            f"{metrics.loc[metrics.pli.eq(0), 'exactitude_equilibree'].iloc[0]:.3f}")
+    return pd.concat(metrics_all, ignore_index=True), pd.concat(predictions_all, ignore_index=True)
 
 
 def site_controls(x_by_feat, meta, args, kinds, reprise=None):
@@ -401,6 +435,8 @@ def main():
     p.add_argument("--filtrage-fraction", type=float, default=0.5)
     p.add_argument("--filtrage-arbres", type=int, default=200)
     p.add_argument("--plis", type=int, default=5)
+    p.add_argument("--validation-croisee", action="store_true",
+                   help="CV complémentaire groupée sur train uniquement, avec réglage interne.")
     p.add_argument("--repetitions", type=int, default=3, help="Nombre de répétitions (défaut : 3).")
     p.add_argument("--permutations", type=int, default=0,
                    help="Nombre de permutations ; chacune répète la recherche imbriquée.")
@@ -488,6 +524,14 @@ def main():
         train_mask = meta["partition"].eq("train").to_numpy()
         train_meta = meta.loc[train_mask].reset_index(drop=True)
         train_x = {key: value[train_mask] for key, value in x_by_feat.items()}
+        if args.validation_croisee:
+            log(f"\nCV complémentaire : {args.plis} plis groupés sur train uniquement")
+            cv_metrics, cv_preds = validation_croisee_train(train_x, train_meta, args, specs, reprise)
+            cv_metrics.to_csv(out / "cv_train_metriques.csv", index=False)
+            summarise(cv_metrics.loc[cv_metrics.pli.ne(0)].drop(columns="pli"),
+                      ["tache", "modele", "harmonisation", "caracteristiques"]).to_csv(
+                          out / "cv_train_resume.csv", index=False)
+            cv_preds.to_csv(out / "cv_train_predictions.csv", index=False)
         if not args.sans_controles_site:
             log("\n[2/4] Contrôles de site en validation croisée sur train seulement")
             kinds = [k for k in ["regression_logistique", "mlp", "xgboost"] if k in args.modeles] or ["regression_logistique"]

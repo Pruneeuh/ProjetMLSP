@@ -7,11 +7,115 @@ import numpy as np
 import pandas as pd
 
 from eeg_config import BASES
-from eeg_fenetres import matrice_fenetres, moyenner_sujets, partition_sujets, plis_groupes
-from tests.test_participant_tuning import multiclass
+from eeg_fenetres import evaluer_cv_train, matrice_fenetres, moyenner_sujets, partition_sujets, plis_groupes
+from tests.test_participant_tuning import binary, multiclass
 
 
 class WindowHoldoutTests(unittest.TestCase):
+    def test_complementary_cv_keeps_holdout_and_groups_out_and_resumes(self):
+        rows = []
+        for label in (0, 1):
+            for subject in range(10):
+                for window in (0, 1):
+                    rows.append(dict(subject_id=f"{label}_{subject}", groupe=f"{label}_{subject}",
+                                     base="anxiete", classe=label,
+                                     partition="test" if subject == 0 else "train"))
+        full = pd.DataFrame(rows)
+        meta = full.loc[full.partition.eq("train")].reset_index(drop=True)
+        y = meta.classe.to_numpy()
+        calls = []
+
+        class Checkpoints:
+            def __init__(self):
+                self.data = {}
+
+            def charger(self, key):
+                return self.data.get(tuple(key))
+
+            def enregistrer(self, key, value):
+                self.data[tuple(key)] = value
+
+        def predict(tr, va):
+            self.assertFalse(set(meta.iloc[tr].groupe) & set(meta.iloc[va].groupe))
+            calls.append(1)
+            return np.tile([0.6, 0.4], (len(va), 1))
+
+        cache = Checkpoints()
+        metrics, predictions = evaluer_cv_train(meta, y, y, 5, 42, [0, 1], predict, cache, ["binary"])
+        self.assertEqual(len(calls), 5)
+        self.assertEqual(list(metrics.pli), [0, 1, 2, 3, 4, 5])
+        self.assertEqual(len(predictions), meta.subject_id.nunique())
+        self.assertFalse(set(predictions.subject_id) & set(full.loc[full.partition.eq("test"), "subject_id"]))
+        self.assertEqual(predictions.pli.nunique(), 5)
+        evaluer_cv_train(meta, y, y, 5, 42, [0, 1], predict, cache, ["binary"])
+        self.assertEqual(len(calls), 5)
+        with self.assertRaisesRegex(ValueError, "uniquement"):
+            evaluer_cv_train(full, full.classe, full.classe, 5, 42, [0, 1], predict, cache, ["bad"])
+
+    def test_complementary_binary_cv_uses_nested_tuning(self):
+        groups = np.repeat(np.arange(20), 2)
+        y = (groups % 2).astype(int)
+        meta = pd.DataFrame(dict(subject_id=groups.astype(str), groupe=groups.astype(str),
+                                 base="anxiete", partition="train"))
+        x = np.column_stack((groups, np.tile([0., .1], 20)))
+        args = SimpleNamespace(devices={"xgboost": "cpu", "lightgbm": "cpu"}, profil_tuning="quick",
+                               plis_internes=2, tirages_tuning=1, sans_tuning=False,
+                               c=1., mlp_couches=[16], mlp_alpha=1.)
+        class NoCache:
+            def charger(self, key): return None
+            def enregistrer(self, key, value): pass
+        def predict(tr, va):
+            return binary.cv_proba("regression_logistique", x, y, groups, [(tr, va)], 42, args)[0][va]
+        with patch.object(binary, "tune_and_fit", wraps=eeg_tuning.tune_and_fit) as tune:
+            metrics, predictions = evaluer_cv_train(meta, y, y, 5, 42, [0, 1], predict, NoCache(), ["x"])
+        self.assertEqual(tune.call_count, 5)
+        self.assertTrue(all(len(call.args[1]) < len(y) for call in tune.call_args_list))
+        self.assertEqual(len(predictions), 20)
+        self.assertEqual(len(metrics), 6)
+
+    def test_complementary_multiclass_harmonizes_each_outer_fold(self):
+        rows = []
+        for b, base in enumerate(BASES):
+            for label in (0, 1):
+                for subject in range(10):
+                    rows.append(dict(subject_id=f"{base}_{label}_{subject}",
+                                     groupe=f"{base}_{label}_{subject}", base=base,
+                                     label_binaire=label, classe=b + 1 if label else 0,
+                                     partition="test" if subject == 0 else "train"))
+        full = pd.DataFrame(rows)
+        meta = full.loc[full.partition.eq("train")].reset_index(drop=True)
+        x = np.arange(len(meta), dtype=float).reshape(-1, 1)
+        calls = []
+
+        class NoCache:
+            def charger(self, key): return None
+            def enregistrer(self, key, value): pass
+
+        class Model:
+            classes_ = np.arange(4)
+            def fit(self, x_train, y): return self
+            def predict_proba(self, x_val): return np.tile([0.4, 0.2, 0.2, 0.2], (len(x_val), 1))
+
+        def tune(name, xt, y, groups, strata, bases, ref, method, seed, args):
+            return Model(), {"best_params": {}}
+
+        def harmonise(xt, xv, bt, bv, ref, method):
+            self.assertFalse(set(xt[:, 0]) & set(xv[:, 0]))
+            calls.append(1)
+            return xt, xv
+
+        args = SimpleNamespace(plis=5, graine=42, caracteristiques="entropies")
+        specs = [dict(modele="test", kind="test", caracteristiques="entropies", harmonisation="zscore")]
+        with patch.object(multiclass, "tuned_model", side_effect=tune) as tuning, \
+             patch.object(multiclass.eh, "harmonise", side_effect=harmonise):
+            metrics, predictions = multiclass.validation_croisee_train(
+                {"entropies": x}, meta, args, specs, NoCache())
+        self.assertEqual(len(calls), 5)
+        self.assertEqual(tuning.call_count, 5)
+        self.assertEqual(len(metrics), 6)
+        self.assertEqual(set(predictions.subject_id), set(meta.subject_id))
+        self.assertEqual(set(predictions.caracteristiques), {"entropies"})
+
     def test_partition_keeps_linked_recordings_and_strata_together(self):
         rows = []
         for base in BASES:

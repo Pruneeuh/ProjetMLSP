@@ -67,7 +67,7 @@ class PackageInstallerTests(unittest.TestCase):
         self.assertEqual(len(commands), 1)
         self.assertEqual(Path(commands[0][2]).name, "00_pipeline.py")
         self.assertEqual(commands[0][3:9], ["--etapes", "5", "6", "9", "10", "--entropies-seules"])
-        self.assertEqual(commands[0][9:], ["--fusion", str(fusion)])
+        self.assertEqual(commands[0][9:], ["--fusion", str(fusion), "--validation-croisee"])
 
     def test_notebook_can_run_pipeline_after_kernel_restart_without_reinstalling(self):
         notebook = json.loads(path.with_name("_pipeline_notebook.ipynb").read_text(encoding="utf-8"))
@@ -102,6 +102,7 @@ class PackageInstallerTests(unittest.TestCase):
                 exec(pipeline, scope)
         self.assertEqual(len(commands), 1)
         self.assertEqual(Path(commands[0][2]).name, "00_pipeline.py")
+        self.assertIn("--validation-croisee", commands[0])
 
     def test_notebook_installs_converted_wheel_and_checks_current_environment(self):
         py = f"cp{notebook_installer.sys.version_info.major}{notebook_installer.sys.version_info.minor}"
