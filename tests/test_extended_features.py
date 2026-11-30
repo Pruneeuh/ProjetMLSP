@@ -260,6 +260,41 @@ class ExtendedFeatureTests(unittest.TestCase):
         self.assertEqual(len(commands), 3)
         self.assertTrue(all("--rapids" not in command for command in commands))
 
+    def test_pipeline_controls_site_diagnostics(self):
+        class FakeProcess:
+            def __init__(self, cmd):
+                step = Path(cmd[1]).name[:2]
+                self.stdout = [f"SORTIE : {Path(cmd[1]).parent / (step + '_run')}\n"]
+
+            def wait(self):
+                return 0
+
+        for rapid in (False, True):
+            for enabled in (False, True):
+                with self.subTest(rapid=rapid, enabled=enabled), tempfile.TemporaryDirectory() as tmp:
+                    commands = []
+
+                    def launch(cmd, **kwargs):
+                        commands.append(cmd)
+                        return FakeProcess(cmd)
+
+                    argv = ["00_pipeline.py", "--etapes", "5", "6", "--validation-croisee"]
+                    if rapid:
+                        argv.append("--rapide")
+                    if enabled:
+                        argv.append("--avec-diagnostics-site")
+                    with patch.object(pipeline, "SCRIPT_DIR", Path(tmp)), \
+                         patch.object(pipeline.subprocess, "Popen", side_effect=launch), \
+                         patch.object(sys, "argv", argv), \
+                         self.assertRaises(SystemExit) as result:
+                        pipeline.main()
+                    self.assertEqual(result.exception.code, 0)
+                    by_step = {Path(cmd[1]).name[:2]: cmd for cmd in commands}
+                    for option in ("--sans-controles-site", "--sans-lodo"):
+                        self.assertEqual(option in by_step["06"], not enabled)
+                        self.assertNotIn(option, by_step["05"])
+                    self.assertIn("--validation-croisee", by_step["06"])
+
     def test_entropy_pipeline_routes_fusion_models_and_shap_to_distinct_outputs(self):
         commands = []
 

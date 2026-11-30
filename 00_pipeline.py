@@ -1,6 +1,6 @@
 """Lance tout le pipeline dans l'ordre (ou une partie), chaque étape dans son propre processus.
 
-    01 chargement des bases brutes        06 classification 4 classes + contrôles de site
+    01 chargement des bases brutes        06 classification 4 classes
     02 contrôle de qualité                07 réseaux de neurones (sur demande seulement)
     03 extraction des entropies           08 statistiques de groupes
     04 fusion + harmonisation             09 interprétabilité
@@ -16,6 +16,7 @@ Usage :
     python 00_pipeline.py --rapide                 # essai réduit (peu de répétitions/époques)
     python 00_pipeline.py --etapes 4 5 6 10        # seulement certaines étapes
     python 00_pipeline.py --etapes 7 10             # réseaux explicitement demandés
+    python 00_pipeline.py --avec-diagnostics-site  # contrôles de site et LODO en 06
     python 00_pipeline.py --donnees data_eeg_test --rapide    # données synthétiques (outils/generer_donnees_test.py)
     python 00_pipeline.py --workers 4 --sans-reseaux
 
@@ -46,7 +47,7 @@ RAPIDE = {
     5: ["--repetitions", "1", "--modeles", "regression_logistique", "--profil-tuning", "quick",
         "--plis-internes", "2", "--tirages-tuning", "1"],
     6: ["--repetitions", "1", "--modeles", "regression_logistique", "--harmonisations", "zscore",
-        "--profil-tuning", "quick", "--plis-internes", "2", "--tirages-tuning", "1", "--sans-lodo"],
+        "--profil-tuning", "quick", "--plis-internes", "2", "--tirages-tuning", "1"],
     7: ["--repetitions", "1", "--epoques", "30"],
     9: ["--repetitions", "1", "--tirages", "2"],
     10: ["--bootstrap", "300"],
@@ -101,6 +102,8 @@ def main():
                    help="Utiliser seulement les entropies en 05/06/09 et identifier les sorties.")
     p.add_argument("--validation-croisee", action="store_true",
                    help="Ajouter une CV groupée complémentaire sur train aux étapes 05 et 06.")
+    p.add_argument("--avec-diagnostics-site", action="store_true",
+                   help="Activer les contrôles de site et le leave-one-dataset-out en 06.")
     p.add_argument("--fusion", type=Path, default=None,
                    help="Fusion 04 existante à utiliser pour les étapes 05–09 (sans exécuter 04).")
     args = p.parse_args()
@@ -138,6 +141,8 @@ def main():
             cmd.append("--reprendre")
         if e in (5, 6) and args.validation_croisee:
             cmd.append("--validation-croisee")
+        if e == 6 and not args.avec_diagnostics_site:
+            cmd += ["--sans-controles-site", "--sans-lodo"]
         if args.sans_rapids and "--rapids" in cmd:
             cmd.remove("--rapids")
         calcul, gpu_info = None, None

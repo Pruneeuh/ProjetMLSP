@@ -73,7 +73,7 @@ Le calcul complet peut durer longtemps. Pour un essai seulement :
 python 00_pipeline.py --workers 1 --rapide
 ```
 
-Le mode rapide réduit modèles et réglage, utilise une répétition et désactive LODO : ses
+Le mode rapide réduit modèles et réglage et utilise une répétition : ses
 résultats ne sont pas ceux de l'analyse complète. Pour un essai sans données réelles :
 `python outils/generer_donnees_test.py`, puis
 `python 00_pipeline.py --donnees data_eeg_test --rapide`. Ces résultats sont synthétiques.
@@ -239,8 +239,7 @@ Compare quatre méthodes d'harmonisation (`zscore`, `filtrage`, `coral`,
 L'harmonisation utilisée pour le test principal et les plis de réglage est ajustée à partir
 des témoins d'entraînement correspondants.
 
-Deux analyses supplémentaires sont activées par défaut sur la seule partition
-d'entraînement :
+Deux analyses supplémentaires sont disponibles sur la seule partition d'entraînement :
 
 - **Contrôles de site :** prédire la base d'origine, pour tous les participants puis pour
   les témoins seuls, afin de vérifier si des différences de base restent détectables.
@@ -252,6 +251,12 @@ d'entraînement :
 Les tests de permutation d'étiquettes sont disponibles en option, mais leur nombre est
 zéro par défaut. **Pourquoi :** les contrôles de site et LODO explorent des biais et la
 généralisation au-delà du score multiclasse.
+
+Le lanceur `00_pipeline.py` désactive les contrôles de site et LODO par défaut ; utiliser
+`--avec-diagnostics-site` pour activer les deux, y compris avec `--rapide`. En exécution
+directe de `06_classification_multiclasse.py`, les deux restent activés par défaut et
+peuvent être désactivés séparément avec `--sans-controles-site` et `--sans-lodo`. Changer
+ces options ou le code rend les anciens checkpoints incompatibles.
 
 ### 07 — Réseaux de neurones, facultatif
 
