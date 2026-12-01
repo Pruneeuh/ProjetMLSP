@@ -1,0 +1,46 @@
+{
+  "bases": {
+    "depression": {
+      "dossier": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/03_extraction/depression_20261128_160437_117851",
+      "sujets": 56,
+      "variables": 570,
+      "significatives": 277
+    },
+    "schizophrenie": {
+      "dossier": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/03_extraction/schizophrenie_20261128_183309_196588",
+      "sujets": 83,
+      "variables": 480,
+      "significatives": 62
+    },
+    "anxiete": {
+      "dossier": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/03_extraction/anxiete_20261128_191025_705750",
+      "sujets": 38,
+      "variables": 420,
+      "significatives": 0
+    },
+    "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083"
+  },
+  "alpha": 0.05,
+  "figures": [
+    "effets_depression.png",
+    "effets_schizophrenie.png",
+    "effets_anxiete.png",
+    "similarite_troubles.png"
+  ],
+  "arguments": {
+    "depression": null,
+    "schizophrenie": null,
+    "anxiete": null,
+    "fusion": null,
+    "carte_canaux": null,
+    "agregation": "moyenne",
+    "alpha": 0.05
+  },
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scipy": "1.18.1+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "matplotlib": "3.11.1+computecanada"
+  }
+}
