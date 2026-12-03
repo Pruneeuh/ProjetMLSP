@@ -1,0 +1,117 @@
+{
+  "signature": "2b422bae4a16072e8dfb62f4019dcb12d810fab1b02787e3d9ada66d4702bda8",
+  "provenance": {
+    "schema": 1,
+    "etape": "multiclasse",
+    "arguments": {
+      "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+      "caracteristiques": "entropies",
+      "harmonisations": [
+        "zscore",
+        "filtrage",
+        "coral",
+        "filtrage_coral"
+      ],
+      "modeles": [
+        "regression_logistique",
+        "mlp",
+        "svm",
+        "knn",
+        "foret_aleatoire",
+        "lda",
+        "xgboost",
+        "lightgbm"
+      ],
+      "xgboost": false,
+      "sans_tuning": false,
+      "profil_tuning": "comprehensive",
+      "plis_internes": null,
+      "tirages_tuning": null,
+      "cpu": false,
+      "rapids": true,
+      "coral_composantes": 20,
+      "filtrage_fraction": 0.5,
+      "filtrage_arbres": 200,
+      "plis": 5,
+      "validation_croisee": true,
+      "repetitions": 3,
+      "permutations": 0,
+      "permutation_modeles": [
+        "regression_logistique"
+      ],
+      "graine": 7030,
+      "c": 1.0,
+      "mlp_couches": [
+        16
+      ],
+      "mlp_alpha": 1.0,
+      "lodo_calibration": 0.5,
+      "sans_controles_site": true,
+      "sans_permutations": false,
+      "sans_lodo": true,
+      "sortie_entropies": true,
+      "devices": {
+        "xgboost": "cuda",
+        "lightgbm": "cuda"
+      },
+      "rapids_actif": false
+    },
+    "fusion": {
+      "fusion.json": "90c472889673340e47f5a8351090be80ed6aaaf4c38e4a0943372ea8e8b13982",
+      "partition_sujets.csv": "18c76c99253fd9ea0948ae8d5820e454b6de0622dac459230acdb9a85df95812",
+      "fenetres_communes.csv": "92b5465d756a21e05b50484544dd87431c52e440bf8a8026f776afac9b23e25d"
+    },
+    "python": "3.12.4 (main, Oct 28 2026, 13:09:18) [GCC 13.3.0]",
+    "plateforme": "Linux-5.14.0-741.27.1.el9_9.x86_64-x86_64-Intel-R-_Xeon-R-_Silver_4114_CPU_@_2.20GHz-with-glibc2.37",
+    "paquets": {
+      "numpy": "2.2.2+computecanada",
+      "scipy": "1.18.1+computecanada",
+      "pandas": "3.0.5+computecanada",
+      "scikit-learn": "1.7.1+computecanada",
+      "joblib": "1.6.0+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "lightgbm": "4.5.0+computecanada",
+      "cuml": null,
+      "cuml-cu11": null,
+      "cuml-cu12": null,
+      "cupy": null,
+      "cupy-cuda11x": null,
+      "cupy-cuda12x": "14.2.0+computecanada"
+    },
+    "code": {
+      "00_notebook_install.py": "63729ff89c1cc9144885bbf12eb843732f0d43eb87c255881a11bb07a0fe6513",
+      "00_package_installs.py": "8d4d798dc6f98005487741ce05a2794d5a4d04dbb7bc08916534683521c969f1",
+      "00_pipeline.py": "9a47549e60b17e8489540e3293ee35d3c3e7e6b5f572816909dc3afcb9aff6f8",
+      "01_chargement_donnees.py": "253ead23f6bf962de9ea85eae2083b78b3d9cf793f890497f3a6e62314d8945c",
+      "02_controle_qualite.py": "6d1b4ecadfdd4ca7f3a0601691af3de9ac8e916f5f676c285c5c4ea9e8c4fcc5",
+      "03_extraction_entropies.py": "86d7b50cdc8f100cb8b60530ac133a43641a1abce5709f21b668deac93b77e80",
+      "04_fusion_harmonisation.py": "e45f1d0faa0d3a3c1e7de1d2eb35a41aac58f7596bbc8585f5a3073a3ab8ad53",
+      "05_classification_binaire.py": "c28f75425ec1b0f87fb6e48d9ed7946d94ad227520eae39fa109509c89644845",
+      "06_classification_multiclasse.py": "c41b111f2a35c979d9f6f9d58072b0482bae917a9c15cbd6e55f85743c984927",
+      "07_reseaux_neurones.py": "77255896c6c5c51cce1ed690905843db5b7b9df0067798f0c3ac140aea2d4320",
+      "08_statistiques_groupes.py": "b7d8ec6dcd8c55ebeea6b924cf9441c17aba3035556df8fdb71e39d2c59f9e19",
+      "09_interpretabilite.py": "f1cc2eaedb62cf48109401ef7e151d5913c6dd4137832d50706e4278f573ebc1",
+      "10_synthese_resultats.py": "cffc74cec895931cceea8720469e6f2ccbc1d4a3d8da40f75844b3611e9f009b",
+      "download_data.py": "255d8b08d3fd17aa2d32bbe28855fe5e16a77e4983fde8f5a27a6ebc224dbf3c",
+      "eeg_cache_pipeline.py": "a1bd8505044ad326b4ffcfb336e01ba474b315ffea423a7740a805868d69e61e",
+      "eeg_config.py": "235a59607a11d32605b2a7e98a81db7cd39127cb892014f07890645ff0cc9fcb",
+      "eeg_donnees.py": "2da6a1b28b52b66cef6b7c10100438c681d8c3bcc8cf38fb954f0fecac90b54b",
+      "eeg_fenetres.py": "5fdbca0a47ec48742cb4a5a4836bf4446e19155b04cfbbaf8042d10556c20232",
+      "eeg_gpu_entropies.py": "419df69a39d5c20802d411410338cb7986749a6cfab5aba37efebd0a73cf8e29",
+      "eeg_harmonisation.py": "76615eb3665473273e9db02258ac9f6427898835f900c95e38a7504dad2922f5",
+      "eeg_modeles_sauvegardes.py": "42b5c19992e1358c2fc2fd09980fc170ae272914e5c0bd5613406d26553a0577",
+      "eeg_pretraitement.py": "bb1001e780950f8bef2ec7cfb8b4bed7ff520db10cb125ed33bd581b58f1ecd3",
+      "eeg_reprise.py": "b2aeac2db8ccf84fd3dcf0556876b2a9cd6c11ab0281aaf26af3d62bc8370059",
+      "eeg_tuning.py": "de0d7058a7b52adf54a597f8152502ffd1e70f044b3e28c6e307906b806bb651",
+      "eeg_utils.py": "9d878cfc1abe546be3d895e9638a85b68c694678c13f921f870601979700fa92",
+      "entropy_features.py": "0f8d75252e37be93844bab7a10b5cff1b29c6b998acd3d0d071431762a3b4f97",
+      "extract_entropy.py": "10f87dece16c040649da3a699d6653aee2a2e31e38c7718ce5e09fef0254d45c",
+      "gpu_setup.py": "7a163fa97e1e7ec7eb36d148d41840ccd901c96561b08bcee52fba9925467919",
+      "leakage_audit.py": "d09e38c60230db517fa2ea1f861b1734594417916cc1316ecef26ae33db4eb8a",
+      "load_eeg.py": "5e3f61bf992e5416b984e3cf71604effe5aef7f11e1017d976428d053321111a",
+      "model_tuning.py": "175735dd0376c7c55ad8d89e31c7c0e18c75ee1ce7a2114e91e603b9e29bf8d0",
+      "pooled_classification.py": "31c11ebf1ee4208ec6669b6d556b577bb055cd8c9a36c56d7017c4d1034bfeba",
+      "shap_analysis.py": "f8bdefeb0d947fb20fb346afcf7ac1d38de12c3384bb528b54b21d3ba2775e16"
+    }
+  }
+}
