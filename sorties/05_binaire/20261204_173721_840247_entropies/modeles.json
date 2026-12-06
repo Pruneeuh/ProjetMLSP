@@ -1,0 +1,567 @@
+{
+  "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+  "empreintes": {
+    "fusion.json": "90c472889673340e47f5a8351090be80ed6aaaf4c38e4a0943372ea8e8b13982",
+    "partition_sujets.csv": "18c76c99253fd9ea0948ae8d5820e454b6de0622dac459230acdb9a85df95812",
+    "fenetres_depression.csv": "f7a013d354251b0767565b9318261f1c597243bf06c0d476865b0bbe80b03fc1",
+    "fenetres_schizophrenie.csv": "ca43c71eaf8aa12388ca0f598ee99af7f4c4e13f8980ec0c92ac19b70bbab2bd",
+    "fenetres_anxiete.csv": "204bfad83925c0b7601ec7c5235fb7da14c3d00721f83b98d5229da1565dd9bf"
+  },
+  "arguments": {
+    "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+    "bases": [
+      "depression",
+      "schizophrenie",
+      "anxiete"
+    ],
+    "canaux_communs": false,
+    "canaux_origine": null,
+    "modeles": [
+      "reference_majoritaire",
+      "regression_logistique",
+      "mlp",
+      "svm",
+      "knn",
+      "foret_aleatoire",
+      "lda",
+      "xgboost",
+      "lightgbm"
+    ],
+    "caracteristiques": "entropies",
+    "sans_reference_amplitude": false,
+    "plis": 5,
+    "validation_croisee": true,
+    "repetitions": 3,
+    "graine": 7030,
+    "c": 1.0,
+    "mlp_couches": [
+      16
+    ],
+    "mlp_alpha": 1.0,
+    "cv_imbriquee": false,
+    "sans_tuning": false,
+    "profil_tuning": "comprehensive",
+    "plis_internes": null,
+    "tirages_tuning": null,
+    "cpu": false,
+    "rapids": true,
+    "ablation": false,
+    "reprendre": true,
+    "sortie_entropies": true,
+    "permutations": 0,
+    "permutation_modeles": [
+      "regression_logistique"
+    ],
+    "devices": {
+      "xgboost": "cuda",
+      "lightgbm": "cuda"
+    },
+    "rapids_actif": false
+  },
+  "modeles": [
+    {
+      "tache": "binaire_depression",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__regression_logistique__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__regression_logistique__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__regression_logistique__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__mlp__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__mlp__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__mlp__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__svm__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__svm__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__svm__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__knn__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__knn__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__knn__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__foret_aleatoire__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__foret_aleatoire__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__foret_aleatoire__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__lda__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__lda__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__lda__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__xgboost__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__xgboost__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__xgboost__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_depression__lightgbm__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_depression__lightgbm__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_depression",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_depression__lightgbm__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__regression_logistique__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__regression_logistique__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__regression_logistique__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__mlp__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__mlp__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__mlp__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__svm__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__svm__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__svm__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__knn__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__knn__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__knn__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__foret_aleatoire__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__foret_aleatoire__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__foret_aleatoire__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__lda__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__lda__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__lda__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__xgboost__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__xgboost__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__xgboost__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_schizophrenie__lightgbm__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_schizophrenie__lightgbm__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_schizophrenie",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_schizophrenie__lightgbm__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__regression_logistique__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__regression_logistique__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__regression_logistique__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__mlp__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__mlp__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "mlp",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__mlp__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__svm__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__svm__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "svm",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__svm__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__knn__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__knn__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "knn",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__knn__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__foret_aleatoire__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__foret_aleatoire__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "foret_aleatoire",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__foret_aleatoire__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__lda__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__lda__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "lda",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__lda__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__xgboost__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__xgboost__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "xgboost",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__xgboost__aucune__r003.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/binaire_anxiete__lightgbm__aucune__r001.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/binaire_anxiete__lightgbm__aucune__r002.joblib"
+    },
+    {
+      "tache": "binaire_anxiete",
+      "modele": "lightgbm",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/binaire_anxiete__lightgbm__aucune__r003.joblib"
+    }
+  ]
+}

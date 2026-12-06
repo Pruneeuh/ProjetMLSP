@@ -1,0 +1,154 @@
+{
+  "portee": "Évaluation exploratoire sur un test partagé ; choisir le meilleur modèle sur ce test est optimiste.",
+  "bases": {
+    "depression": {
+      "dossier": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+      "canaux": [
+        "Fp1",
+        "Fp2",
+        "F7",
+        "F3",
+        "Fz",
+        "F4",
+        "F8",
+        "T7",
+        "C3",
+        "Cz",
+        "C4",
+        "T8",
+        "P7",
+        "P3",
+        "Pz",
+        "P4",
+        "P8",
+        "O1",
+        "O2"
+      ],
+      "sujets": 56,
+      "fenetres": 1664,
+      "groupes": 56,
+      "variables": 1045
+    },
+    "schizophrenie": {
+      "dossier": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+      "canaux": [
+        "F7",
+        "F3",
+        "F4",
+        "F8",
+        "T7",
+        "C3",
+        "Cz",
+        "C4",
+        "T8",
+        "P7",
+        "P3",
+        "Pz",
+        "P4",
+        "P8",
+        "O1",
+        "O2"
+      ],
+      "sujets": 83,
+      "fenetres": 498,
+      "groupes": 83,
+      "variables": 880
+    },
+    "anxiete": {
+      "dossier": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+      "canaux": [
+        "AF3",
+        "AF4",
+        "F7",
+        "F3",
+        "F4",
+        "F8",
+        "FC5",
+        "FC6",
+        "T7",
+        "T8",
+        "P7",
+        "P8",
+        "O1",
+        "O2"
+      ],
+      "sujets": 38,
+      "fenetres": 1140,
+      "groupes": 38,
+      "variables": 770
+    }
+  },
+  "classes": [
+    "temoin",
+    "trouble"
+  ],
+  "validation": "Partition 80/20 groupée de 04 ; 3 ajustements sur le même test ; probabilités moyennées par sujet ; ablation et permutations en CV sur train seulement.",
+  "figures": [
+    "roc_depression.png",
+    "confusion_depression.png",
+    "roc_schizophrenie.png",
+    "confusion_schizophrenie.png",
+    "roc_anxiete.png",
+    "confusion_anxiete.png"
+  ],
+  "ajustements_non_converges": 0,
+  "duree_s": 5.8,
+  "arguments": {
+    "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+    "bases": [
+      "depression",
+      "schizophrenie",
+      "anxiete"
+    ],
+    "canaux_communs": false,
+    "canaux_origine": null,
+    "modeles": [
+      "reference_majoritaire",
+      "regression_logistique",
+      "mlp",
+      "svm",
+      "knn",
+      "foret_aleatoire",
+      "lda",
+      "xgboost",
+      "lightgbm"
+    ],
+    "caracteristiques": "entropies",
+    "sans_reference_amplitude": false,
+    "plis": 5,
+    "validation_croisee": true,
+    "repetitions": 3,
+    "graine": 7030,
+    "c": 1.0,
+    "mlp_couches": [
+      16
+    ],
+    "mlp_alpha": 1.0,
+    "cv_imbriquee": false,
+    "sans_tuning": false,
+    "profil_tuning": "comprehensive",
+    "plis_internes": null,
+    "tirages_tuning": null,
+    "cpu": false,
+    "rapids": true,
+    "ablation": false,
+    "reprendre": true,
+    "sortie_entropies": true,
+    "permutations": 0,
+    "permutation_modeles": [
+      "regression_logistique"
+    ],
+    "devices": {
+      "xgboost": "cuda",
+      "lightgbm": "cuda"
+    },
+    "rapids_actif": false
+  },
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "matplotlib": "3.11.1+computecanada",
+    "xgboost": "3.2.0+computecanada"
+  }
+}

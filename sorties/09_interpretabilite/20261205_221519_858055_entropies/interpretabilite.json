@@ -1,0 +1,47 @@
+{
+  "methode": "Modèles 05/06 sauvegardés ; SHAP absolu moyen par fenêtre puis par participant test ; permutation des trajectoires entre participants test.",
+  "portee": "Interprétation exploratoire du test commun ; pas une validation indépendante.",
+  "sources": {
+    "binaire_depression": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/05_binaire/20261205_181636_794236_entropies",
+    "binaire_schizophrenie": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/05_binaire/20261205_181636_794236_entropies",
+    "binaire_anxiete": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/05_binaire/20261205_181636_794236_entropies",
+    "multiclasse": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/06_multiclasse/20261205_181645_185271_entropies"
+  },
+  "figures": [
+    "importance_binaire_depression.png",
+    "importance_binaire_schizophrenie.png",
+    "importance_binaire_anxiete.png",
+    "importance_multiclasse.png"
+  ],
+  "arguments": {
+    "binaire": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/05_binaire/20261205_181636_794236_entropies",
+    "multiclasse": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/06_multiclasse/20261205_181645_185271_entropies",
+    "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+    "taches": [
+      "binaire_depression",
+      "binaire_schizophrenie",
+      "binaire_anxiete",
+      "multiclasse"
+    ],
+    "modele": "regression_logistique",
+    "caracteristiques": "entropies",
+    "harmonisation": "zscore",
+    "repetitions": null,
+    "tirages": 5,
+    "graine": 7030,
+    "cpu": false,
+    "rapids": true,
+    "shap": true,
+    "sortie_entropies": true,
+    "shap_sujets": 40,
+    "shap_fond": 20,
+    "shap_echantillons": 100
+  },
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "matplotlib": "3.11.1+computecanada",
+    "shap": "0.51.0+computecanada"
+  }
+}

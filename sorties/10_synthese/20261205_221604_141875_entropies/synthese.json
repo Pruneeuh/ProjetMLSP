@@ -1,0 +1,32 @@
+{
+  "dossiers": {
+    "binaire": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/05_binaire/20261205_181636_794236_entropies",
+    "multiclasse": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/06_multiclasse/20261205_181645_185271_entropies",
+    "profond": null
+  },
+  "bootstrap": 1000,
+  "figures": [
+    "calibration_binaire_anxiete.png",
+    "calibration_binaire_depression.png",
+    "calibration_binaire_schizophrenie.png",
+    "synthese_exactitude.png"
+  ],
+  "arguments": {
+    "binaire": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/05_binaire/20261205_181636_794236_entropies",
+    "multiclasse": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/06_multiclasse/20261205_181645_185271_entropies",
+    "profond": null,
+    "sans_profond": true,
+    "interpretabilite": "/home/ulaval.ca/kebel33/work/ProjetMLSP-updated/sorties/09_interpretabilite/20261205_221519_858055_entropies",
+    "sortie_entropies": true,
+    "bootstrap": 1000,
+    "graine": 7030,
+    "reference": "regression_logistique"
+  },
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scipy": "1.18.1+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "matplotlib": "3.11.1+computecanada"
+  }
+}

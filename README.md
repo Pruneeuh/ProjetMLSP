@@ -67,6 +67,18 @@ Démarrer Jupyter avec les modules chargés et sélectionner ce noyau. Le notebo
 première cellule et passer directement à la cellule du pipeline. Régler le chemin du dépôt
 dans la première cellule si nécessaire.
 
+Pour examiner si les caractéristiques permettent de reconnaître la base d'origine
+chez les témoins, utiliser `_pipeline_control_multisite_test.ipynb` avec
+`controle_multisite.py`. Le test compare entropies, puissance et LZC sur les mêmes
+plis groupés, uniquement parmi les témoins d'entraînement ; il n'utilise pas le test
+diagnostique. Les résultats, prédictions et journaux sont écrits dans un nouveau
+dossier sous `sorties/controle_multisite_temoins/`. Un TreeSHAP explique les
+forêts de prédiction de base sur des fenêtres hors pli, avec des résultats par
+variable, famille et participant ; les familles regroupent a posteriori les
+contributions signées des variables. Le z-score par base exige de
+connaître la base de chaque fenêtre de validation. Ces résultats ne prouvent ni
+que le modèle diagnostique utilise l'effet de site ni que celui-ci est absent.
+
 Le calcul complet peut durer longtemps. Pour un essai seulement :
 
 ```bash

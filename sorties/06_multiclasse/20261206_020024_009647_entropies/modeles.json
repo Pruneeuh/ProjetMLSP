@@ -1,0 +1,757 @@
+{
+  "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+  "empreintes": {
+    "fusion.json": "90c472889673340e47f5a8351090be80ed6aaaf4c38e4a0943372ea8e8b13982",
+    "partition_sujets.csv": "18c76c99253fd9ea0948ae8d5820e454b6de0622dac459230acdb9a85df95812",
+    "fenetres_communes.csv": "92b5465d756a21e05b50484544dd87431c52e440bf8a8026f776afac9b23e25d"
+  },
+  "arguments": {
+    "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+    "caracteristiques": "entropies",
+    "harmonisations": [
+      "zscore",
+      "filtrage",
+      "coral",
+      "filtrage_coral"
+    ],
+    "modeles": [
+      "regression_logistique",
+      "mlp",
+      "svm",
+      "knn",
+      "foret_aleatoire",
+      "lda",
+      "xgboost",
+      "lightgbm"
+    ],
+    "xgboost": false,
+    "sans_tuning": false,
+    "profil_tuning": "comprehensive",
+    "plis_internes": null,
+    "tirages_tuning": null,
+    "cpu": false,
+    "rapids": true,
+    "coral_composantes": 20,
+    "filtrage_fraction": 0.5,
+    "filtrage_arbres": 200,
+    "plis": 5,
+    "validation_croisee": true,
+    "repetitions": 3,
+    "permutations": 0,
+    "permutation_modeles": [
+      "regression_logistique"
+    ],
+    "graine": 7030,
+    "c": 1.0,
+    "mlp_couches": [
+      16
+    ],
+    "mlp_alpha": 1.0,
+    "lodo_calibration": 0.5,
+    "sans_controles_site": true,
+    "sans_permutations": false,
+    "sans_lodo": true,
+    "reprendre": true,
+    "sortie_entropies": true,
+    "devices": {
+      "xgboost": "cuda",
+      "lightgbm": "cuda"
+    },
+    "rapids_actif": false
+  },
+  "modeles": [
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__regression_logistique__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__mlp__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__svm__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__knn__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__foret_aleatoire__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lda__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__xgboost__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "zscore",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lightgbm__zscore__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__regression_logistique__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__mlp__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__svm__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__knn__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__foret_aleatoire__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lda__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__xgboost__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "filtrage",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lightgbm__filtrage__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__regression_logistique__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__mlp__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__svm__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__knn__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__foret_aleatoire__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lda__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__xgboost__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lightgbm__coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__regression_logistique__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__mlp__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__svm__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__knn__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__foret_aleatoire__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lda__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__xgboost__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "filtrage_coral",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__lightgbm__filtrage_coral__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 1,
+      "fichier": "modeles/multiclasse__regression_logistique__aucune__r001.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__regression_logistique__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__mlp__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__svm__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__knn__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__foret_aleatoire__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lda__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__xgboost__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "zscore",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lightgbm__zscore__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__regression_logistique__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__mlp__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__svm__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__knn__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__foret_aleatoire__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lda__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__xgboost__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "filtrage",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lightgbm__filtrage__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__regression_logistique__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__mlp__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__svm__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__knn__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__foret_aleatoire__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lda__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__xgboost__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lightgbm__coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__regression_logistique__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__mlp__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__svm__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__knn__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__foret_aleatoire__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lda__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__xgboost__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "filtrage_coral",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__lightgbm__filtrage_coral__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 2,
+      "fichier": "modeles/multiclasse__regression_logistique__aucune__r002.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__regression_logistique__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__mlp__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__svm__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__knn__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__foret_aleatoire__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lda__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__xgboost__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "zscore",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lightgbm__zscore__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__regression_logistique__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__mlp__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__svm__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__knn__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__foret_aleatoire__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lda__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__xgboost__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "filtrage",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lightgbm__filtrage__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__regression_logistique__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__mlp__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__svm__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__knn__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__foret_aleatoire__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lda__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__xgboost__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lightgbm__coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__regression_logistique__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "mlp",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__mlp__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "svm",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__svm__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "knn",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__knn__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "foret_aleatoire",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__foret_aleatoire__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lda",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lda__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "xgboost",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__xgboost__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "lightgbm",
+      "harmonisation": "filtrage_coral",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__lightgbm__filtrage_coral__r003.joblib"
+    },
+    {
+      "tache": "multiclasse",
+      "modele": "regression_logistique",
+      "harmonisation": "aucune",
+      "repetition": 3,
+      "fichier": "modeles/multiclasse__regression_logistique__aucune__r003.joblib"
+    }
+  ]
+}

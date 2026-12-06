@@ -1,0 +1,149 @@
+{
+  "portee": "Évaluation exploratoire sur un test partagé ; choix du meilleur modèle sur ce test optimiste ; ordre des électrodes schizophrénie/anxiété supposé.",
+  "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+  "dossiers_extraction": {
+    "depression": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/03_extraction/depression_20261128_160437_117851",
+    "schizophrenie": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/03_extraction/schizophrenie_20261128_183309_196588",
+    "anxiete": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/03_extraction/anxiete_20261128_191025_705750"
+  },
+  "canaux_communs": [
+    "F7",
+    "F3",
+    "F4",
+    "F8",
+    "T7",
+    "T8",
+    "P7",
+    "P8",
+    "O1",
+    "O2"
+  ],
+  "effectifs": {
+    "depression": {
+      "temoins": 27,
+      "trouble": 29,
+      "groupes": 56
+    },
+    "schizophrenie": {
+      "temoins": 39,
+      "trouble": 44,
+      "groupes": 83
+    },
+    "anxiete": {
+      "temoins": 15,
+      "trouble": 23,
+      "groupes": 38
+    }
+  },
+  "harmonisations": {
+    "zscore": "z-score par base sur les témoins d'entraînement du pli",
+    "filtrage": "z-score puis retrait de 50% des variables prédisant la base (forêt d'arbres extrêmes, 200 arbres)",
+    "coral": "z-score, ACP 20 composantes sur les témoins, CORAL Ledoit-Wolf",
+    "filtrage_coral": "filtrage puis CORAL"
+  },
+  "validation": "Partition 80/20 groupée de 04, 3 ajustements sur le même test ; diagnostics et permutations sur train uniquement.",
+  "figures": [
+    "matrice_confusion_reference_majoritaire__zscore.png",
+    "matrice_confusion_regression_logistique__zscore.png",
+    "matrice_confusion_mlp__zscore.png",
+    "matrice_confusion_svm__zscore.png",
+    "matrice_confusion_knn__zscore.png",
+    "matrice_confusion_foret_aleatoire__zscore.png",
+    "matrice_confusion_lda__zscore.png",
+    "matrice_confusion_xgboost__zscore.png",
+    "matrice_confusion_lightgbm__zscore.png",
+    "matrice_confusion_reference_amplitude__zscore.png",
+    "matrice_confusion_regression_logistique__filtrage.png",
+    "matrice_confusion_mlp__filtrage.png",
+    "matrice_confusion_svm__filtrage.png",
+    "matrice_confusion_knn__filtrage.png",
+    "matrice_confusion_foret_aleatoire__filtrage.png",
+    "matrice_confusion_lda__filtrage.png",
+    "matrice_confusion_xgboost__filtrage.png",
+    "matrice_confusion_lightgbm__filtrage.png",
+    "matrice_confusion_reference_amplitude__filtrage.png",
+    "matrice_confusion_regression_logistique__coral.png",
+    "matrice_confusion_mlp__coral.png",
+    "matrice_confusion_svm__coral.png",
+    "matrice_confusion_knn__coral.png",
+    "matrice_confusion_foret_aleatoire__coral.png",
+    "matrice_confusion_lda__coral.png",
+    "matrice_confusion_xgboost__coral.png",
+    "matrice_confusion_lightgbm__coral.png",
+    "matrice_confusion_reference_amplitude__coral.png",
+    "matrice_confusion_regression_logistique__filtrage_coral.png",
+    "matrice_confusion_mlp__filtrage_coral.png",
+    "matrice_confusion_svm__filtrage_coral.png",
+    "matrice_confusion_knn__filtrage_coral.png",
+    "matrice_confusion_foret_aleatoire__filtrage_coral.png",
+    "matrice_confusion_lda__filtrage_coral.png",
+    "matrice_confusion_xgboost__filtrage_coral.png",
+    "matrice_confusion_lightgbm__filtrage_coral.png",
+    "matrice_confusion_reference_amplitude__filtrage_coral.png",
+    "matrice_confusion_regression_logistique__aucune.png",
+    "matrice_confusion_reference_amplitude__aucune.png"
+  ],
+  "ajustements_non_converges": 0,
+  "duree_s": 21.0,
+  "arguments": {
+    "fusion": "/home/ulaval.ca/kebel33/work/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+    "caracteristiques": "entropies",
+    "harmonisations": [
+      "zscore",
+      "filtrage",
+      "coral",
+      "filtrage_coral"
+    ],
+    "modeles": [
+      "regression_logistique",
+      "mlp",
+      "svm",
+      "knn",
+      "foret_aleatoire",
+      "lda",
+      "xgboost",
+      "lightgbm"
+    ],
+    "xgboost": false,
+    "sans_tuning": false,
+    "profil_tuning": "comprehensive",
+    "plis_internes": null,
+    "tirages_tuning": null,
+    "cpu": false,
+    "rapids": true,
+    "coral_composantes": 20,
+    "filtrage_fraction": 0.5,
+    "filtrage_arbres": 200,
+    "plis": 5,
+    "validation_croisee": true,
+    "repetitions": 3,
+    "permutations": 0,
+    "permutation_modeles": [
+      "regression_logistique"
+    ],
+    "graine": 7030,
+    "c": 1.0,
+    "mlp_couches": [
+      16
+    ],
+    "mlp_alpha": 1.0,
+    "lodo_calibration": 0.5,
+    "sans_controles_site": true,
+    "sans_permutations": false,
+    "sans_lodo": true,
+    "reprendre": true,
+    "sortie_entropies": true,
+    "devices": {
+      "xgboost": "cuda",
+      "lightgbm": "cuda"
+    },
+    "rapids_actif": false
+  },
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "matplotlib": "3.11.1+computecanada",
+    "xgboost": "3.2.0+computecanada"
+  }
+}
