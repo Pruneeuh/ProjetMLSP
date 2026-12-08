@@ -38,6 +38,7 @@ Usage :
     python 06_classification_multiclasse.py --harmonisations zscore coral --coral-composantes 10
     python 06_classification_multiclasse.py --sans-permutations --sans-lodo --repetitions 3   # rapide
     python 06_classification_multiclasse.py --caracteristiques etendues_puissances
+    python 06_classification_multiclasse.py --tache binaire-combine --plis 5 --plis-internes 4 --shap
 
 Dépendances : numpy pandas scipy scikit-learn matplotlib xgboost lightgbm
 """
@@ -45,6 +46,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
+from runpy import run_path
 
 RAPIDS_ACTIF = False
 if __name__ == "__main__" and "--rapids" in sys.argv and "--cpu" not in sys.argv:
@@ -65,7 +67,7 @@ from eeg_modeles_sauvegardes import ecrire_manifeste, empreintes_fusion, sauvega
 from eeg_reprise import Reprise
 from eeg_utils import (Compteur, arguments_dict, ecrire_json, entete, fmt_table, log,
                        multiclass_scores, nouveau_dossier, p_valeur_permutation, plot_confusion, plt_agg,
-                       require, summarise, versions, xgboost_disponible)
+                       require, scores_binaires, summarise, versions, xgboost_disponible)
 
 
 def tuned_model(nom, x, y, groups, strata, bases, ref, method, seed, args):
@@ -412,9 +414,187 @@ def plot_site_controls(site_summary, out):
     return "controle_site_temoins.png"
 
 
+class RepriseCvBinaire:
+    """Conserver les réglages associés aux prédictions de chaque pli externe."""
+
+    def __init__(self, reprise, modele, reglages, out):
+        self.reprise = reprise
+        self.modele = modele
+        self.reglages = reglages
+        self.out = out
+        self.choix = None
+
+    def ajouter(self, cle, choix):
+        self.reglages.append({"modele": self.modele, "pli": cle[-1], **choix})
+        ecrire_json(self.out / "reglages_cv.json", self.reglages)
+
+    def charger(self, cle):
+        saved = self.reprise.charger(cle)
+        if saved is None:
+            return None
+        self.ajouter(cle, saved["choix"])
+        return saved["predictions"]
+
+    def enregistrer(self, cle, predictions):
+        require(self.choix is not None, "Réglages du pli absents.")
+        self.reprise.enregistrer(cle, {"predictions": predictions, "choix": self.choix})
+        self.ajouter(cle, self.choix)
+        self.choix = None
+
+
+def analyse_binaire_combine(ent, meta, finfo, fdir, empreintes, args):
+    """Classification trouble/témoin sur les trois bases avec CV imbriquée sur train."""
+    import joblib
+
+    y = meta["label_binaire"].to_numpy(dtype=int)
+    require(set(meta["base"]) == set(BASES) and set(y) == {0, 1},
+            "Les trois bases et les deux étiquettes binaires sont nécessaires.")
+    effectifs = meta.groupby(["partition", "base", "label_binaire"])["groupe"].nunique()
+    for partition in ("train", "test"):
+        for base in BASES:
+            for label in (0, 1):
+                require(effectifs.get((partition, base, label), 0) > 0,
+                        f"Groupe absent : {partition}, {base}, étiquette {label}.")
+    train = np.flatnonzero(meta["partition"].eq("train"))
+    test = np.flatnonzero(meta["partition"].eq("test"))
+    require(not set(meta["groupe"].iloc[train]) & set(meta["groupe"].iloc[test]),
+            "Un groupe apparaît dans train et test.")
+    x = ent.replace([np.inf, -np.inf], np.nan).to_numpy(dtype=float)
+    groups = meta["groupe"].to_numpy()
+    strata = strates(meta)
+    train_meta = meta.iloc[train].reset_index(drop=True)
+    xt, yt, gt, st = x[train], y[train], groups[train], strata[train]
+    modeles = ["reference_majoritaire", *args.modeles]
+    out = nouveau_dossier("binaire_combine")
+    options_reprise = argparse.Namespace(**{k: v for k, v in vars(args).items() if k != "cv_seulement"})
+    reprise = Reprise("binaire_combine", options_reprise, empreintes, out)
+    ecrire_json(out / "parametres.json", {
+        "fusion": fdir, "caracteristiques": args.caracteristiques,
+        "canaux_communs": finfo["canaux_communs"], "modeles": modeles,
+        "profil_tuning": args.profil_tuning, "plis_externes": args.plis,
+        "plis_internes": args.plis_internes, "graine": args.graine, "devices": args.devices,
+        "harmonisation": "aucune", "partition": "partition_sujets.csv",
+        "classes": {"0": "temoin", "1": "trouble"}, "shap": args.shap,
+        "modeles_shap": args.modeles_shap if args.shap else [],
+        "shap_fond": args.shap_fond, "shap_sujets": args.shap_sujets,
+    })
+    effectifs.rename("groupes").reset_index().to_csv(out / "effectifs.csv", index=False)
+    log(f"Résultats : {out}")
+    cv_metrics, cv_preds, cv_reglages = [], [], []
+    for nom in modeles:
+        cache = RepriseCvBinaire(reprise, nom, cv_reglages, out)
+
+        def predire(tr, va):
+            log(f"  CV {nom} : {len(va)} fenêtres de validation")
+            model, cache.choix = tune_and_fit(
+                nom, xt[tr], yt[tr], gt[tr], st[tr], args.graine, args.devices,
+                profile=args.profil_tuning, inner_folds=args.plis_internes, draws=args.tirages_tuning)
+            model.fit(xt[tr], yt[tr])
+            return predict_proba(model, xt[va], 2)
+
+        metrics, preds = evaluer_cv_train(train_meta, yt, st, args.plis, args.graine, [0, 1],
+                                          predire, cache, ["binaire_combine_cv", nom])
+        preds = preds.rename(columns={"proba_0": "proba_temoin", "proba_1": "proba_trouble"})
+        for index, row in metrics.iterrows():
+            subset = preds if row["pli"] == 0 else preds.loc[preds["pli"].eq(row["pli"])]
+            for key, value in scores_binaires(subset["classe"], subset["prediction"]).items():
+                metrics.loc[index, key] = value
+        metrics.insert(0, "modele", nom)
+        preds.insert(0, "modele", nom)
+        cv_metrics.append(metrics)
+        cv_preds.append(preds)
+        pd.concat(cv_metrics, ignore_index=True).to_csv(out / "metriques_cv.csv", index=False)
+        pd.concat(cv_preds, ignore_index=True).to_csv(out / "predictions_cv.csv", index=False)
+    cv_all = pd.concat(cv_metrics, ignore_index=True)
+    summarise(cv_all.loc[cv_all["pli"].ne(0)].drop(columns="pli"), ["modele"]).to_csv(
+        out / "resume_cv.csv", index=False)
+    if args.cv_seulement:
+        log("CV terminée ; test et SHAP non exécutés (--cv-seulement).")
+        log(f"SORTIE : {out}")
+        return out
+
+    metrics, per_base, predictions, reglages, records = [], [], [], [], []
+    for nom in modeles:
+        log(f"  Test final : {nom}")
+        cle = ["binaire_combine_test", nom]
+        saved = reprise.charger(cle)
+        if saved is None:
+            model, choix = tune_and_fit(
+                nom, xt, yt, gt, st, args.graine, args.devices, profile=args.profil_tuning,
+                inner_folds=args.plis_internes, draws=args.tirages_tuning)
+            model.fit(xt, yt)
+            p_fenetres = predict_proba(model, x[test], 2)
+            record = (sauvegarder_modele(out, "binaire_combine", nom, "aucune", 1, model)
+                      if nom != "reference_majoritaire" else None)
+            saved = (p_fenetres, choix, record)
+            reprise.enregistrer(cle, saved, [record["fichier"]] if record else [])
+        p_fenetres, choix, record = saved
+        if record:
+            records.append(record)
+        participants, p = moyenner_sujets(meta.iloc[test], y[test], p_fenetres)
+        actual = participants["classe"].to_numpy()
+        scores, pred = multiclass_scores(actual, p, [0, 1])
+        scores.update(scores_binaires(actual, pred))
+        tn, fp, fn, tp = confusion_matrix(actual, pred, labels=[0, 1]).ravel()
+        metrics.append({"modele": nom, "n_sujets": len(actual), **scores,
+                        "vrais_temoins": tn, "faux_troubles": fp,
+                        "faux_temoins": fn, "vrais_troubles": tp})
+        for base in BASES:
+            mask = participants["base"].eq(base).to_numpy()
+            base_scores, base_pred = multiclass_scores(actual[mask], p[mask], [0, 1])
+            base_scores.update(scores_binaires(actual[mask], base_pred))
+            per_base.append({"modele": nom, "base": base, "n_sujets": int(mask.sum()), **base_scores})
+        pred_df = participants.reset_index()[["subject_id", "groupe", "base", "classe"]].copy()
+        pred_df["modele"], pred_df["prediction"] = nom, pred
+        pred_df["proba_temoin"], pred_df["proba_trouble"] = p[:, 0], p[:, 1]
+        predictions.append(pred_df)
+        reglages.append({"modele": nom, **choix})
+        pd.DataFrame(metrics).to_csv(out / "metriques_test.csv", index=False)
+        pd.DataFrame(per_base).to_csv(out / "metriques_par_base.csv", index=False)
+        pd.concat(predictions, ignore_index=True).to_csv(out / "predictions_test.csv", index=False)
+        ecrire_json(out / "reglages.json", reglages)
+    ecrire_manifeste(out, fdir, empreintes, arguments_dict(args), records)
+
+    if args.shap:
+        expliquer = run_path(str(Path(__file__).with_name("09_interpretabilite.py")))["expliquer_shap"]
+        ecrire_json(out / "interpretabilite.json", {
+            "tache": "binaire_combine", "fusion": fdir, "modeles": args.modeles_shap,
+            "graine": args.graine, "shap_fond_max": args.shap_fond,
+            "shap_sujets_max": args.shap_sujets, "partition_expliquee": "test",
+            "methode": "SHAP absolu moyen par fenêtre puis par participant test ; modèles ajustés sur train.",
+            "echelles": {"regression_logistique": "log-odds trouble", "foret_aleatoire": "probabilités par classe"},
+        })
+        results = []
+        for nom in args.modeles_shap:
+            log(f"  SHAP : {nom}")
+            record = next(r for r in records if r["modele"] == nom)
+            model = joblib.load(out / record["fichier"])
+            result = expliquer(model, nom, xt, x[test], ent.columns, 2, args, args.graine,
+                               meta.iloc[train]["subject_id"].to_numpy(),
+                               meta.iloc[test]["subject_id"].to_numpy())
+            result.insert(0, "modele", nom)
+            result.insert(0, "tache", "binaire_combine")
+            results.append(result)
+            pd.concat(results, ignore_index=True).to_csv(out / "shap_valeurs.csv", index=False)
+            top = result.loc[result["classe"].eq("trouble")].nlargest(20, "shap_abs_moyen").iloc[::-1]
+            require(not top.empty, f"{nom} : aucune valeur SHAP pour la classe trouble.")
+            plt = plt_agg()
+            fig, ax = plt.subplots(figsize=(10, max(4, len(top) * 0.32)))
+            ax.barh(top["variable"], top["shap_abs_moyen"])
+            ax.set_xlabel("Importance SHAP absolue moyenne")
+            ax.set_title(f"Classe trouble : {nom}")
+            fig.tight_layout()
+            fig.savefig(out / f"shap_{nom}.png", dpi=150)
+            plt.close(fig)
+    log(f"SORTIE : {out}")
+    return out
+
+
 # --------------------------------------------------------------------------- principal
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--tache", choices=["multiclasse", "binaire-combine"], default="multiclasse",
+                   help="Binaire combiné : toutes les bases, sans harmonisation, CV imbriquée puis test.")
     p.add_argument("--fusion", type=Path, default=None, help="Dossier de 04_fusion (défaut : le plus récent).")
     p.add_argument("--caracteristiques", choices=["classiques", "etendues", "entropies", "etendues_puissances"],
                    default="etendues_puissances",
@@ -452,7 +632,33 @@ def main():
     p.add_argument("--sans-lodo", action="store_true")
     p.add_argument("--reprendre", action="store_true", help="Réutiliser les calculs terminés compatibles.")
     p.add_argument("--sortie-entropies", action="store_true", help="Identifier le dossier de sortie comme entropies seules.")
+    p.add_argument("--shap", action="store_true", help="En mode binaire combiné, expliquer les modèles sur test.")
+    p.add_argument("--modeles-shap", nargs="+", choices=["regression_logistique", "foret_aleatoire"],
+                   default=["regression_logistique", "foret_aleatoire"])
+    p.add_argument("--shap-fond", type=int, default=20)
+    p.add_argument("--shap-sujets", type=int, default=40)
+    p.add_argument("--shap-echantillons", type=int, default=100)
+    p.add_argument("--cv-seulement", action="store_true",
+                   help="Mode binaire combiné : enregistrer la CV sans évaluer test ni calculer SHAP.")
     args = p.parse_args()
+    if args.tache == "binaire-combine":
+        if args.sans_tuning:
+            p.error("Le mode binaire combiné exige le réglage imbriqué.")
+        inutiles = {"--harmonisations", "--repetitions", "--permutations", "--permutation-modeles",
+                    "--sans-controles-site", "--sans-permutations", "--sans-lodo", "--lodo-calibration",
+                    "--coral-composantes", "--filtrage-fraction", "--filtrage-arbres", "--sortie-entropies"}
+        fournis = sorted({arg.split("=")[0] for arg in sys.argv[1:]} & inutiles)
+        if fournis:
+            p.error("Options multiclasse non applicables au binaire combiné : " + ", ".join(fournis))
+        args.plis_internes = 4 if args.plis_internes is None else args.plis_internes
+        args.modeles = list(dict.fromkeys(args.modeles))
+        args.modeles_shap = list(dict.fromkeys(args.modeles_shap))
+        if args.shap and not set(args.modeles_shap) <= set(args.modeles):
+            p.error("--modeles-shap doit contenir seulement des modèles sélectionnés dans --modeles.")
+        if min(args.shap_fond, args.shap_sujets, args.shap_echantillons) < 1:
+            p.error("--shap-fond, --shap-sujets et --shap-echantillons doivent être positifs.")
+    elif args.shap or args.cv_seulement:
+        p.error("--shap et --cv-seulement sont réservés au mode binaire-combine.")
     if args.sortie_entropies and args.caracteristiques != "entropies":
         p.error("--sortie-entropies exige --caracteristiques entropies.")
     if (args.plis < 2 or args.repetitions < 1 or args.permutations < 0
@@ -481,6 +687,12 @@ def main():
         common = finfo["canaux_communs"]
     except (OSError, ValueError) as exc:
         p.exit(1, f"Chargement arrêté : {exc}\n")
+    if args.tache == "binaire-combine":
+        try:
+            analyse_binaire_combine(ent, meta, finfo, fdir, empreintes, args)
+        except (OSError, ValueError) as exc:
+            p.exit(1, f"Analyse binaire combinée arrêtée : {exc}\n")
+        return
     x_by_feat = {"entropies": ent.to_numpy(float), "amplitude": amp.to_numpy(float)}
 
     entete("CLASSIFICATION MULTI-CLASSE AVEC HARMONISATION")

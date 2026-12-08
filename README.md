@@ -243,15 +243,27 @@ elle reste disponible avec `python 05_classification_binaire.py --ablation` et u
 uniquement les participants d'entraînement.
 
 Pour regrouper les trois troubles dans une seule classe et les témoins dans l'autre,
-exécuter `_pipeline_binaire_combine_notebook.ipynb` après l'étape 04. Il utilise les
-canaux communs et la partition groupée existante, règle les modèles sur train uniquement,
-puis évalue les probabilités moyennées par participant sur test. Les métriques globales,
-par base et les prédictions sont enregistrées sous `sorties/binaire_combine/`. Le
-notebook explique aussi la régression logistique et la forêt combinées avec SHAP et
-enregistre les tableaux et graphiques dans ce même dossier. Ces explications utilisent
+exécuter `_pipeline_binaire_combine_notebook.ipynb` après l'étape 04. Le notebook
+lance `06_classification_multiclasse.py --tache binaire-combine`, qui entraîne des
+modèles binaires distincts des modèles à quatre classes. Il utilise les canaux communs
+et la partition groupée existante. Il compare la référence majoritaire,
+la régression logistique, MLP, SVM et SVM RBF, kNN, forêt aléatoire, LDA,
+XGBoost et LightGBM par validation croisée imbriquée sur train : 5 plis externes
+groupés et 4 plis internes pour la recherche d'hyperparamètres. Le score de recherche
+est calculé par fenêtre ; les scores externes sont calculés par participant. Le profil
+`comprehensive` échantillonne des configurations et peut être très long ; `quick` est
+disponible pour un essai. Les métriques par pli et hors pli, prédictions, réglages
+et modèles sont enregistrés sous `sorties/binaire_combine/`. Les plis terminés
+peuvent être repris avec `--reprendre` si les données, options et versions sont
+compatibles. Choisir les modèles à partir de la CV avant de consulter le test réservé, puis considérer les
+probabilités moyennées par participant et les métriques globales et par base. Le
+notebook active aussi `--shap` pour expliquer la régression logistique et la forêt ;
+les tableaux et graphiques sont enregistrés dans ce même dossier. Ces explications utilisent
 le test et ne doivent pas servir à sélectionner des variables puis à réévaluer sur ce
 même test. Les différences entre bases peuvent influencer le résultat ; il ne s'agit
 pas d'une validation externe ni d'un outil diagnostique.
+La cellule de CV passe `--cv-seulement` ; la cellule suivante relance le script avec
+`--reprendre` pour réutiliser les plis compatibles avant l'évaluation finale et SHAP.
 
 ### 06 — Classification multiclasse et contrôles
 

@@ -30,6 +30,7 @@ DOSSIERS = {
     "extraction": "03_extraction",
     "fusion": "04_fusion",
     "binaire": "05_binaire",
+    "binaire_combine": "binaire_combine",
     "multiclasse": "06_multiclasse",
     "profond": "07_reseaux_neurones",
     "statistiques": "08_statistiques",
