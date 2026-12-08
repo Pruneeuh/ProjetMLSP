@@ -242,6 +242,17 @@ indices d'acquisition suffisent à séparer les groupes. L'ablation est désacti
 elle reste disponible avec `python 05_classification_binaire.py --ablation` et utilise
 uniquement les participants d'entraînement.
 
+Pour regrouper les trois troubles dans une seule classe et les témoins dans l'autre,
+exécuter `_pipeline_binaire_combine_notebook.ipynb` après l'étape 04. Il utilise les
+canaux communs et la partition groupée existante, règle les modèles sur train uniquement,
+puis évalue les probabilités moyennées par participant sur test. Les métriques globales,
+par base et les prédictions sont enregistrées sous `sorties/binaire_combine/`. Le
+notebook explique aussi la régression logistique et la forêt combinées avec SHAP et
+enregistre les tableaux et graphiques dans ce même dossier. Ces explications utilisent
+le test et ne doivent pas servir à sélectionner des variables puis à réévaluer sur ce
+même test. Les différences entre bases peuvent influencer le résultat ; il ne s'agit
+pas d'une validation externe ni d'un outil diagnostique.
+
 ### 06 — Classification multiclasse et contrôles
 
 Entraîne des modèles sur les fenêtres communes pour prédire témoin, dépression,
