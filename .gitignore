@@ -18,4 +18,5 @@ sorties/*
 !sorties/09_interpretabilite/
 !sorties/10_synthese/
 sorties/03_extraction/**/*.npz
+sorties/05_binaire/20261206_135356_443835/**/reprise/
 /hw3mats.tar.gz
