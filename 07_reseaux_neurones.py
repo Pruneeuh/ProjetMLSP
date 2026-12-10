@@ -40,6 +40,11 @@ Usage :
     python 07_reseaux_neurones.py --mode binaire --bases-binaires schizophrenie
     python 07_reseaux_neurones.py --modeles regression_logistique cnn_attention tabm --repetitions 5
     python 07_reseaux_neurones.py --mode multiclasse --permutations 50 --permutation-modeles cnn_attention
+    python 07_reseaux_neurones.py --cv-train --modeles cnn1d cnn_attention eegnet_adapte ft_transformer tabm
+
+--cv-train : cinq tâches (trois binaires par base, binaire regroupé et multiclasse),
+partition train de 04 seulement, cinq plis externes groupés par défaut et paramètres fixes
+(pas de CV interne). Voir _pipeline_reseaux_neurones_cv.ipynb pour les limites et sorties.
 
 Dépendances : pip install torch numpy pandas scikit-learn matplotlib
 """
@@ -62,6 +67,7 @@ except ModuleNotFoundError as exc:
     raise SystemExit("PyTorch est requis : pip install torch") from exc
 
 import argparse
+import json
 import subprocess
 import time
 import warnings
@@ -77,7 +83,9 @@ from sklearn.utils.class_weight import compute_class_weight
 
 import eeg_harmonisation as eh
 from eeg_config import BANDS, BASES, CLASSES, GRAINE, MEASURES
-from eeg_donnees import agreger, charger_extraction, charger_fusion, dossier_extraction_defaut, lire_carte_canaux
+from eeg_donnees import (agreger, charger_extraction, charger_fusion, dossier_extraction_defaut,
+                         dossier_fusion_defaut, lire_carte_canaux)
+from eeg_fenetres import charger_fenetres, evaluer_cv_train
 from eeg_utils import (arguments_dict, ecrire_json, fit_predict as sk_fit_predict, fmt_table, log, make_folds,
                        multiclass_scores, nouveau_dossier, p_valeur_permutation, plot_barres, require, summarise,
                        versions)
@@ -342,6 +350,139 @@ def prepare(x, bases, ref, folds, method):
     return eh.prepare_folds(x, bases, ref, folds, method, masque=True)
 
 
+class SansReprise:
+    """Interface de checkpoints de evaluer_cv_train, sans reprise entre exécutions."""
+
+    def charger(self, cle):
+        return None
+
+    def enregistrer(self, cle, valeur):
+        pass
+
+
+def charger_sujets_cv(fusion, base=None):
+    features, _, meta, info, folder = charger_fenetres(fusion, base, choix="classiques")
+    mask = meta["partition"].eq("train")
+    meta = meta.loc[mask].reset_index(drop=True)
+    features = features.loc[mask].reset_index(drop=True).replace([np.inf, -np.inf], np.nan)
+    require(len(meta) > 0, "Aucun sujet dans la partition train.")
+    for column in ["base", "label_binaire", "classe", "groupe", "partition"]:
+        require(meta.groupby("subject_id")[column].nunique().eq(1).all(),
+                f"Valeur {column} incohérente pour un sujet.")
+    aggregation = info.get("agregation")
+    require(aggregation in ("moyenne", "mediane"), "Agrégation de la fusion absente ou inconnue.")
+    features.insert(0, "subject_id", meta["subject_id"])
+    grouped = features.groupby("subject_id", sort=True)
+    x = grouped.mean() if aggregation == "moyenne" else grouped.median()
+    subjects = meta.drop_duplicates("subject_id").set_index("subject_id").loc[x.index].reset_index()
+    channels = info["canaux_communs"] if base is None else info["canaux_par_base"][base]
+    columns = [f"{c}|{band}|{measure}" for c in channels for band in BANDS for measure in MEASURES]
+    require(list(x.columns) == columns, "Ordre ou nombre des variables incompatible avec les réseaux.")
+    return x.to_numpy(dtype=float), subjects, channels, folder
+
+
+def evaluer_tache_cv(task, x, meta, channels, args, output):
+    require(meta["partition"].eq("train").all(), "La CV doit utiliser uniquement la partition train.")
+    binary = task != "multiclasse"
+    y = meta["label_binaire" if binary else "classe"].to_numpy(dtype=int)
+    labels = [0, 1] if binary else list(range(len(CLASSES)))
+    if task.startswith("binaire_") and task != "binaire_combine":
+        strata = y
+    else:
+        strata = pd.Categorical(meta["base"], BASES).codes * 2 + meta["label_binaire"].to_numpy()
+    require((strata >= 0).all(), "Base ou strate inconnue.")
+    bases = meta["base"].to_numpy()
+    method = "aucune" if binary else "zscore"
+    shape = (len(channels), len(BANDS), len(MEASURES))
+    for model in args.modeles:
+        log(f"  {task} / {model} / {method} : {args.plis} plis")
+        counter = 0
+
+        def predire(train, valid):
+            nonlocal counter
+            counter += 1
+            log(f"    pli {counter}/{args.plis}")
+            x_train, x_valid = eh.harmonise(
+                x[train], x[valid], bases[train], bases[valid], y[train] == 0, method
+            )
+            proba, _ = train_torch(
+                model, shape, x_train, y[train], x_valid, len(labels), args.graine * 100 + counter, args
+            )
+            require(proba.shape == (len(valid), len(labels)) and np.isfinite(proba).all(),
+                    f"Probabilités invalides : {task} / {model} / pli {counter}.")
+            return proba
+
+        metrics, predictions = evaluer_cv_train(
+            meta, y, strata, args.plis, args.graine, labels, predire, SansReprise(),
+            ["reseaux_cv", task, model, method],
+        )
+        for frame in (metrics, predictions):
+            frame["tache"] = task
+            frame["modele"] = model
+            frame["harmonisation"] = method
+        output["metrics"].append(metrics)
+        output["predictions"].append(predictions)
+        all_metrics = pd.concat(output["metrics"], ignore_index=True)
+        all_predictions = pd.concat(output["predictions"], ignore_index=True)
+        all_metrics.to_csv(output["path"] / "metriques_cv.csv", index=False)
+        all_predictions.to_csv(output["path"] / "predictions_cv.csv", index=False)
+        summary = summarise(all_metrics.loc[all_metrics["pli"].ne(0)].drop(columns="pli"),
+                            ["tache", "modele", "harmonisation"])
+        summary.to_csv(output["path"] / "resume_cv.csv", index=False)
+        log(f"    terminé : {summary.iloc[-1]['exactitude_equilibree']:.3f} "
+            f"± {summary.iloc[-1]['exactitude_equilibree_std']:.3f}")
+
+
+def main_cv(argv):
+    parser = argparse.ArgumentParser(description="CV externe des réseaux sur la partition train de 04.")
+    parser.add_argument("--cv-train", action="store_true", required=True)
+    parser.add_argument("--fusion", type=Path, default=None)
+    parser.add_argument("--modeles", nargs="+", choices=DEEP, default=DEEP)
+    parser.add_argument("--plis", type=int, default=5)
+    parser.add_argument("--graine", type=int, default=GRAINE)
+    parser.add_argument("--epoques", type=int, default=150)
+    parser.add_argument("--threads", type=int, default=1)
+    args = parser.parse_args(argv)
+    if args.plis < 2 or args.epoques < 1 or args.threads < 1:
+        parser.error("--plis >= 2, --epoques >= 1 et --threads >= 1 requis.")
+    args.modeles = list(dict.fromkeys(args.modeles))
+    args.fusion = args.fusion or dossier_fusion_defaut()
+    require(args.fusion is not None, "Aucune fusion trouvée ; exécuter l'étape 04 ou préciser --fusion.")
+    args.fusion = args.fusion.resolve()
+    args.lr, args.decroissance, args.taille_lot = 3e-3, 1e-2, 32
+    args.dropout, args.bruit, args.lissage = 0.3, 0.1, 0.1
+    args.dim, args.tetes, args.couches_attention = 16, 4, 1
+    args.tabm_k, args.tabm_largeur = 8, 64
+    torch.set_num_threads(args.threads)
+    out = nouveau_dossier("profond", prefixe="cv")
+    output = {"path": out, "metrics": [], "predictions": []}
+    ecrire_json(out / "parametres.json", {
+        "fusion": args.fusion,
+        "arguments": arguments_dict(args),
+        "validation": "CV externe groupée sur la partition train de 04 ; test réservé non utilisé.",
+        "tuning": "Aucun : hyperparamètres fixes de l'étape 07.",
+        "donnees": "Entropies classiques et LZC agrégées par sujet ; pas de puissances.",
+        "harmonisation": "Aucune pour les tâches binaires ; z-score par base pour le multiclasse.",
+        "python": sys.version,
+        "versions": versions(("numpy", "pandas", "scikit-learn", "torch")),
+        "statut": "en cours",
+    })
+    log(f"SORTIE : {out}")
+    start = time.time()
+    for base in BASES:
+        x, meta, channels, _ = charger_sujets_cv(args.fusion, base)
+        evaluer_tache_cv(f"binaire_{base}", x, meta, channels, args, output)
+    x, meta, channels, _ = charger_sujets_cv(args.fusion)
+    for task in ("binaire_combine", "multiclasse"):
+        evaluer_tache_cv(task, x, meta, channels, args, output)
+    parameters = json.loads((out / "parametres.json").read_text(encoding="utf-8"))
+    parameters.update(statut="termine", duree_s=round(time.time() - start, 1),
+                      n_parametres_par_reseau=Stats.n_parametres)
+    ecrire_json(out / "parametres.json", parameters)
+    log(f"Terminé : {out}")
+    return out
+
+
 # =========================================================================== analyses
 def run_cv(task, x, y, ids, groups, folds_by_rep, prepared_by_rep, shape, n_classes, args, models,
            harmonisation, class_names, collect):
@@ -521,7 +662,11 @@ def autotest_pytorch(models):
 
 # =========================================================================== principal
 def main():
+    if "--cv-train" in sys.argv[1:]:
+        return main_cv(sys.argv[1:])
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--cv-train", action="store_true",
+                   help="CV externe sur train pour les cinq tâches ; utiliser --cv-train --help pour les options.")
     for b in BASES:
         p.add_argument(f"--{b}", type=Path, default=None, help=f"Dossier d'extraction {b} (binaire).")
     p.add_argument("--fusion", type=Path, default=None, help="Dossier de 04_fusion (4 classes).")
