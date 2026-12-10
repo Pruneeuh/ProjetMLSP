@@ -43,8 +43,8 @@ Usage :
     python 07_reseaux_neurones.py --cv-train --modeles cnn1d cnn_attention eegnet_adapte ft_transformer tabm
 
 --cv-train : cinq tâches (trois binaires par base, binaire regroupé et multiclasse),
-partition train de 04 seulement, cinq plis externes groupés par défaut et paramètres fixes
-(pas de CV interne). Voir _pipeline_reseaux_neurones_cv.ipynb pour les limites et sorties.
+partition train de 04 seulement, cinq plis externes et quatre plis internes groupés par défaut.
+Voir _pipeline_reseaux_neurones_cv.ipynb pour les limites et sorties.
 
 Dépendances : pip install torch numpy pandas scikit-learn matplotlib
 """
@@ -78,6 +78,8 @@ import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import recall_score
+from sklearn.metrics import balanced_accuracy_score
+from sklearn.model_selection import ParameterGrid, StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.utils.class_weight import compute_class_weight
 
@@ -251,7 +253,7 @@ def build_model(name, shape, n_out, args):
         return EEGNetAdapte(shape, n_out, dropout=args.dropout)
     if name == "ft_transformer":
         return FTTransformer(n_feat, n_out, d=args.dim, heads=args.tetes, layers=args.couches_attention,
-                             dropout=min(args.dropout, 0.2))
+                             dropout=args.dropout if getattr(args, "cv_train", False) else min(args.dropout, 0.2))
     if name == "tabm":
         return TabM(n_feat, n_out, width=args.tabm_largeur, k=args.tabm_k, dropout=args.dropout)
     raise ValueError(name)
@@ -360,6 +362,46 @@ class SansReprise:
         pass
 
 
+def regler_reseau_cv(model, shape, x, y, bases, groups, strata, labels, method, seed, args):
+    """Cherche les paramètres uniquement sur les groupes du train externe."""
+    data = pd.DataFrame({"groupe": groups, "strate": strata})
+    require(data.groupby("groupe")["strate"].nunique().eq(1).all(), "Groupe à strates mixtes.")
+    unique = data.drop_duplicates("groupe").sort_values("groupe")
+    require(unique["strate"].value_counts().min() >= args.plis_internes,
+            f"CV interne : chaque strate doit contenir au moins {args.plis_internes} groupes.")
+    group_values = unique["groupe"].to_numpy()
+    splitter = StratifiedKFold(n_splits=args.plis_internes, shuffle=True, random_state=seed)
+    folds = []
+    for tr_groups, va_groups in splitter.split(group_values, unique["strate"]):
+        tr = np.flatnonzero(np.isin(groups, group_values[tr_groups]))
+        va = np.flatnonzero(np.isin(groups, group_values[va_groups]))
+        require(set(y[tr]) == set(labels) and set(y[va]) == set(labels),
+                "CV interne : toutes les classes doivent être présentes dans chaque pli.")
+        x_tr, x_va = eh.harmonise(x[tr], x[va], bases[tr], bases[va], y[tr] == 0, method)
+        folds.append((tr, va, x_tr, x_va))
+
+    candidates = list(ParameterGrid({"lr": [0.001, 0.003], "dropout": [0.2, 0.4]}))
+    best_score, best_params, results = -np.inf, None, []
+    for candidate_index, params in enumerate(candidates, 1):
+        settings = argparse.Namespace(**vars(args))
+        for key, value in params.items():
+            setattr(settings, key, value)
+        scores = []
+        for fold_index, (tr, va, x_tr, x_va) in enumerate(folds, 1):
+            proba, _ = train_torch(model, shape, x_tr, y[tr], x_va, len(labels),
+                                   seed * 100 + fold_index, settings)
+            require(proba.shape == (len(va), len(labels)) and np.isfinite(proba).all(),
+                    f"CV interne : probabilités invalides pour {model}.")
+            scores.append(float(balanced_accuracy_score(y[va], np.asarray(labels)[proba.argmax(axis=1)])))
+        score = float(np.mean(scores))
+        results.append({"parametres": params, "scores_plis": scores, "score_moyen": score})
+        log(f"      réglage {candidate_index}/{len(candidates)} : {score:.3f}")
+        if score > best_score:
+            best_score, best_params = score, params
+    require(best_params is not None, f"Aucun réglage valide pour {model}.")
+    return best_params, best_score, results
+
+
 def charger_sujets_cv(fusion, base=None):
     features, _, meta, info, folder = charger_fenetres(fusion, base, choix="classiques")
     mask = meta["partition"].eq("train")
@@ -402,11 +444,25 @@ def evaluer_tache_cv(task, x, meta, channels, args, output):
             nonlocal counter
             counter += 1
             log(f"    pli {counter}/{args.plis}")
+            best_params, inner_score, candidates = regler_reseau_cv(
+                model, shape, x[train], y[train], bases[train],
+                meta["groupe"].to_numpy()[train], np.asarray(strata)[train],
+                labels, method, args.graine + counter, args,
+            )
+            settings = argparse.Namespace(**vars(args))
+            for key, value in best_params.items():
+                setattr(settings, key, value)
+            output["reglages"].append({
+                "tache": task, "modele": model, "harmonisation": method, "pli_externe": counter,
+                "meilleurs_parametres": best_params, "score_interne_moyen": inner_score,
+                "candidats": candidates,
+            })
+            ecrire_json(output["path"] / "reglages_cv.json", output["reglages"])
             x_train, x_valid = eh.harmonise(
                 x[train], x[valid], bases[train], bases[valid], y[train] == 0, method
             )
             proba, _ = train_torch(
-                model, shape, x_train, y[train], x_valid, len(labels), args.graine * 100 + counter, args
+                model, shape, x_train, y[train], x_valid, len(labels), args.graine * 100 + counter, settings
             )
             require(proba.shape == (len(valid), len(labels)) and np.isfinite(proba).all(),
                     f"Probabilités invalides : {task} / {model} / pli {counter}.")
@@ -439,12 +495,13 @@ def main_cv(argv):
     parser.add_argument("--fusion", type=Path, default=None)
     parser.add_argument("--modeles", nargs="+", choices=DEEP, default=DEEP)
     parser.add_argument("--plis", type=int, default=5)
+    parser.add_argument("--plis-internes", type=int, default=4)
     parser.add_argument("--graine", type=int, default=GRAINE)
     parser.add_argument("--epoques", type=int, default=150)
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args(argv)
-    if args.plis < 2 or args.epoques < 1 or args.threads < 1:
-        parser.error("--plis >= 2, --epoques >= 1 et --threads >= 1 requis.")
+    if args.plis < 2 or args.plis_internes < 2 or args.epoques < 1 or args.threads < 1:
+        parser.error("--plis et --plis-internes >= 2, --epoques >= 1 et --threads >= 1 requis.")
     args.modeles = list(dict.fromkeys(args.modeles))
     args.fusion = args.fusion or dossier_fusion_defaut()
     require(args.fusion is not None, "Aucune fusion trouvée ; exécuter l'étape 04 ou préciser --fusion.")
@@ -455,12 +512,12 @@ def main_cv(argv):
     args.tabm_k, args.tabm_largeur = 8, 64
     torch.set_num_threads(args.threads)
     out = nouveau_dossier("profond", prefixe="cv")
-    output = {"path": out, "metrics": [], "predictions": []}
+    output = {"path": out, "metrics": [], "predictions": [], "reglages": []}
     ecrire_json(out / "parametres.json", {
         "fusion": args.fusion,
         "arguments": arguments_dict(args),
         "validation": "CV externe groupée sur la partition train de 04 ; test réservé non utilisé.",
-        "tuning": "Aucun : hyperparamètres fixes de l'étape 07.",
+        "tuning": "CV interne groupée, exactitude équilibrée moyenne ; lr 0.001/0.003, dropout 0.2/0.4.",
         "donnees": "Entropies classiques et LZC agrégées par sujet ; pas de puissances.",
         "harmonisation": "Aucune pour les tâches binaires ; z-score par base pour le multiclasse.",
         "python": sys.version,
@@ -469,12 +526,13 @@ def main_cv(argv):
     })
     log(f"SORTIE : {out}")
     start = time.time()
+    x, meta, channels, _ = charger_sujets_cv(args.fusion)
+    evaluer_tache_cv("binaire_combine", x, meta, channels, args, output)
     for base in BASES:
         x, meta, channels, _ = charger_sujets_cv(args.fusion, base)
         evaluer_tache_cv(f"binaire_{base}", x, meta, channels, args, output)
     x, meta, channels, _ = charger_sujets_cv(args.fusion)
-    for task in ("binaire_combine", "multiclasse"):
-        evaluer_tache_cv(task, x, meta, channels, args, output)
+    evaluer_tache_cv("multiclasse", x, meta, channels, args, output)
     parameters = json.loads((out / "parametres.json").read_text(encoding="utf-8"))
     parameters.update(statut="termine", duree_s=round(time.time() - start, 1),
                       n_parametres_par_reseau=Stats.n_parametres)
