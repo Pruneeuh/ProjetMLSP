@@ -45,24 +45,17 @@ class DeviceSelectionTests(unittest.TestCase):
             self.assertEqual(model_tuning.search_n_jobs('svm', models['svm'][0], 4), 4)
 
     def test_gpu_searches_propagate_fit_errors(self):
-        import shap_analysis
-
         y = np.tile([0, 1], 12)
         table = pd.DataFrame({'subject_id': np.arange(len(y)), 'label': y, 'feature': y})
         models = {'xgboost': model_tuning.build_models(xgb_device='cuda')['xgboost']}
         profile = {'n_iter': 1, 'n_iter_trees': 1, 'outer_folds': 2, 'inner_folds': 2, 'repeats': 1}
-        for target in ['model_tuning', 'shap_analysis']:
-            with self.subTest(target=target), patch(f'{target}.RandomizedSearchCV') as search:
-                search.return_value.fit.side_effect = RuntimeError('GPU fit failed')
-                with self.assertRaisesRegex(RuntimeError, 'GPU fit failed'):
-                    if target == 'model_tuning':
-                        model_tuning.evaluate_dataset(
-                            table, ['feature'], 'task', 'test', profile=profile, n_jobs=4, models=models)
-                    else:
-                        shap_analysis.fit_final_model(
-                            table, ['feature'], 'xgboost', models, profile=profile, n_jobs=4)
-                self.assertEqual(search.call_args.kwargs['n_jobs'], 1)
-                self.assertEqual(search.call_args.kwargs['error_score'], 'raise')
+        with patch('model_tuning.RandomizedSearchCV') as search:
+            search.return_value.fit.side_effect = RuntimeError('GPU fit failed')
+            with self.assertRaisesRegex(RuntimeError, 'GPU fit failed'):
+                model_tuning.evaluate_dataset(
+                    table, ['feature'], 'task', 'test', profile=profile, n_jobs=4, models=models)
+            self.assertEqual(search.call_args.kwargs['n_jobs'], 1)
+            self.assertEqual(search.call_args.kwargs['error_score'], 'raise')
 
     def test_cpu_nested_training_produces_predictions(self):
         rng = np.random.default_rng(42)

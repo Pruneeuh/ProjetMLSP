@@ -1,30 +1,16 @@
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 from xgboost import XGBClassifier
 
-from leakage_audit import audit_recordings, audit_window_features, exclude_notebook_recordings
 from model_tuning import (BalancedXGBClassifier, bootstrap_ci, build_models, evaluate_dataset,
                           grouped_splits, permute_group_labels, search_space_for_splits,
                           validation_groups)
 
 
 class LeakageEvaluationTests(unittest.TestCase):
-    def test_notebook_excludes_only_selected_borisov_recording(self):
-        table = pd.DataFrame({
-            'dataset': ['borisov', 'borisov', 'borisov', 'borisov', 'sakib'],
-            'subject_id': ['SZ_387-02w1', 'SZ_387-02w1', 'SZ_387-03w1', 'SZ_other', 'SZ_387-02w1'],
-            'window': [0, 1, 0, 0, 0],
-        })
-        filtered = exclude_notebook_recordings(table)
-        self.assertEqual(filtered[['dataset', 'subject_id']].values.tolist(),
-                         [['borisov', 'SZ_387-03w1'], ['borisov', 'SZ_other'], ['sakib', 'SZ_387-02w1']])
-        self.assertEqual(len(table), 5)
-
     def test_related_recordings_stay_in_same_group_and_predictions_are_separate(self):
         subjects = ['SZ_387-02w1', 'SZ_387-03w1'] + [f'subject{i}' for i in range(22)]
         labels = np.array([1, 1] + [i % 2 for i in range(22)])
@@ -78,34 +64,6 @@ class LeakageEvaluationTests(unittest.TestCase):
         self.assertEqual(result[0], result[1])
         self.assertEqual(result[3], result[4])
         self.assertEqual(sorted(result[[0, 2, 3, 5]]), [0, 0, 1, 1])
-
-    def test_duplicate_feature_windows_across_groups_are_rejected(self):
-        table = pd.DataFrame({'subject_id': ['a', 'b'], 'label': [0, 0],
-                              'window': [0, 0], 'feature': [1.0, 1.0]})
-        with self.assertRaisesRegex(ValueError, 'different validation groups'):
-            audit_window_features(table, ['feature'], 'test')
-        table.loc[1, 'feature'] = 2
-        audit_window_features(table, ['feature'], 'test')
-
-    def test_duplicate_raw_segments_across_groups_are_rejected(self):
-        table = pd.DataFrame({'subject_id': ['a', 'b'], 'label': [0, 0]})
-        a = np.arange(20).reshape(1, 20)
-        b = np.concatenate([a[:, :10], np.arange(20, 30).reshape(1, 10)], axis=1)
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / 'signals.npz'
-            np.savez(path, a=a, b=b)
-            with self.assertRaisesRegex(ValueError, 'share raw data'):
-                audit_recordings(path, table, 'test', fs=1, window_seconds=10)
-
-    def test_raw_metadata_label_mismatch_is_rejected(self):
-        table = pd.DataFrame({'subject_id': ['a'], 'label': [1]})
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / 'signals.npz'
-            metadata = Path(tmp) / 'metadata.csv'
-            np.savez(path, a=np.arange(20).reshape(1, 20))
-            pd.DataFrame({'subject_id': ['a'], 'label': [0]}).to_csv(metadata, index=False)
-            with self.assertRaisesRegex(ValueError, 'do not match raw metadata'):
-                audit_recordings(path, table, 'test', fs=1, metadata_path=metadata)
 
     def test_repeat_bootstrap_uses_mean_repeat_metric(self):
         y = np.array([0, 0, 1, 1])

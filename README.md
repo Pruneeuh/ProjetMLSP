@@ -67,18 +67,6 @@ Démarrer Jupyter avec les modules chargés et sélectionner ce noyau. Le notebo
 première cellule et passer directement à la cellule du pipeline. Régler le chemin du dépôt
 dans la première cellule si nécessaire.
 
-Pour examiner si les caractéristiques permettent de reconnaître la base d'origine
-chez les témoins, utiliser `_pipeline_control_multisite_test.ipynb` avec
-`controle_multisite.py`. Le test compare entropies, puissance et LZC sur les mêmes
-plis groupés, uniquement parmi les témoins d'entraînement ; il n'utilise pas le test
-diagnostique. Les résultats, prédictions et journaux sont écrits dans un nouveau
-dossier sous `sorties/controle_multisite_temoins/`. Un TreeSHAP explique les
-forêts de prédiction de base sur des fenêtres hors pli, avec des résultats par
-variable, famille et participant ; les familles regroupent a posteriori les
-contributions signées des variables. Le z-score par base exige de
-connaître la base de chaque fenêtre de validation. Ces résultats ne prouvent ni
-que le modèle diagnostique utilise l'effet de site ni que celui-ci est absent.
-
 Le calcul complet peut durer longtemps. Pour un essai seulement :
 
 ```bash
@@ -100,6 +88,7 @@ résultats ne sont pas ceux de l'analyse complète. Pour un essai sans données 
 
 Le lanceur `00_pipeline.py` exécute par défaut **01–06 et 08–10**. L'étape 07 est
 facultative. Chaque script accepte `--help`.
+Dans l'aide de l'étape 03, la référence à `extract_entropy.py` désigne un ancien script retiré.
 
 ### 00 — Orchestration
 
@@ -394,6 +383,3 @@ provenance avant de comparer des analyses différentes.
   fichiers peuvent exécuter du code lors de leur chargement.
 - Avec `--continuer`, 09 ou 10 ne réutilise pas des résultats anciens lorsqu'une étape
   05, 06 ou 09 demandée pour ce lancement a échoué.
-- `entropy_classification.ipynb` est un workflow distinct. Ses anciennes sorties peuvent
-  précéder l'exclusion de Borisov ; ses analyses au niveau participant et au niveau
-  fenêtre ne sont pas une comparaison contrôlée à caractéristiques identiques.

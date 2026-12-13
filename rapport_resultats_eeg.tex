@@ -1,0 +1,187 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.68in,columnsep=0.24in]{geometry}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{5pt}
+\setlength{\intextsep}{5pt}
+\setlength{\tabcolsep}{3pt}
+
+\title{\vspace{-1.2em}\textbf{Classification de troubles de santé mentale par caractéristiques d'entropie et de puissance EEG}}
+\author{Kenza Bellebouir \and Jean Awe \and Prune Mamalet\\
+\small IFT--7030 : Apprentissage automatique pour le traitement du signal}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+L'électroencéphalographie (EEG) pourrait contribuer à l'étude des troubles de santé mentale, mais la généralisation des modèles entre bases demeure incertaine. Nous comparons des modèles d'apprentissage automatique pour distinguer chaque trouble de ses témoins, regrouper les troubles en une classe et prédire quatre classes. Les caractéristiques combinent entropies, complexité et puissance. Une validation croisée groupée à cinq plis externes et quatre plis internes est réalisée sur les participants d'entraînement. L'exactitude équilibrée moyenne atteint $87{,}0\pm6{,}7\,\%$ en binaire regroupé avec XGBoost et $87{,}7\pm3{,}8\,\%$ en quatre classes avec LightGBM et normalisation par base. Une analyse séparée chez les témoins prédit aussi leur base d'origine avec une grande exactitude. Ces résultats exploratoires ne démontrent ni une généralisation intersite ni une utilité diagnostique clinique.
+\end{abstract}
+
+\section{Introduction}
+L'évaluation de la dépression, de la schizophrénie et de l'anxiété repose sur des informations cliniques hétérogènes. L'EEG est une mesure non invasive dont la dynamique pourrait fournir des indices complémentaires, sans remplacer cette évaluation. Des travaux antérieurs ont utilisé des mesures d'entropie et l'apprentissage automatique pour distinguer patients et témoins~\cite{li2024,xu2025,sakib2023}. Les performances publiées ne sont toutefois pas directement comparables lorsque les cohortes, les métriques et les partitions diffèrent.
+
+Dans le prolongement de la proposition initiale, notre objectif est d'étudier plusieurs représentations de la complexité EEG et de comparer des classifieurs binaires. Nous ajoutons une tâche binaire regroupée et une tâche à quatre classes. Des explications SHAP~\cite{lundberg2017} et un contrôle de prédiction de la base chez les témoins servent à explorer les limites d'interprétation, plutôt qu'à établir des mécanismes causaux.
+
+\newpage
+\section{Données et caractéristiques}
+Trois jeux de données publics distincts associent chacun un trouble et ses témoins : dépression (Mumtaz), schizophrénie (Borisov et collaborateurs) et anxiété (Sakib et collaborateurs)~\cite{mumtaz,borisov,sakib2023}. Les analyses retiennent respectivement 56, 83 et 38 enregistrements. Les données de dépression comportent 19 électrodes et sont acquises à 256~Hz ; celles de schizophrénie et d'anxiété comportent respectivement 16 et 14 électrodes à 128~Hz. L'ordre des électrodes est supposé pour deux bases ; cette incertitude limite l'interprétation spatiale.
+
+Les signaux sont ramenés à 128~Hz et segmentés en fenêtres de 10~s sans chevauchement. Une décomposition en ondelettes discrètes fournit cinq composantes. Les caractéristiques comprennent SampEn, DispEn, FuzzyEn, les entropies de Shannon, ApEn, PermEn, la complexité de Lempel--Ziv (LZC), ainsi que la puissance logarithmique et relative. Les entropies multiéchelles RCMSE et RCMPE sont calculées sur dix échelles en large bande. La représentation étendue comprend 70 variables par canal. Les analyses par trouble utilisent les canaux disponibles dans chaque base ; les tâches regroupées emploient dix canaux communs.
+
+Pour les modèles classiques, l'apprentissage est effectué sur les fenêtres et les probabilités sont moyennées par participant pour l'évaluation. Les réseaux de neurones reçoivent, quant à eux, des caractéristiques classiques d'entropie et de LZC agrégées par participant, sans variables de puissance. Les deux approches diffèrent donc par leurs entrées et leur unité d'apprentissage.
+
+\newpage
+\section{Protocole expérimental}
+Une partition fixe, groupée par participant ou groupe de validation, réserve environ 20~\% des sujets au test. Les 141 participants restants servent à la validation croisée (CV). Le réglage utilise quatre plis internes groupés dans chacun des cinq plis externes ; les plis externes n'interviennent pas dans le choix des paramètres. Les modèles classiques sont réglés à partir des fenêtres d'entraînement. Pour les réseaux, quatre combinaisons de taux d'apprentissage et de \emph{dropout} sont évaluées en interne.
+
+La métrique principale est l'exactitude équilibrée, soit la moyenne des rappels par classe. Nous rapportons la moyenne et l'écart-type des cinq plis externes, et non un intervalle de confiance. Pour les analyses multiclasse présentées, le z-score est ajusté par base sur les témoins d'entraînement du pli et nécessite de connaître la base du sujet évalué. L'analyse SVM avec filtrage ajoute une sélection des variables de site après ce z-score.
+
+\section{Résultats}
+\subsection{Binaire par trouble}
+Le tableau~\ref{tab:bin} présente les modèles classiques. Le kNN obtient la meilleure moyenne observée pour la dépression et le MLP pour la schizophrénie et l'anxiété. Les écarts-types, notamment pour l'anxiété, indiquent une variabilité importante entre plis ; ils ne permettent pas de conclure à une supériorité statistique.
+
+\begin{center}
+\captionof{table}{Binaire par trouble : exactitude équilibrée (\%, moyenne $\pm$ écart-type des cinq plis externes).}
+\label{tab:bin}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Modèle & Dépression & Schizophrénie & Anxiété\\
+\midrule
+Régr. logistique & $76,0\pm17,4$ & $85,0\pm17,3$ & $70,0\pm15,4$\\
+MLP & $82,5\pm10,6$ & $91,2\pm5,9$ & $80,0\pm21,7$\\
+SVM & $85,0\pm9,8$ & $89,5\pm9,9$ & $69,2\pm10,5$\\
+kNN & $86,5\pm18,5$ & $83,8\pm9,0$ & $60,0\pm20,5$\\
+Forêt aléatoire & $85,0\pm17,9$ & $87,6\pm9,7$ & $68,3\pm14,0$\\
+LDA & $80,5\pm14,4$ & $81,9\pm20,2$ & $70,0\pm9,0$\\
+XGBoost & $85,0\pm12,6$ & $89,5\pm8,2$ & $62,5\pm15,3$\\
+LightGBM & $82,5\pm9,8$ & $87,9\pm6,2$ & $62,5\pm15,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{Binaire regroupé et quatre classes}
+Le tableau~\ref{tab:pooled} présente les résultats des modèles classiques sur les tâches regroupées. Le binaire n'utilise pas d'harmonisation, tandis que le multiclasse utilise le z-score par base. XGBoost obtient la meilleure moyenne en binaire regroupé et LightGBM en multiclasse.
+
+\begin{center}
+\captionof{table}{Exactitude équilibrée (\%) : CV externe, moyenne $\pm$ écart-type.}
+\label{tab:pooled}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Modèle & Binaire regroupé & Quatre classes\\
+\midrule
+Régr. logistique & $73,5\pm11,7$ & $80,8\pm5,2$\\
+MLP & $76,7\pm9,9$ & $84,0\pm7,2$\\
+SVM & $75,4\pm12,4$ & $81,5\pm6,0$\\
+kNN & $77,9\pm15,3$ & $74,9\pm9,7$\\
+Forêt aléatoire & $77,1\pm11,2$ & $70,4\pm5,3$\\
+LDA & $70,1\pm10,4$ & $81,8\pm2,8$\\
+XGBoost & $87,0\pm6,7$ & $86,8\pm6,1$\\
+LightGBM & $85,5\pm7,5$ & $87,7\pm3,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sur le test réservé commun de 36 participants, le modèle XGBoost binaire regroupé atteint 67,5~\% d'exactitude équilibrée, contre 76,3~\% pour le SVM au noyau réglé. La présentation rapporte aussi 81,5~\% pour un SVM multiclasse avec filtrage. Ce dernier score résume trois ajustements sur les mêmes sujets de test ; il ne s'agit pas de 108 participants indépendants.
+
+Pour chaque trouble, les meilleurs modèles \emph{observés sur le test} atteignent 93,9~\% pour la dépression (SVM ; 11 sujets), 81,9~\% pour la schizophrénie (LDA ; 17 sujets) et 86,7~\% pour l'anxiété (régression logistique ; 8 sujets). Ces choix effectués sur le test sont descriptifs et potentiellement optimistes.
+
+\newpage
+\subsection{Réseaux de neurones}
+Le tableau~\ref{tab:nn1} présente les cinq architectures profondes, évaluées sur les mêmes tâches mais avec une autre représentation des données. Dans l'analyse regroupée et multiclasse, 141 participants train sont répartis en cinq plis. Les modèles n'ont pas été évalués sur le test réservé.
+
+\begin{center}
+\captionof{table}{Réseaux : binaire par trouble, exactitude équilibrée (\%, moyenne $\pm$ écart-type).}
+\label{tab:nn1}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Modèle & Dépression & Schizophrénie & Anxiété\\
+\midrule
+CNN 1D & $80,0\pm21,5$ & $77,6\pm11,3$ & $49,2\pm16,2$\\
+CNN attention & $75,5\pm18,1$ & $81,7\pm11,1$ & $47,5\pm25,3$\\
+EEGNet adapté & $76,0\pm14,2$ & $72,4\pm10,8$ & $61,7\pm30,2$\\
+FT-Transformer & $77,5\pm12,9$ & $81,4\pm7,6$ & $52,5\pm13,0$\\
+TabM & $73,5\pm12,1$ & $81,9\pm8,0$ & $54,2\pm21,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\captionof{table}{Réseaux : tâches regroupées, exactitude équilibrée (\%, moyenne $\pm$ écart-type).}
+\label{tab:nn2}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Modèle & Binaire regroupé & Quatre classes\\
+\midrule
+CNN 1D & $69,8\pm5,7$ & $79,1\pm4,3$\\
+CNN attention & $69,7\pm5,6$ & $73,1\pm7,4$\\
+EEGNet adapté & $68,9\pm8,0$ & $70,4\pm2,6$\\
+FT-Transformer & $71,5\pm7,8$ & $72,8\pm10,5$\\
+TabM & $69,4\pm5,9$ & $72,7\pm3,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le FT-Transformer et le CNN 1D présentent respectivement les meilleures moyennes observées en binaire regroupé et en multiclasse. Ces résultats ne constituent pas une comparaison contrôlée de l'architecture seule avec les modèles classiques, puisque les variables et l'agrégation diffèrent.
+
+\newpage
+\subsection{Interprétation et contrôle de base}
+Les analyses SHAP sont exploratoires. Pour les modèles binaires expliqués dans la présentation, RCMPE apparaît parmi les familles les plus contributives pour les trois troubles. Pour LightGBM multiclasse, RCMPE, DispEn et LogPower figurent parmi les principales familles. Les valeurs sont calculées sur des fenêtres de test et dépendent du modèle, de son échelle de sortie et de la méthode d'agrégation ; elles ne démontrent ni direction causale ni biomarqueur validé.
+
+Une expérience distincte cherche à prédire la base d'origine des 65 témoins de la partition train (22 dépression, 31 schizophrénie, 12 anxiété). Elle utilise cinq plis groupés et un score hors pli calculé après regroupement des prédictions de tous les participants, différent de la moyenne des scores par pli. Avec toutes les caractéristiques, la régression logistique et la forêt aléatoire atteignent chacune 100,0~\% d'exactitude équilibrée sans harmonisation, contre 33,3~\% au hasard pour trois bases.
+
+Après z-score par base, leurs scores sont respectivement 35,5~\% et 96,3~\%. Cette normalisation utilise la base connue en validation : il ne s'agit donc pas d'une prédiction aveugle de la base. Pour la forêt de ce contrôle, les contributions SHAP regroupées par famille classent LogPower en premier sans harmonisation et DispEn en premier après z-score. Cela révèle une information liée à la base chez les témoins, mais ne prouve pas que ces caractéristiques expliquent les prédictions des modèles diagnostiques.
+
+\section{Discussion}
+Les résultats suggèrent que des caractéristiques EEG permettent une discrimination dans les partitions étudiées, mais la dispersion entre plis et la taille limitée des groupes empêchent de considérer ces performances comme des garanties cliniques. La baisse entre la CV regroupée de XGBoost et son score sur le test réservé illustre aussi la nécessité de distinguer sélection et évaluation finale.
+
+\newpage
+\subsection{Limites}
+Chaque trouble provient d'une base différente : diagnostic, population et conditions d'acquisition sont donc partiellement confondus. L'identification de la base chez les témoins confirme la présence d'information associée aux jeux de données ; elle ne permet pas de quantifier directement son influence sur les autres modèles, ni d'établir une fuite entre entraînement et test. Les différences démographiques, biologiques et techniques peuvent toutes contribuer.
+
+Les plis externes sont petits, en particulier pour l'anxiété. Leur écart-type décrit leur dispersion et n'est pas un intervalle de confiance. Les ajustements répétés sur le même test ne sont pas indépendants. Les classements sur ce test sont exploratoires et ne remplacent pas une sélection préalable par CV. Les avertissements de convergence de certains modèles invitent également à la prudence.
+
+La normalisation par base suppose que la base soit connue et que des témoins d'entraînement correspondants soient disponibles. Aucun résultat de validation sur un site entièrement indépendant n'est présenté. Une analyse sans puissance permettrait d'évaluer sa contribution, mais sa suppression ne garantirait pas l'absence d'effet de site.
+
+\subsection{Perspectives}
+Une étude future devrait recruter des témoins et des participants de chaque groupe clinique dans plusieurs sites, avec des effectifs et caractéristiques aussi équilibrés que possible. L'utilisation d'électrodes comparables et d'un protocole standardisé faciliterait l'évaluation, sans éliminer à elle seule les différences de site. Un site entièrement réservé permettrait ensuite de tester la généralisation, avec des intervalles d'incertitude au niveau du participant. Des ablations et des tests de permutation compléteraient l'analyse.
+
+\newpage
+\section{Conclusion}
+Les représentations d'entropie, de complexité et de puissance EEG produisent des résultats encourageants dans ces données, mais leur interprétation reste contrainte par les faibles effectifs et la confusion entre trouble et base. Une validation sur des sites indépendants et une collecte multicohorte équilibrée sont nécessaires avant toute prétention à un usage diagnostique.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{li2024}
+J.~Li et al., « A Lightweight Multi-Mental Disorders Detection Method Using Entropy-Based Matrix from Single-Channel EEG Signals », \emph{Brain Sciences}, vol.~14, no~10, p.~987, 2024.
+
+\bibitem{xu2025}
+X.~Xu, J.~Xu, R.~Du et T.~Xu, « Research on Depression Recognition Model and Its Temporal Characteristics Based on Multiscale Entropy of EEG Signals », \emph{Entropy}, vol.~27, no~2, p.~142, 2025.
+
+\bibitem{sakib2023}
+N.~Sakib, T.~Faruk et M.~K. Islam, « Wireless EEG based Anxiety Screening Among Young Adults using Machine Learning Model », \emph{Proc. ICBSP}, 2023.
+
+\bibitem{mumtaz}
+W.~Mumtaz, \emph{MDD Patients and Healthy Controls EEG Data (New)}, jeu de données Figshare, 2016. doi:10.6084/m9.figshare.4244171.v2.
+
+\bibitem{borisov}
+S.~V. Borisov, A.~Y. Kaplan, N.~L. Gorbachevskaya et I.~A. Kozlova, « Analysis of EEG structural synchrony in adolescents with schizophrenic disorders », \emph{Human Physiology}, vol.~31, no~3, p.~255--261, 2005.
+
+\bibitem{lundberg2017}
+S.~M. Lundberg et S.-I. Lee, « A Unified Approach to Interpreting Model Predictions », \emph{Advances in Neural Information Processing Systems}, vol.~30, 2017.
+\end{thebibliography}
+
+\end{document}
