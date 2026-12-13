@@ -1,0 +1,8127 @@
+[
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7410714285714286,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.7916666666666667,
+          0.6145833333333334,
+          0.8020833333333333
+        ],
+        "score_moyen": 0.7217261904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.78125,
+          0.625,
+          0.8020833333333333
+        ],
+        "score_moyen": 0.7217261904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.84375,
+          0.6041666666666666,
+          0.8020833333333333
+        ],
+        "score_moyen": 0.7410714285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.84375,
+          0.5729166666666666,
+          0.7708333333333333
+        ],
+        "score_moyen": 0.7165178571428572
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7662946428571429,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6880952380952381,
+          0.6145833333333333,
+          0.8020833333333333,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.7162946428571428
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7214285714285715,
+          0.6875,
+          0.8958333333333333,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.7662946428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5833333333333333,
+          0.65625,
+          0.8333333333333333,
+          0.71875
+        ],
+        "score_moyen": 0.6979166666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7571428571428571,
+          0.6979166666666667,
+          0.8958333333333333,
+          0.6979166666666667
+        ],
+        "score_moyen": 0.762202380952381
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6545386904761905,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7952380952380952,
+          0.75,
+          0.5208333333333334,
+          0.5520833333333333
+        ],
+        "score_moyen": 0.6545386904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7595238095238095,
+          0.75,
+          0.5208333333333334,
+          0.5208333333333333
+        ],
+        "score_moyen": 0.6377976190476191
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7619047619047619,
+          0.7142857142857143,
+          0.5208333333333334,
+          0.59375
+        ],
+        "score_moyen": 0.6476934523809524
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7285714285714285,
+          0.7142857142857143,
+          0.5208333333333334,
+          0.59375
+        ],
+        "score_moyen": 0.639360119047619
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6767857142857143,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6595238095238095,
+          0.7142857142857143,
+          0.71875,
+          0.6145833333333333
+        ],
+        "score_moyen": 0.6767857142857143
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5547619047619048,
+          0.6071428571428572,
+          0.7291666666666667,
+          0.625
+        ],
+        "score_moyen": 0.6290178571428572
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6595238095238095,
+          0.6785714285714286,
+          0.71875,
+          0.6458333333333333
+        ],
+        "score_moyen": 0.6756696428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5904761904761905,
+          0.6071428571428572,
+          0.71875,
+          0.6875
+        ],
+        "score_moyen": 0.650967261904762
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7035714285714286,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5880952380952381,
+          0.6071428571428572,
+          0.6979166666666667,
+          0.78125
+        ],
+        "score_moyen": 0.6686011904761906
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6238095238095238,
+          0.5357142857142857,
+          0.7604166666666667,
+          0.8229166666666667
+        ],
+        "score_moyen": 0.6857142857142857
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6214285714285714,
+          0.5714285714285714,
+          0.7291666666666667,
+          0.78125
+        ],
+        "score_moyen": 0.6758184523809524
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6238095238095238,
+          0.6071428571428571,
+          0.7604166666666667,
+          0.8229166666666667
+        ],
+        "score_moyen": 0.7035714285714286
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7514880952380953,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.7291666666666667,
+          0.625,
+          0.8645833333333333
+        ],
+        "score_moyen": 0.7154017857142857
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.8125,
+          0.625,
+          0.8541666666666667
+        ],
+        "score_moyen": 0.7514880952380953
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7291666666666667,
+          0.625,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.7150297619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571429,
+          0.78125,
+          0.5833333333333334,
+          0.8958333333333333
+        ],
+        "score_moyen": 0.7258184523809523
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7263392857142859,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7214285714285715,
+          0.6354166666666667,
+          0.71875,
+          0.6145833333333333
+        ],
+        "score_moyen": 0.6725446428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7595238095238095,
+          0.59375,
+          0.7604166666666667,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.7263392857142859
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7595238095238095,
+          0.6666666666666667,
+          0.7604166666666667,
+          0.6875
+        ],
+        "score_moyen": 0.7185267857142857
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7928571428571429,
+          0.59375,
+          0.7604166666666667,
+          0.71875
+        ],
+        "score_moyen": 0.7164434523809524
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6783482142857142,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7261904761904762,
+          0.6428571428571428,
+          0.5833333333333334,
+          0.65625
+        ],
+        "score_moyen": 0.6521577380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6904761904761905,
+          0.6428571428571428,
+          0.5520833333333334,
+          0.6666666666666667
+        ],
+        "score_moyen": 0.6380208333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7595238095238095,
+          0.7142857142857142,
+          0.5833333333333334,
+          0.65625
+        ],
+        "score_moyen": 0.6783482142857142
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7261904761904762,
+          0.7142857142857143,
+          0.5520833333333334,
+          0.6666666666666667
+        ],
+        "score_moyen": 0.6648065476190477
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.6781249999999999,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5928571428571429,
+          0.6071428571428572,
+          0.7604166666666667,
+          0.6770833333333333
+        ],
+        "score_moyen": 0.659375
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5928571428571429,
+          0.6785714285714286,
+          0.7291666666666667,
+          0.5833333333333333
+        ],
+        "score_moyen": 0.6459821428571428
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6261904761904762,
+          0.6428571428571428,
+          0.7604166666666667,
+          0.6666666666666667
+        ],
+        "score_moyen": 0.6740327380952382
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5904761904761905,
+          0.6428571428571428,
+          0.7708333333333333,
+          0.7083333333333333
+        ],
+        "score_moyen": 0.6781249999999999
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7261904761904762,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7261904761904762,
+          0.6785714285714286,
+          0.75,
+          0.75
+        ],
+        "score_moyen": 0.7261904761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7285714285714285,
+          0.6428571428571428,
+          0.75,
+          0.78125
+        ],
+        "score_moyen": 0.7256696428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6928571428571428,
+          0.5357142857142857,
+          0.71875,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.6769345238095239
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7261904761904762,
+          0.5357142857142857,
+          0.6875,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.6852678571428572
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6540178571428572,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.5416666666666667,
+          0.6458333333333334,
+          0.75
+        ],
+        "score_moyen": 0.6540178571428572
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.6666666666666667,
+          0.5833333333333334,
+          0.7291666666666667
+        ],
+        "score_moyen": 0.6376488095238095
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.53125,
+          0.6458333333333334,
+          0.7083333333333333
+        ],
+        "score_moyen": 0.6320684523809523
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6071428571428572,
+          0.6145833333333333,
+          0.6145833333333334,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.6491815476190477
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.772470238095238,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.65,
+          0.84375,
+          0.7916666666666667,
+          0.7395833333333333
+        ],
+        "score_moyen": 0.7562499999999999
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5809523809523809,
+          0.6770833333333334,
+          0.8229166666666667,
+          0.7395833333333333
+        ],
+        "score_moyen": 0.7051339285714284
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6523809523809523,
+          0.875,
+          0.8229166666666667,
+          0.7395833333333333
+        ],
+        "score_moyen": 0.772470238095238
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5119047619047619,
+          0.7604166666666667,
+          0.8333333333333333,
+          0.7395833333333333
+        ],
+        "score_moyen": 0.7113095238095237
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6919642857142858,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7904761904761906,
+          0.6785714285714286,
+          0.48958333333333337,
+          0.8020833333333333
+        ],
+        "score_moyen": 0.6901785714285715
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6857142857142857,
+          0.6428571428571428,
+          0.46875,
+          0.5625
+        ],
+        "score_moyen": 0.5899553571428571
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7261904761904762,
+          0.75,
+          0.48958333333333337,
+          0.8020833333333333
+        ],
+        "score_moyen": 0.6919642857142858
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7547619047619047,
+          0.6785714285714286,
+          0.4375,
+          0.65625
+        ],
+        "score_moyen": 0.6317708333333334
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7435267857142858,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5880952380952381,
+          0.7857142857142857,
+          0.75,
+          0.8229166666666667
+        ],
+        "score_moyen": 0.7366815476190476
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5857142857142856,
+          0.75,
+          0.78125,
+          0.7291666666666667
+        ],
+        "score_moyen": 0.7115327380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5857142857142856,
+          0.8571428571428572,
+          0.75,
+          0.78125
+        ],
+        "score_moyen": 0.7435267857142858
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6261904761904762,
+          0.75,
+          0.75,
+          0.8229166666666667
+        ],
+        "score_moyen": 0.7372767857142857
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6239583333333334,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.55,
+          0.6428571428571428,
+          0.6145833333333333,
+          0.65625
+        ],
+        "score_moyen": 0.615922619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5523809523809524,
+          0.5357142857142857,
+          0.53125,
+          0.6770833333333333
+        ],
+        "score_moyen": 0.5741071428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5523809523809524,
+          0.7142857142857143,
+          0.6041666666666667,
+          0.625
+        ],
+        "score_moyen": 0.6239583333333334
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5166666666666666,
+          0.5,
+          0.53125,
+          0.75
+        ],
+        "score_moyen": 0.5744791666666667
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7235863095238095,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5357142857142857,
+          0.7708333333333333,
+          0.6979166666666667,
+          0.6666666666666667
+        ],
+        "score_moyen": 0.6677827380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.78125,
+          0.6979166666666667,
+          0.78125
+        ],
+        "score_moyen": 0.6901041666666667
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.8125,
+          0.6458333333333334,
+          0.8645833333333333
+        ],
+        "score_moyen": 0.7235863095238095
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.6354166666666667,
+          0.6666666666666667,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.6662946428571429
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7690476190476192,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8309523809523809,
+          0.78125,
+          0.8229166666666667,
+          0.6354166666666667
+        ],
+        "score_moyen": 0.7676339285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8261904761904761,
+          0.7916666666666667,
+          0.7604166666666667,
+          0.6979166666666667
+        ],
+        "score_moyen": 0.7690476190476192
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7642857142857142,
+          0.78125,
+          0.84375,
+          0.65625
+        ],
+        "score_moyen": 0.7613839285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7952380952380952,
+          0.6875,
+          0.7395833333333333,
+          0.65625
+        ],
+        "score_moyen": 0.719642857142857
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6758928571428573,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8261904761904761,
+          0.7857142857142858,
+          0.5104166666666666,
+          0.5208333333333334
+        ],
+        "score_moyen": 0.6607886904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7595238095238095,
+          0.75,
+          0.48958333333333337,
+          0.4791666666666667
+        ],
+        "score_moyen": 0.6195684523809524
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7928571428571429,
+          0.7857142857142858,
+          0.5208333333333334,
+          0.6041666666666667
+        ],
+        "score_moyen": 0.6758928571428573
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7928571428571429,
+          0.6428571428571429,
+          0.5208333333333334,
+          0.5729166666666667
+        ],
+        "score_moyen": 0.6323660714285715
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.718452380952381,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6595238095238095,
+          0.7142857142857143,
+          0.78125,
+          0.71875
+        ],
+        "score_moyen": 0.718452380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6285714285714286,
+          0.6785714285714286,
+          0.75,
+          0.71875
+        ],
+        "score_moyen": 0.6939732142857142
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5952380952380952,
+          0.7142857142857143,
+          0.6875,
+          0.75
+        ],
+        "score_moyen": 0.6867559523809523
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5904761904761905,
+          0.7857142857142857,
+          0.6979166666666667,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.7086309523809524
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6474702380952382,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6571428571428571,
+          0.5357142857142857,
+          0.5833333333333333,
+          0.75
+        ],
+        "score_moyen": 0.631547619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6238095238095238,
+          0.6428571428571428,
+          0.5416666666666667,
+          0.7395833333333333
+        ],
+        "score_moyen": 0.6369791666666667
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5928571428571429,
+          0.6428571428571428,
+          0.5729166666666667,
+          0.78125
+        ],
+        "score_moyen": 0.6474702380952382
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6261904761904762,
+          0.5714285714285714,
+          0.5833333333333333,
+          0.78125
+        ],
+        "score_moyen": 0.6405505952380952
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7250744047619047,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.7083333333333333,
+          0.5416666666666666,
+          0.8645833333333333
+        ],
+        "score_moyen": 0.7250744047619047
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.6770833333333333,
+          0.5833333333333334,
+          0.8645833333333333
+        ],
+        "score_moyen": 0.7098214285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.75,
+          0.7083333333333333,
+          0.5833333333333334,
+          0.8229166666666667
+        ],
+        "score_moyen": 0.7161458333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.7083333333333333,
+          0.6145833333333334,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.6982886904761905
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7741071428571429,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7928571428571429,
+          0.7083333333333333,
+          0.8958333333333333,
+          0.6354166666666667
+        ],
+        "score_moyen": 0.7581101190476192
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7571428571428571,
+          0.7083333333333333,
+          0.8958333333333333,
+          0.7083333333333333
+        ],
+        "score_moyen": 0.7674107142857143
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7571428571428571,
+          0.7083333333333333,
+          0.9270833333333333,
+          0.6354166666666667
+        ],
+        "score_moyen": 0.7569940476190475
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7214285714285715,
+          0.7083333333333333,
+          0.9270833333333333,
+          0.7395833333333333
+        ],
+        "score_moyen": 0.7741071428571429
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.6240327380952382,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6857142857142857,
+          0.6785714285714286,
+          0.45833333333333337,
+          0.6041666666666667
+        ],
+        "score_moyen": 0.6066964285714287
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7238095238095238,
+          0.6785714285714286,
+          0.45833333333333337,
+          0.6354166666666667
+        ],
+        "score_moyen": 0.6240327380952382
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7214285714285715,
+          0.6785714285714286,
+          0.45833333333333337,
+          0.6041666666666667
+        ],
+        "score_moyen": 0.6156250000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6857142857142857,
+          0.6785714285714286,
+          0.45833333333333337,
+          0.6145833333333333
+        ],
+        "score_moyen": 0.6093005952380952
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7034226190476192,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6261904761904762,
+          0.7857142857142857,
+          0.6770833333333333,
+          0.71875
+        ],
+        "score_moyen": 0.7019345238095238
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6595238095238095,
+          0.75,
+          0.6458333333333333,
+          0.7291666666666667
+        ],
+        "score_moyen": 0.6961309523809525
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6261904761904762,
+          0.75,
+          0.6770833333333333,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.7034226190476192
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5904761904761905,
+          0.7857142857142857,
+          0.6770833333333333,
+          0.7291666666666667
+        ],
+        "score_moyen": 0.6956101190476192
+      }
+    ]
+  },
+  {
+    "tache": "binaire_combine",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6336309523809524,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6238095238095238,
+          0.5357142857142857,
+          0.625,
+          0.75
+        ],
+        "score_moyen": 0.6336309523809524
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5547619047619048,
+          0.5357142857142857,
+          0.5104166666666667,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.590327380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5547619047619048,
+          0.5714285714285714,
+          0.6145833333333333,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.633110119047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5547619047619048,
+          0.5,
+          0.5520833333333333,
+          0.7604166666666667
+        ],
+        "score_moyen": 0.5918154761904761
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.475,
+          0.675,
+          0.75,
+          0.8
+        ],
+        "score_moyen": 0.675
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.475,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.475,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.475,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.7
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.8624999999999999,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.8624999999999999
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.8375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.8624999999999999
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.8375
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.775,
+          0.775
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.73125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.73125
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7562500000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.7,
+          0.875
+        ],
+        "score_moyen": 0.7562500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.575,
+          0.875
+        ],
+        "score_moyen": 0.7250000000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.7,
+          0.875
+        ],
+        "score_moyen": 0.7562500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.575,
+          0.875
+        ],
+        "score_moyen": 0.7250000000000001
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          0.875,
+          0.8
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          0.775,
+          0.8
+        ],
+        "score_moyen": 0.7562500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          0.775,
+          0.675
+        ],
+        "score_moyen": 0.7250000000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          0.775,
+          0.675
+        ],
+        "score_moyen": 0.7250000000000001
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.70625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          0.8
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7,
+          0.675,
+          0.65,
+          0.8
+        ],
+        "score_moyen": 0.70625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          0.8
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7,
+          0.575,
+          0.65,
+          0.8
+        ],
+        "score_moyen": 0.6812499999999999
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8875,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          1.0,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.85625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.775,
+          1.0,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.8875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          1.0,
+          0.65,
+          0.9
+        ],
+        "score_moyen": 0.8312499999999999
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.8624999999999999
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.775,
+          1.0
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.775,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7625000000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.675,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.7,
+          0.9
+        ],
+        "score_moyen": 0.7625000000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.675,
+          0.775
+        ],
+        "score_moyen": 0.725
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.675,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.65,
+          0.55
+        ],
+        "score_moyen": 0.6375
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.775,
+          0.875,
+          0.55
+        ],
+        "score_moyen": 0.6937500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.875,
+          0.55
+        ],
+        "score_moyen": 0.6937500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.775,
+          1.0,
+          0.675
+        ],
+        "score_moyen": 0.78125
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.45,
+          0.675,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.9,
+          0.775,
+          1.0
+        ],
+        "score_moyen": 0.8125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.325,
+          0.675,
+          0.775,
+          1.0
+        ],
+        "score_moyen": 0.69375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.475,
+          0.8,
+          0.775,
+          1.0
+        ],
+        "score_moyen": 0.7625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.83125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.875,
+          0.875,
+          1.0
+        ],
+        "score_moyen": 0.83125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.475,
+          0.775,
+          0.875,
+          0.8
+        ],
+        "score_moyen": 0.73125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.875,
+          0.875,
+          1.0
+        ],
+        "score_moyen": 0.83125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.475,
+          0.775,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.8,
+          0.65,
+          0.9
+        ],
+        "score_moyen": 0.73125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.7,
+          0.65,
+          0.8
+        ],
+        "score_moyen": 0.70625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.8,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8,
+          0.7,
+          0.65,
+          0.9
+        ],
+        "score_moyen": 0.7625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.775,
+          0.675,
+          0.65,
+          0.75
+        ],
+        "score_moyen": 0.7125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.625,
+          0.575,
+          0.425,
+          1.0
+        ],
+        "score_moyen": 0.65625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.65,
+          0.675,
+          0.55,
+          0.75
+        ],
+        "score_moyen": 0.65625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.65,
+          0.675,
+          0.425,
+          1.0
+        ],
+        "score_moyen": 0.6875
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.725,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.65,
+          0.7,
+          0.775,
+          0.55
+        ],
+        "score_moyen": 0.66875
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.55,
+          0.675,
+          0.675,
+          0.675
+        ],
+        "score_moyen": 0.64375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.65,
+          0.7,
+          0.775,
+          0.675
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.65,
+          0.8,
+          0.675,
+          0.775
+        ],
+        "score_moyen": 0.725
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.725,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.475,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.725
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.475,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          0.8
+        ],
+        "score_moyen": 0.7
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.85625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.875,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.825
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.85625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.875,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.825
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.875,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.825
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7875,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.9,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.7875
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.9,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.7875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.8,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.7625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.8,
+          0.65,
+          0.8
+        ],
+        "score_moyen": 0.70625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7625000000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.9,
+          0.675,
+          0.575,
+          0.775
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.9,
+          0.55,
+          0.7,
+          0.775
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8,
+          0.675,
+          0.675,
+          0.775
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.9,
+          0.675,
+          0.575,
+          0.9
+        ],
+        "score_moyen": 0.7625000000000001
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7625000000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.8,
+          1.0,
+          0.45
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8,
+          0.8,
+          1.0,
+          0.45
+        ],
+        "score_moyen": 0.7625000000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.8,
+          1.0,
+          0.45
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.8,
+          1.0,
+          0.575
+        ],
+        "score_moyen": 0.7625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.75,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.725
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.725
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.575,
+          0.575,
+          0.75,
+          0.9
+        ],
+        "score_moyen": 0.7
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.575,
+          0.675,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.75
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8875,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.8624999999999999
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.875,
+          1.0
+        ],
+        "score_moyen": 0.8875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.875,
+          0.875,
+          0.9
+        ],
+        "score_moyen": 0.8312499999999999
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          1.0,
+          0.875,
+          1.0
+        ],
+        "score_moyen": 0.8875
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.775,
+          1.0
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.775,
+          1.0
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.675,
+          0.675,
+          0.775,
+          0.9
+        ],
+        "score_moyen": 0.75625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7312500000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.9,
+          0.675,
+          0.45,
+          0.9
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.9,
+          0.675,
+          0.45,
+          0.9
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.9,
+          0.675,
+          0.45,
+          0.9
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.9,
+          0.675,
+          0.45,
+          0.9
+        ],
+        "score_moyen": 0.7312500000000001
+      }
+    ]
+  },
+  {
+    "tache": "binaire_depression",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7562500000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8,
+          0.775,
+          0.875,
+          0.45
+        ],
+        "score_moyen": 0.7250000000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8,
+          0.775,
+          0.875,
+          0.45
+        ],
+        "score_moyen": 0.7250000000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8,
+          0.9,
+          0.875,
+          0.45
+        ],
+        "score_moyen": 0.7562500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8,
+          0.775,
+          0.875,
+          0.45
+        ],
+        "score_moyen": 0.7250000000000001
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8303571428571429,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6309523809523809,
+          1.0,
+          0.7142857142857143,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7976190476190477
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7023809523809523,
+          0.9285714285714286,
+          0.7142857142857143,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7976190476190477
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6309523809523809,
+          1.0,
+          0.7857142857142857,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8154761904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6190476190476191,
+          1.0,
+          0.8571428571428572,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8303571428571429
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.8125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.7738095238095238,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7767857142857143
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.8452380952380952,
+          0.8452380952380952,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8125
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7976190476190476,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.8452380952380952,
+          0.5595238095238095
+        ],
+        "score_moyen": 0.7589285714285714
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.8452380952380952,
+          0.6904761904761905,
+          0.6309523809523809
+        ],
+        "score_moyen": 0.7202380952380952
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.7738095238095238,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.7767857142857142
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.9285714285714286,
+          0.6309523809523809
+        ],
+        "score_moyen": 0.7976190476190476
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7886904761904762,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.5357142857142857,
+          0.9166666666666667,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.75
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.5357142857142857,
+          0.7738095238095238,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7142857142857143
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6904761904761905,
+          0.7738095238095238,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7529761904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8571428571428571,
+          0.6904761904761905,
+          0.8452380952380952,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7886904761904762
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7559523809523809,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.8452380952380952,
+          0.7023809523809523,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7559523809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.8452380952380952,
+          0.7023809523809523,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7380952380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7351190476190477
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7351190476190477
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8005952380952381,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          1.0,
+          0.5595238095238095,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7708333333333334
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6071428571428572,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7291666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.9285714285714286,
+          0.6309523809523809,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7708333333333334
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.75,
+          0.8333333333333333,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8005952380952381
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.8690476190476191,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.9166666666666667,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8690476190476191
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.8452380952380952,
+          0.9166666666666667,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8511904761904763
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.9166666666666667,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.8273809523809523
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.8452380952380952,
+          0.9166666666666667,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8511904761904763
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8333333333333335,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.8333333333333333,
+          0.9285714285714286,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.7946428571428572
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.9166666666666667,
+          0.9285714285714286,
+          0.7738095238095238
+        ],
+        "score_moyen": 0.8333333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8333333333333333,
+          0.9285714285714286,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.8125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.9166666666666667,
+          0.9285714285714286,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.8333333333333335
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8303571428571429,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.7023809523809523,
+          0.7738095238095238,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7559523809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6904761904761905,
+          0.7023809523809523,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7351190476190477
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.7738095238095238,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7916666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8571428571428571,
+          0.8452380952380952,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8303571428571429
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.9077380952380953,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          1.0,
+          0.9166666666666667,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.9077380952380953
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8571428571428571,
+          1.0,
+          0.8452380952380952,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.886904761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          1.0,
+          0.9166666666666667,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.9077380952380953
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.9166666666666667,
+          0.8452380952380952,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8690476190476191
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7261904761904762,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5952380952380952,
+          0.9285714285714286,
+          0.7857142857142857,
+          0.5952380952380952
+        ],
+        "score_moyen": 0.7261904761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5952380952380952,
+          0.7023809523809523,
+          0.7857142857142857,
+          0.6785714285714286
+        ],
+        "score_moyen": 0.6904761904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5952380952380952,
+          0.9285714285714286,
+          0.7857142857142857,
+          0.5238095238095238
+        ],
+        "score_moyen": 0.7083333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5119047619047619,
+          0.7619047619047619,
+          0.7857142857142857,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7053571428571428
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7648809523809524,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.5952380952380952,
+          0.8333333333333333,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7648809523809524
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.4642857142857143,
+          0.75,
+          0.6071428571428572
+        ],
+        "score_moyen": 0.6160714285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.5952380952380952,
+          0.75,
+          0.7738095238095238
+        ],
+        "score_moyen": 0.7083333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.38095238095238093,
+          0.8333333333333333,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.6547619047619048
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7202380952380953,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.7738095238095238,
+          0.8452380952380952,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7202380952380953
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.7738095238095238,
+          0.7738095238095238,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7202380952380951
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.6904761904761905,
+          0.8452380952380952,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7172619047619048
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.7023809523809523,
+          0.7738095238095238,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7023809523809523
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.6964285714285714,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.8333333333333333,
+          0.4642857142857143,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.6428571428571428
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8333333333333333,
+          0.4642857142857143,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.6964285714285714
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.8333333333333333,
+          0.5476190476190476,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.663690476190476
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8333333333333333,
+          0.4642857142857143,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.6964285714285714
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.824404761904762,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.9166666666666667,
+          0.8452380952380952,
+          0.75
+        ],
+        "score_moyen": 0.824404761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.7619047619047619,
+          1.0,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.8095238095238095
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8452380952380952,
+          0.8452380952380952,
+          0.75
+        ],
+        "score_moyen": 0.8065476190476191
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.7619047619047619,
+          0.9166666666666667,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7886904761904763
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8035714285714286,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.8452380952380952,
+          0.7142857142857143,
+          0.5952380952380952
+        ],
+        "score_moyen": 0.7053571428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.8452380952380952,
+          0.8571428571428572,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8035714285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5833333333333334,
+          0.9166666666666667,
+          0.7142857142857143,
+          0.6785714285714286
+        ],
+        "score_moyen": 0.7232142857142858
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5833333333333334,
+          0.8452380952380952,
+          0.7857142857142857,
+          0.6785714285714286
+        ],
+        "score_moyen": 0.7232142857142858
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7619047619047619,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.8333333333333333,
+          0.6190476190476191,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.75
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.6785714285714286,
+          0.6904761904761905,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7291666666666665
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.8333333333333333,
+          0.6785714285714286,
+          0.75
+        ],
+        "score_moyen": 0.7261904761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.75,
+          0.6785714285714286,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7619047619047619
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7738095238095237,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7619047619047619,
+          0.8571428571428572,
+          0.6190476190476191
+        ],
+        "score_moyen": 0.7380952380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.7619047619047619,
+          0.8571428571428572,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7738095238095237
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5714285714285714,
+          0.7619047619047619,
+          0.8571428571428572,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7202380952380953
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7619047619047619,
+          0.8571428571428572,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7559523809523809
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7767857142857144,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.6309523809523809,
+          0.6190476190476191,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7023809523809524
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.6309523809523809,
+          0.7023809523809523,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7023809523809523
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.6190476190476191,
+          0.6190476190476191,
+          0.9166666666666667
+        ],
+        "score_moyen": 0.7172619047619049
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8571428571428572,
+          0.6309523809523809,
+          0.7023809523809523,
+          0.9166666666666667
+        ],
+        "score_moyen": 0.7767857142857144
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.8541666666666666,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.9166666666666667,
+          0.7023809523809523,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7767857142857143
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          1.0,
+          0.7857142857142857,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8541666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          1.0,
+          0.7023809523809523,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8154761904761905
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          1.0,
+          0.7023809523809523,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.8333333333333334
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.8273809523809523,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6904761904761905,
+          0.9285714285714286,
+          0.8571428571428572,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.8095238095238095
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.9285714285714286,
+          0.8571428571428572,
+          0.6904761904761905
+        ],
+        "score_moyen": 0.7886904761904763
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7619047619047619,
+          0.9285714285714286,
+          0.8571428571428572,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.8273809523809523
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714286,
+          0.8571428571428572,
+          0.8571428571428572,
+          0.7619047619047619
+        ],
+        "score_moyen": 0.7886904761904763
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7857142857142858,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6785714285714286,
+          0.8452380952380952,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7857142857142858
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6785714285714286,
+          0.8452380952380952,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7857142857142858
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6785714285714286,
+          0.8452380952380952,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7857142857142858
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6785714285714286,
+          0.8452380952380952,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7857142857142858
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7202380952380951,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.7023809523809523
+        ],
+        "score_moyen": 0.7202380952380951
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.6190476190476191
+        ],
+        "score_moyen": 0.681547619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.6190476190476191
+        ],
+        "score_moyen": 0.6994047619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.7619047619047619,
+          0.7023809523809523,
+          0.6190476190476191
+        ],
+        "score_moyen": 0.681547619047619
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7589285714285714,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6190476190476191,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7559523809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.7023809523809523,
+          0.7619047619047619,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7559523809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.6190476190476191,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7559523809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857142,
+          0.7023809523809523,
+          0.7738095238095238,
+          0.8452380952380952
+        ],
+        "score_moyen": 0.7589285714285714
+      }
+    ]
+  },
+  {
+    "tache": "binaire_schizophrenie",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.8660714285714286,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8571428571428572,
+          0.8333333333333333,
+          0.8452380952380952,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8660714285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8333333333333333,
+          0.7738095238095238,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8303571428571428
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8333333333333333,
+          0.7738095238095238,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8303571428571428
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8333333333333333,
+          0.7738095238095238,
+          0.9285714285714286
+        ],
+        "score_moyen": 0.8303571428571428
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.59375,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.625,
+          0.75,
+          0.25
+        ],
+        "score_moyen": 0.53125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.625,
+          0.625,
+          0.25
+        ],
+        "score_moyen": 0.5416666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.625,
+          0.75,
+          0.5
+        ],
+        "score_moyen": 0.59375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.625,
+          0.625,
+          0.375
+        ],
+        "score_moyen": 0.53125
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.40625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.25,
+          0.625,
+          0.25
+        ],
+        "score_moyen": 0.40625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.25,
+          0.625,
+          0.0
+        ],
+        "score_moyen": 0.34375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.0,
+          0.75,
+          0.0
+        ],
+        "score_moyen": 0.3125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.0,
+          0.625,
+          0.0
+        ],
+        "score_moyen": 0.28125
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.17708333333333331,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.17708333333333331
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.17708333333333331
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.125,
+          0.125
+        ],
+        "score_moyen": 0.14583333333333331
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.17708333333333331
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.4895833333333333,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.5,
+          0.625
+        ],
+        "score_moyen": 0.44791666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.5,
+          0.5
+        ],
+        "score_moyen": 0.4583333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.75,
+          0.375
+        ],
+        "score_moyen": 0.4895833333333333
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn1d",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.4375,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.6666666666666666,
+          0.25,
+          0.25
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.6666666666666666,
+          0.25,
+          0.25
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.6666666666666666,
+          0.25,
+          0.25
+        ],
+        "score_moyen": 0.375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.25,
+          0.5
+        ],
+        "score_moyen": 0.4375
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6354166666666666,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.625,
+          0.5,
+          0.75
+        ],
+        "score_moyen": 0.6354166666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.75,
+          0.5,
+          0.5
+        ],
+        "score_moyen": 0.6041666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.625,
+          0.5,
+          0.75
+        ],
+        "score_moyen": 0.6354166666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.625,
+          0.5,
+          0.75
+        ],
+        "score_moyen": 0.6354166666666666
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.3958333333333333,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.375,
+          0.5,
+          0.375
+        ],
+        "score_moyen": 0.3958333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.25,
+          0.625,
+          0.25
+        ],
+        "score_moyen": 0.3645833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.25,
+          0.5,
+          0.25
+        ],
+        "score_moyen": 0.3333333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.25,
+          0.5,
+          0.25
+        ],
+        "score_moyen": 0.375
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.41666666666666663,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.3333333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.375,
+          0.25
+        ],
+        "score_moyen": 0.23958333333333331
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.0,
+          0.125,
+          0.625
+        ],
+        "score_moyen": 0.2708333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.16666666666666666,
+          0.125,
+          0.875
+        ],
+        "score_moyen": 0.41666666666666663
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.40625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.16666666666666666,
+          0.75,
+          0.25
+        ],
+        "score_moyen": 0.375
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.16666666666666666,
+          0.875,
+          0.25
+        ],
+        "score_moyen": 0.40625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.16666666666666666,
+          0.5,
+          0.25
+        ],
+        "score_moyen": 0.3125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.16666666666666666,
+          0.625,
+          0.25
+        ],
+        "score_moyen": 0.34375
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "cnn_attention",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.47916666666666663,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "score_moyen": 0.3125
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.375,
+          0.0
+        ],
+        "score_moyen": 0.34375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "score_moyen": 0.3125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.5,
+          0.375,
+          0.375
+        ],
+        "score_moyen": 0.47916666666666663
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.625,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.71875
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.625,
+          0.75,
+          1.0
+        ],
+        "score_moyen": 0.71875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "score_moyen": 0.78125
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.5,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.375,
+          0.625,
+          0.5
+        ],
+        "score_moyen": 0.4583333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.16666666666666666,
+          0.375,
+          0.625,
+          0.625
+        ],
+        "score_moyen": 0.44791666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.375,
+          0.625,
+          0.5
+        ],
+        "score_moyen": 0.5
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.16666666666666666,
+          0.375,
+          0.5,
+          0.625
+        ],
+        "score_moyen": 0.41666666666666663
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.40625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.0,
+          0.375
+        ],
+        "score_moyen": 0.34375
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.3333333333333333,
+          0.375,
+          0.25
+        ],
+        "score_moyen": 0.40625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.0,
+          0.25
+        ],
+        "score_moyen": 0.3125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.3020833333333333
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.4583333333333333,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.6666666666666666,
+          0.375,
+          0.25
+        ],
+        "score_moyen": 0.44791666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.4583333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.6666666666666666,
+          0.375,
+          0.25
+        ],
+        "score_moyen": 0.44791666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.375,
+          0.5
+        ],
+        "score_moyen": 0.4270833333333333
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "eegnet_adapte",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.65625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.8333333333333333,
+          0.25,
+          0.875
+        ],
+        "score_moyen": 0.6145833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.6666666666666666,
+          0.25,
+          0.5
+        ],
+        "score_moyen": 0.5208333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.8333333333333333,
+          0.25,
+          0.875
+        ],
+        "score_moyen": 0.65625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.8333333333333333,
+          0.25,
+          0.5
+        ],
+        "score_moyen": 0.5208333333333333
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.71875,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.5,
+          0.75
+        ],
+        "score_moyen": 0.65625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.59375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.75,
+          0.75
+        ],
+        "score_moyen": 0.71875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.75,
+          0.75
+        ],
+        "score_moyen": 0.71875
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.46875,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.25,
+          0.5,
+          0.375
+        ],
+        "score_moyen": 0.40625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.375,
+          0.5,
+          0.25
+        ],
+        "score_moyen": 0.40625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.375,
+          0.5,
+          0.375
+        ],
+        "score_moyen": 0.4375
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.5,
+          0.375
+        ],
+        "score_moyen": 0.46875
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.3645833333333333,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.25,
+          0.125
+        ],
+        "score_moyen": 0.3020833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.375,
+          0.25
+        ],
+        "score_moyen": 0.3645833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.25,
+          0.25
+        ],
+        "score_moyen": 0.3333333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.3020833333333333
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.5625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.75,
+          0.5
+        ],
+        "score_moyen": 0.5208333333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.75,
+          0.5
+        ],
+        "score_moyen": 0.47916666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.5,
+          0.5
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.75,
+          0.5
+        ],
+        "score_moyen": 0.5625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "ft_transformer",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.5104166666666666,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          1.0,
+          0.16666666666666666,
+          0.375,
+          0.375
+        ],
+        "score_moyen": 0.4791666666666667
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8333333333333333,
+          0.16666666666666666,
+          0.25,
+          0.625
+        ],
+        "score_moyen": 0.46875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8333333333333333,
+          0.16666666666666666,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.5
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8333333333333333,
+          0.3333333333333333,
+          0.25,
+          0.625
+        ],
+        "score_moyen": 0.5104166666666666
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.78125,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.625,
+          0.625
+        ],
+        "score_moyen": 0.65625
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.625,
+          0.875
+        ],
+        "score_moyen": 0.71875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.875,
+          0.875
+        ],
+        "score_moyen": 0.78125
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.875,
+          0.625,
+          0.625
+        ],
+        "score_moyen": 0.65625
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6041666666666666,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.75,
+          0.75,
+          0.25
+        ],
+        "score_moyen": 0.6041666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.75,
+          0.625,
+          0.125
+        ],
+        "score_moyen": 0.5416666666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.625,
+          0.75,
+          0.25
+        ],
+        "score_moyen": 0.5729166666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.75,
+          0.625,
+          0.125
+        ],
+        "score_moyen": 0.5416666666666666
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.3020833333333333,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.16666666666666666,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.3020833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.16666666666666666,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.3020833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.16666666666666666,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.3020833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6666666666666666,
+          0.16666666666666666,
+          0.125,
+          0.25
+        ],
+        "score_moyen": 0.3020833333333333
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.44791666666666663,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.375,
+          0.625
+        ],
+        "score_moyen": 0.41666666666666663
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.5,
+          0.625
+        ],
+        "score_moyen": 0.44791666666666663
+      }
+    ]
+  },
+  {
+    "tache": "binaire_anxiete",
+    "modele": "tabm",
+    "harmonisation": "aucune",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.40625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.25,
+          0.375
+        ],
+        "score_moyen": 0.3645833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.25,
+          0.375
+        ],
+        "score_moyen": 0.40625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5,
+          0.3333333333333333,
+          0.25,
+          0.375
+        ],
+        "score_moyen": 0.3645833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5,
+          0.5,
+          0.25,
+          0.375
+        ],
+        "score_moyen": 0.40625
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn1d",
+    "harmonisation": "zscore",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7586309523809524,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.6285714285714286,
+          0.7767857142857143,
+          0.6827380952380953
+        ],
+        "score_moyen": 0.7005952380952382
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6696428571428571,
+          0.7892857142857143,
+          0.7976190476190476,
+          0.6976190476190476
+        ],
+        "score_moyen": 0.7385416666666667
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7321428571428571,
+          0.7327380952380953,
+          0.7767857142857143,
+          0.7327380952380953
+        ],
+        "score_moyen": 0.7436011904761906
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6517857142857143,
+          0.8458333333333333,
+          0.7476190476190476,
+          0.7892857142857143
+        ],
+        "score_moyen": 0.7586309523809524
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn1d",
+    "harmonisation": "zscore",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7715773809523809,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7374999999999999,
+          0.6785714285714286,
+          0.7119047619047619,
+          0.7119047619047619
+        ],
+        "score_moyen": 0.7099702380952382
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7374999999999999,
+          0.6309523809523809,
+          0.7833333333333333,
+          0.7476190476190476
+        ],
+        "score_moyen": 0.7248511904761904
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7374999999999999,
+          0.7410714285714286,
+          0.8101190476190476,
+          0.7976190476190477
+        ],
+        "score_moyen": 0.7715773809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7374999999999999,
+          0.6309523809523809,
+          0.8041666666666667,
+          0.7476190476190476
+        ],
+        "score_moyen": 0.7300595238095238
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn1d",
+    "harmonisation": "zscore",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.740625,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6946428571428571,
+          0.7767857142857143,
+          0.6642857142857143,
+          0.8101190476190476
+        ],
+        "score_moyen": 0.7364583333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7470238095238095,
+          0.8392857142857143,
+          0.6017857142857143,
+          0.7744047619047619
+        ],
+        "score_moyen": 0.740625
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7660714285714286,
+          0.6934523809523809,
+          0.6642857142857143,
+          0.8184523809523809
+        ],
+        "score_moyen": 0.7355654761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7303571428571429,
+          0.7916666666666666,
+          0.6142857142857143,
+          0.7476190476190476
+        ],
+        "score_moyen": 0.7209821428571429
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn1d",
+    "harmonisation": "zscore",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.734672619047619,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6136904761904762,
+          0.6666666666666666,
+          0.7125,
+          0.8375
+        ],
+        "score_moyen": 0.7075892857142857
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6761904761904761,
+          0.6845238095238094,
+          0.65,
+          0.9083333333333333
+        ],
+        "score_moyen": 0.7297619047619047
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6928571428571427,
+          0.6666666666666666,
+          0.7125,
+          0.8666666666666667
+        ],
+        "score_moyen": 0.734672619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6571428571428571,
+          0.6666666666666666,
+          0.6708333333333334,
+          0.7958333333333334
+        ],
+        "score_moyen": 0.6976190476190476
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn1d",
+    "harmonisation": "zscore",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7162202380952382,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7000000000000001,
+          0.6458333333333334,
+          0.705952380952381,
+          0.705952380952381
+        ],
+        "score_moyen": 0.6894345238095239
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7000000000000001,
+          0.7113095238095238,
+          0.6351190476190476,
+          0.8184523809523809
+        ],
+        "score_moyen": 0.7162202380952382
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7000000000000001,
+          0.7291666666666666,
+          0.6636904761904763,
+          0.6934523809523809
+        ],
+        "score_moyen": 0.696577380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6017857142857144,
+          0.7291666666666666,
+          0.6708333333333334,
+          0.7892857142857143
+        ],
+        "score_moyen": 0.6977678571428572
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn_attention",
+    "harmonisation": "zscore",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7517857142857143,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6428571428571428,
+          0.6136904761904762,
+          0.5803571428571428,
+          0.8041666666666667
+        ],
+        "score_moyen": 0.6602678571428571
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6309523809523809,
+          0.6345238095238095,
+          0.5952380952380952,
+          0.7476190476190476
+        ],
+        "score_moyen": 0.6520833333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7321428571428572,
+          0.5630952380952381,
+          0.6994047619047619,
+          0.8041666666666667
+        ],
+        "score_moyen": 0.699702380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7589285714285714,
+          0.7386904761904762,
+          0.7202380952380952,
+          0.7892857142857143
+        ],
+        "score_moyen": 0.7517857142857143
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn_attention",
+    "harmonisation": "zscore",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.716220238095238,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6827380952380953,
+          0.574404761904762,
+          0.8041666666666667,
+          0.7976190476190477
+        ],
+        "score_moyen": 0.7147321428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6827380952380953,
+          0.699404761904762,
+          0.7416666666666667,
+          0.7410714285714286
+        ],
+        "score_moyen": 0.716220238095238
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7160714285714286,
+          0.6101190476190477,
+          0.6851190476190476,
+          0.7410714285714286
+        ],
+        "score_moyen": 0.6880952380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6827380952380953,
+          0.6934523809523809,
+          0.7208333333333333,
+          0.761904761904762
+        ],
+        "score_moyen": 0.7147321428571428
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn_attention",
+    "harmonisation": "zscore",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7188988095238096,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.799404761904762,
+          0.5178571428571428,
+          0.5726190476190476,
+          0.7541666666666667
+        ],
+        "score_moyen": 0.6610119047619047
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7970238095238096,
+          0.5178571428571428,
+          0.593452380952381,
+          0.7333333333333334
+        ],
+        "score_moyen": 0.6604166666666667
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7660714285714286,
+          0.5892857142857143,
+          0.655952380952381,
+          0.825
+        ],
+        "score_moyen": 0.7090773809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.799404761904762,
+          0.5535714285714286,
+          0.7267857142857143,
+          0.7958333333333334
+        ],
+        "score_moyen": 0.7188988095238096
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn_attention",
+    "harmonisation": "zscore",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7327380952380952,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5613095238095238,
+          0.7023809523809523,
+          0.7541666666666667,
+          0.6410714285714286
+        ],
+        "score_moyen": 0.6647321428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5970238095238095,
+          0.7559523809523809,
+          0.7541666666666667,
+          0.6619047619047619
+        ],
+        "score_moyen": 0.6922619047619046
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6636904761904762,
+          0.738095238095238,
+          0.7541666666666667,
+          0.775
+        ],
+        "score_moyen": 0.7327380952380952
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.5613095238095238,
+          0.7559523809523809,
+          0.6916666666666667,
+          0.7601190476190476
+        ],
+        "score_moyen": 0.6922619047619047
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "cnn_attention",
+    "harmonisation": "zscore",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7285714285714286,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7142857142857143,
+          0.6767857142857143,
+          0.6226190476190476
+        ],
+        "score_moyen": 0.6819940476190476
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7541666666666667,
+          0.7142857142857143,
+          0.6053571428571429,
+          0.6642857142857143
+        ],
+        "score_moyen": 0.6845238095238094
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7976190476190476,
+          0.6398809523809523,
+          0.7476190476190476,
+          0.7291666666666667
+        ],
+        "score_moyen": 0.7285714285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.718452380952381,
+          0.7946428571428571,
+          0.6410714285714286,
+          0.7291666666666667
+        ],
+        "score_moyen": 0.7208333333333334
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "eegnet_adapte",
+    "harmonisation": "zscore",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7486607142857142,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7232142857142857,
+          0.6071428571428572,
+          0.6785714285714286,
+          0.6702380952380953
+        ],
+        "score_moyen": 0.6697916666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7113095238095237,
+          0.7083333333333333,
+          0.7202380952380952,
+          0.825
+        ],
+        "score_moyen": 0.741220238095238
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6875,
+          0.5505952380952381,
+          0.6428571428571428,
+          0.6136904761904762
+        ],
+        "score_moyen": 0.6236607142857142
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7767857142857143,
+          0.6726190476190476,
+          0.7202380952380952,
+          0.825
+        ],
+        "score_moyen": 0.7486607142857142
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "eegnet_adapte",
+    "harmonisation": "zscore",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.771279761904762,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5851190476190475,
+          0.7351190476190476,
+          0.6726190476190476,
+          0.7142857142857143
+        ],
+        "score_moyen": 0.6767857142857142
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6684523809523809,
+          0.8125,
+          0.7916666666666667,
+          0.8125
+        ],
+        "score_moyen": 0.771279761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5327380952380952,
+          0.6636904761904762,
+          0.7142857142857143,
+          0.6785714285714286
+        ],
+        "score_moyen": 0.6473214285714286
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6184523809523809,
+          0.7916666666666667,
+          0.8541666666666667,
+          0.7708333333333333
+        ],
+        "score_moyen": 0.7587797619047618
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "eegnet_adapte",
+    "harmonisation": "zscore",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.6898809523809524,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7452380952380953,
+          0.6517857142857143,
+          0.5095238095238095,
+          0.5369047619047619
+        ],
+        "score_moyen": 0.6108630952380952
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6636904761904762,
+          0.6101190476190477,
+          0.5779761904761904,
+          0.6369047619047619
+        ],
+        "score_moyen": 0.622172619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6071428571428571,
+          0.6160714285714286,
+          0.5095238095238095,
+          0.5160714285714285
+        ],
+        "score_moyen": 0.5622023809523808
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7976190476190476,
+          0.7113095238095238,
+          0.5928571428571429,
+          0.6577380952380952
+        ],
+        "score_moyen": 0.6898809523809524
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "eegnet_adapte",
+    "harmonisation": "zscore",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.740922619047619,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.4880952380952381,
+          0.6309523809523809,
+          0.7559523809523809,
+          0.7
+        ],
+        "score_moyen": 0.64375
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7160714285714286,
+          0.6666666666666666,
+          0.8333333333333333,
+          0.7476190476190476
+        ],
+        "score_moyen": 0.740922619047619
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.4880952380952381,
+          0.6488095238095237,
+          0.6279761904761905,
+          0.6791666666666667
+        ],
+        "score_moyen": 0.6110119047619047
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7785714285714286,
+          0.6309523809523809,
+          0.8333333333333333,
+          0.7208333333333333
+        ],
+        "score_moyen": 0.740922619047619
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "eegnet_adapte",
+    "harmonisation": "zscore",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.6724702380952381,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5952380952380952,
+          0.625,
+          0.6642857142857143,
+          0.6011904761904762
+        ],
+        "score_moyen": 0.6214285714285714
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.4583333333333333,
+          0.6017857142857143,
+          0.5952380952380952
+        ],
+        "score_moyen": 0.5924107142857143
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.5952380952380952,
+          0.6071428571428572,
+          0.5958333333333333,
+          0.6220238095238095
+        ],
+        "score_moyen": 0.6050595238095238
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7999999999999999,
+          0.5952380952380952,
+          0.7142857142857143,
+          0.5803571428571428
+        ],
+        "score_moyen": 0.6724702380952381
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "ft_transformer",
+    "harmonisation": "zscore",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.8052083333333333,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.7470238095238095,
+          0.7202380952380952,
+          0.8458333333333333
+        ],
+        "score_moyen": 0.7568452380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7142857142857143,
+          0.6904761904761905,
+          0.7351190476190476,
+          0.8875
+        ],
+        "score_moyen": 0.756845238095238
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7857142857142857,
+          0.8541666666666667,
+          0.7351190476190476,
+          0.8458333333333333
+        ],
+        "score_moyen": 0.8052083333333333
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.75,
+          0.7261904761904763,
+          0.7351190476190476,
+          0.825
+        ],
+        "score_moyen": 0.759077380952381
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "ft_transformer",
+    "harmonisation": "zscore",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7726190476190476,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7541666666666667,
+          0.699404761904762,
+          0.761904761904762,
+          0.875
+        ],
+        "score_moyen": 0.7726190476190476
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7708333333333333,
+          0.6077380952380953,
+          0.8035714285714286,
+          0.7916666666666667
+        ],
+        "score_moyen": 0.743452380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7041666666666666,
+          0.6785714285714286,
+          0.7208333333333333,
+          0.8333333333333333
+        ],
+        "score_moyen": 0.7342261904761904
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7541666666666667,
+          0.636904761904762,
+          0.7767857142857143,
+          0.8541666666666667
+        ],
+        "score_moyen": 0.7555059523809524
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "ft_transformer",
+    "harmonisation": "zscore",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7324404761904763,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.768452380952381,
+          0.8571428571428572,
+          0.6553571428571429,
+          0.6488095238095237
+        ],
+        "score_moyen": 0.7324404761904763
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8351190476190476,
+          0.875,
+          0.5303571428571429,
+          0.5630952380952381
+        ],
+        "score_moyen": 0.7008928571428572
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8041666666666667,
+          0.7202380952380952,
+          0.5809523809523809,
+          0.7351190476190477
+        ],
+        "score_moyen": 0.7101190476190475
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8708333333333333,
+          0.8571428571428571,
+          0.6583333333333333,
+          0.5363095238095239
+        ],
+        "score_moyen": 0.7306547619047619
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "ft_transformer",
+    "harmonisation": "zscore",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7980654761904762,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.830952380952381,
+          0.7023809523809523,
+          0.8184523809523809,
+          0.7892857142857143
+        ],
+        "score_moyen": 0.7852678571428571
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.830952380952381,
+          0.7202380952380952,
+          0.8184523809523809,
+          0.8226190476190476
+        ],
+        "score_moyen": 0.7980654761904762
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8142857142857143,
+          0.738095238095238,
+          0.7916666666666667,
+          0.8101190476190476
+        ],
+        "score_moyen": 0.7885416666666667
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7976190476190476,
+          0.7738095238095237,
+          0.8333333333333333,
+          0.7744047619047619
+        ],
+        "score_moyen": 0.7947916666666666
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "ft_transformer",
+    "harmonisation": "zscore",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.003
+    },
+    "score_interne_moyen": 0.7258928571428571,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8476190476190476,
+          0.5565476190476191,
+          0.761904761904762,
+          0.7119047619047619
+        ],
+        "score_moyen": 0.7194940476190477
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7494047619047619,
+          0.6279761904761905,
+          0.768452380952381,
+          0.5970238095238095
+        ],
+        "score_moyen": 0.6857142857142857
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7952380952380953,
+          0.5386904761904762,
+          0.7559523809523809,
+          0.6785714285714286
+        ],
+        "score_moyen": 0.6921130952380952
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7952380952380953,
+          0.5565476190476191,
+          0.8333333333333334,
+          0.718452380952381
+        ],
+        "score_moyen": 0.7258928571428571
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "tabm",
+    "harmonisation": "zscore",
+    "pli_externe": 1,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7598214285714285,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7678571428571428,
+          0.7535714285714286,
+          0.7202380952380952,
+          0.7601190476190476
+        ],
+        "score_moyen": 0.7504464285714285
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6517857142857143,
+          0.7535714285714286,
+          0.6077380952380953,
+          0.7601190476190476
+        ],
+        "score_moyen": 0.6933035714285716
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7678571428571428,
+          0.8035714285714286,
+          0.6577380952380952,
+          0.8101190476190476
+        ],
+        "score_moyen": 0.7598214285714285
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6071428571428572,
+          0.7535714285714286,
+          0.5928571428571429,
+          0.7601190476190476
+        ],
+        "score_moyen": 0.678422619047619
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "tabm",
+    "harmonisation": "zscore",
+    "pli_externe": 2,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7700892857142857,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7708333333333333,
+          0.6160714285714286,
+          0.875,
+          0.8184523809523809
+        ],
+        "score_moyen": 0.7700892857142857
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7541666666666667,
+          0.6160714285714286,
+          0.8101190476190476,
+          0.7559523809523809
+        ],
+        "score_moyen": 0.734077380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7541666666666667,
+          0.6160714285714286,
+          0.7976190476190477,
+          0.8184523809523809
+        ],
+        "score_moyen": 0.7465773809523809
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7541666666666667,
+          0.6160714285714286,
+          0.768452380952381,
+          0.7559523809523809
+        ],
+        "score_moyen": 0.7236607142857143
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "tabm",
+    "harmonisation": "zscore",
+    "pli_externe": 3,
+    "meilleurs_parametres": {
+      "dropout": 0.2,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6492559523809525,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7803571428571429,
+          0.6577380952380952,
+          0.49523809523809526,
+          0.6636904761904763
+        ],
+        "score_moyen": 0.6492559523809525
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7970238095238096,
+          0.6577380952380952,
+          0.3970238095238095,
+          0.5845238095238094
+        ],
+        "score_moyen": 0.609077380952381
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.7636904761904761,
+          0.6577380952380952,
+          0.4595238095238095,
+          0.6845238095238095
+        ],
+        "score_moyen": 0.6413690476190476
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.7803571428571429,
+          0.6577380952380952,
+          0.3970238095238095,
+          0.6345238095238095
+        ],
+        "score_moyen": 0.6174107142857143
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "tabm",
+    "harmonisation": "zscore",
+    "pli_externe": 4,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.7312500000000001,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6785714285714285,
+          0.7202380952380952,
+          0.718452380952381,
+          0.7244047619047619
+        ],
+        "score_moyen": 0.7104166666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714285,
+          0.7202380952380952,
+          0.718452380952381,
+          0.6619047619047619
+        ],
+        "score_moyen": 0.6947916666666666
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.6619047619047619,
+          0.7202380952380952,
+          0.768452380952381,
+          0.7744047619047619
+        ],
+        "score_moyen": 0.7312500000000001
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.6785714285714285,
+          0.738095238095238,
+          0.6976190476190476,
+          0.5994047619047619
+        ],
+        "score_moyen": 0.6784226190476189
+      }
+    ]
+  },
+  {
+    "tache": "multiclasse",
+    "modele": "tabm",
+    "harmonisation": "zscore",
+    "pli_externe": 5,
+    "meilleurs_parametres": {
+      "dropout": 0.4,
+      "lr": 0.001
+    },
+    "score_interne_moyen": 0.6875,
+    "candidats": [
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8476190476190476,
+          0.4494047619047619,
+          0.6345238095238095,
+          0.6845238095238095
+        ],
+        "score_moyen": 0.6540178571428572
+      },
+      {
+        "parametres": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8119047619047619,
+          0.37797619047619047,
+          0.5928571428571429,
+          0.7261904761904763
+        ],
+        "score_moyen": 0.6272321428571429
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.001
+        },
+        "scores_plis": [
+          0.8476190476190476,
+          0.5476190476190477,
+          0.6136904761904762,
+          0.7410714285714286
+        ],
+        "score_moyen": 0.6875
+      },
+      {
+        "parametres": {
+          "dropout": 0.4,
+          "lr": 0.003
+        },
+        "scores_plis": [
+          0.8119047619047619,
+          0.4494047619047619,
+          0.5303571428571429,
+          0.7261904761904763
+        ],
+        "score_moyen": 0.6294642857142857
+      }
+    ]
+  }
+]

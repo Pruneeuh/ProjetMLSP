@@ -1,0 +1,50 @@
+{
+  "fusion": "/home/ulaval.ca/kebel33/work/git/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+  "arguments": {
+    "cv_train": true,
+    "fusion": "/home/ulaval.ca/kebel33/work/git/ProjetMLSP/sorties/04_fusion/20261128_202458_943083",
+    "modeles": [
+      "cnn1d",
+      "cnn_attention",
+      "eegnet_adapte",
+      "ft_transformer",
+      "tabm"
+    ],
+    "plis": 5,
+    "plis_internes": 4,
+    "graine": 7030,
+    "epoques": 150,
+    "threads": 1,
+    "lr": 0.003,
+    "decroissance": 0.01,
+    "taille_lot": 32,
+    "dropout": 0.3,
+    "bruit": 0.1,
+    "lissage": 0.1,
+    "dim": 16,
+    "tetes": 4,
+    "couches_attention": 1,
+    "tabm_k": 8,
+    "tabm_largeur": 64
+  },
+  "validation": "CV externe groupée sur la partition train de 04 ; test réservé non utilisé.",
+  "tuning": "CV interne groupée, exactitude équilibrée moyenne ; lr 0.001/0.003, dropout 0.2/0.4.",
+  "donnees": "Entropies classiques et LZC agrégées par sujet ; pas de puissances.",
+  "harmonisation": "Aucune pour les tâches binaires ; z-score par base pour le multiclasse.",
+  "python": "3.12.4 (main, Oct 28 2026, 13:09:18) [GCC 13.3.0]",
+  "versions": {
+    "numpy": "2.2.2+computecanada",
+    "pandas": "3.0.5+computecanada",
+    "scikit-learn": "1.7.1+computecanada",
+    "torch": "2.14.1+computecanada"
+  },
+  "statut": "termine",
+  "duree_s": 6438.9,
+  "n_parametres_par_reseau": {
+    "cnn1d": 3044,
+    "cnn_attention": 4901,
+    "eegnet_adapte": 732,
+    "ft_transformer": 10340,
+    "tabm": 25488
+  }
+}
