@@ -1,0 +1,765 @@
+
+SLIDE 1
+IFT 7030  /  PROJET DE RECHERCHE
+Classification multi-classe des troubles de santé mentale par mesures d'entropie EEG
+Entropies et caractéristiques de puissance
+IFT – 7030 : Apprentissage automatique pour le traitement du signal 
+Kenza Bellebouir  - Jean Awe  - Prune Mamalet
+ENTROPIE  •  PUISSANCE  •  ÉVALUATION
+
+SLIDE 2
+PROJET  /  CLASSIFICATION EEG
+INTRODUCTION : CONTEXTE ET OBJECTIF
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+2 / 30
+Enjeu clinique
+Les troubles de santé mentale sont hétérogènes ; leur évaluation peut être complexe et tardive.
+Approche EEG
+L'EEG est une mesure non invasive de l'activité cérébrale. 
+Ses caractéristiques sont étudiées comme aide potentielle à l'évaluation.
+Troubles étudiés
+Dépression, schizophrénie et anxiété : comparer chaque groupe à ses témoins, puis explorer une classification à quatre classes.
+Portée du projet
+Combiner entropies et apprentissage automatique ; explorer les contributions avec SHAP.
+
+SLIDE 3
+PROJET  /  CLASSIFICATION EEG
+REVUE DE LITTÉRATURE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+3 / 30
+Li et al. (2024) : A Lightweight Multi-Mental Disorders Detection Method Using Entropy-Based Matrix from Single-Channel EEG Signals
+Schizophrénie : 88,10 % ; dépression : 89,92 % ; épilepsie (trouble neurologique) : 75,47 %.
+Xu et al. (2025) : Research on Depression Recognition Model and Its Temporal Characteristics Based on Multiscale Entropy of EEG Signals
+Dépression : 96,42 % (plus proches voisins, kNN).
+Sakib et al. (2023) : Wireless EEG based Anxiety Screening Among Young Adults using Machine Learning Model
+Dépistage de l’anxiété selon le GAD-7 : 94,88 % (machine à vecteurs de support, SVM).
+Shen et al. (2022) : Aberrated Multidimensional EEG Characteristics in Patients with Generalized Anxiety Disorder: A Machine-Learning Based Analysis Framework
+Trouble d’anxiété généralisée : 97,83 % ± 0,40 % (SVM, autre cohorte).
+Exactitudes globales publiées ; populations et protocoles différents du projet.
+
+SLIDE 4
+PROJET  /  CLASSIFICATION EEG
+OBJECTIF
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+4 / 30
+Objectif exploratoire : distinguer trouble et témoin à partir de l’EEG
+
+Trois bases : dépression, schizophrénie et anxiété
+Différentes mesures d’entropie comme variable de classification
+Classification binaire (contrôle vs trouble mentale)
+Classification à quatre classes (contrôle, dépression, schizophrénie et anxiété)
+
+SLIDE 5
+PROJET  /  CLASSIFICATION EEG
+BASES DE DONNÉES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+5 / 30
+Dépression : 
+Mumtaz (2016), Figshare
+19 électrodes
+256 Hz
+Anxiété : 
+Sakib et al. (2023), Mendeley Data
+14 électrodes 
+128 Hz
+Schizophrénie : 
+Borisov et al. (2005)
+16 électrodes
+128 Hz
+Données et canaux :
+Binaire : tous les canaux disponibles de chaque base
+Multiclasse : 10 canaux communs
+
+Unités :
+Borisov/Sakib en µV (non convertie);
+Conversion Mumtaz en µV ;
+
+SLIDE 6
+PROJET  /  CLASSIFICATION EEG
+PIPELINE DE DONNÉES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+6 / 30
+EEG brut
+Prétraitement
+128 Hz
+Fenêtres de 10 s
+sans chevauchement
+Prédiction
+Sur fenêtres, puis
+moyenne des
+probabilités par sujet
+›
+›
+›
+›
+Apprentissage sur fenêtres ; Évaluation par sujet
+Binaire : 19 électrodes (dépression), 16 (schizophrénie), 14 (anxiété).
+Multiclasse : 10 électrodes communes aux trois bases.
+Caractéristiques
+Entropies, LZC,
+puissances et
+multiscales
+Séparation train/test
+80 % données d’entrainement/ 
+20% données test fixe pour tous les modèles
+
+SLIDE 7
+PROJET  /  CLASSIFICATION EEG
+CARACTÉRISTIQUES EXTRAITES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+7 / 30
+10 caractéristiques d’entropies (donnent chacune 5 valeurs) :
+
+SampEn, DispEn, FuzzyEn, Shannon spectrale;
+ApEn, PermEn, Shannon d'amplitude et complexité LZC;
+LogPower = log10 énergie ; 
+RelPower = fraction d'énergie
+
+2 caractéristiques d’entropies (donnent chacune 10 valeurs) :
+Sur le signal large bande : RCMSE et RCMPE, chacune aux échelles 1 à 10
+Pour une fenêtre de 10 s d'un participant : 
+50 + 20 = 70 caractéristiques par canal*
+* Canal : signal associé à une électrode EEG ;
+Sources : 
+Li et al. (2026) : ApEn
+Zhang et al. (2026) : FuzzyEn, PermEn, Shannon spectrale, RelPower
+Shirazi et al. (2026) : DispEn, PermEn
+Luo et al. (2026) : SampEn
+Alazzawı et al. (2024) : Shannon d’amplitude
+He et al. (2026) : LZC multiéchelle
+Xu et al. (2025) : RCMSE, RCMPE
+
+SLIDE 8
+PROJET  /  CLASSIFICATION EEG
+DEUX STRATÉGIES DE CLASSIFICATION
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+8 / 30
+Binaire 
+Une base à la fois : trouble vs témoin
+Tous les canaux de la base
+Validation
+Partition fixe groupée : environ 80 % train / 20 % test
+Réglage par CV groupée sur train, score par fenêtre
+CV interne : 4 plis (binaire et multiclasse)
+CV externe : 5 plis (binaire et multiclasse)
+Multiclasse
+4 classes : Témoin, dépression, schizophrénie, anxiété
+10 canaux communs
+Modèles
+Machine à vecteurs de support (SVM) ; 
+Analyse discriminante linéaire (LDA)
+Régression logistique ; 
+Perceptron multicouche (MLP) ;
+k plus proches voisins (kNN)
+Forêt aléatoire, XGBoost,  LightGBM ;
+
+SLIDE 9
+PROJET  /  CLASSIFICATION EEG
+CLASSIFICATION BINAIRE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+9 / 30
+Meilleur modèle observé sur le test • exactitude équilibrée moyenne sur 3 répétitions
+Schizophrénie
+Analyse discriminante linéaire (LDA) : 81,9 %
+17 participants test
+Dépression
+Machine à vecteurs de support (SVM) : 93,9 %
+11 participants test
+Anxiété
+Régression logistique : 86,7 %
+8 participants test
+Modèles choisis selon le score moyen sur le test : résultat exploratoire, non une sélection indépendante.
+
+SLIDE 10
+PROJET  /  CLASSIFICATION EEG
+MATRICES DE CONFUSION : BINAIRE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+10 / 30
+Somme des 3 matrices • test fixe • lignes : réel / colonnes : prédit
+Dépression
+Machine à vecteurs de support (SVM) • 11 sujets
+Témoin
+Trouble
+Témoin
+14
+1
+Trouble
+1
+17
+Exact. équilibrée : 93,9 %
+Schizophrénie
+Analyse discriminante linéaire (LDA) • 17 sujets
+Témoin
+Trouble
+Témoin
+18
+6
+Trouble
+3
+24
+Exact. équilibrée : 81,9 %
+Anxiété
+Régression logistique • 8 sujets
+Témoin
+Trouble
+Témoin
+9
+0
+Trouble
+4
+11
+Exact. équilibrée : 86,7 %
+Chaque participant test est compté 3 fois (une par répétition), pas comme 3 personnes indépendantes.
+
+SLIDE 11
+PROJET  /  CLASSIFICATION EEG
+BINAIRE PAR TROUBLE : TOUS LES MODÈLES
+Entropies + puissances • exactitude équilibrée (%) • 5 plis externes sur train
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+11 / 30
+Modèle
+Dépression
+Schizophrénie
+Anxiété
+Régression logistique
+76,0 ± 17,4
+85,0 ± 17,3
+70,0 ± 15,4
+MLP
+82,5 ± 10,6
+91,2 ± 5,9
+80,0 ± 21,7
+SVM
+85,0 ± 9,8
+89,5 ± 9,9
+69,2 ± 10,5
+kNN
+86,5 ± 18,5
+83,8 ± 9,0
+60,0 ± 20,5
+Forêt aléatoire
+85,0 ± 17,9
+87,6 ± 9,7
+68,3 ± 14,0
+LDA
+80,5 ± 14,4
+81,9 ± 20,2
+70,0 ± 9,0
+XGBoost
+85,0 ± 12,6
+89,5 ± 8,2
+62,5 ± 15,3
+LightGBM
+82,5 ± 9,8
+87,9 ± 6,2
+62,5 ± 15,3
+Moyenne ± écart-type des 5 plis ; — non évalué. Réglage interne : 4 plis ; la référence majoritaire n’est pas réglée.
+Réf. canaux d’origine : indice d’acquisition possible, pas signature clinique. Test réservé : voir la diapo 9.
+
+SLIDE 12
+PROJET  /  CLASSIFICATION EEG
+BINAIRE PAR TROUBLE : RÉSEAUX DE NEURONE
+Témoin vs trouble • exactitude équilibrée (%) • 5 plis externes sur train
+Modèle
+Dépression
+Schizophrénie
+Anxiété
+CNN 1D
+80,0 ± 21,5
+77,6 ± 11,3
+49,2 ± 16,2
+CNN + attention
+75,5 ± 18,1
+81,7 ± 11,1
+47,5 ± 25,3
+EEGNet adapté
+76,0 ± 14,2
+72,4 ± 10,8
+61,7 ± 30,2
+FT-Transformer
+77,5 ± 12,9
+81,4 ± 7,6
+52,5 ± 13,0
+TabM
+73,5 ± 12,1
+81,9 ± 8,0
+54,2 ± 21,0
+Moyenne ± écart-type des 5 plis ; réglage sur 4 plis internes (4 configurations).
+Participants train : dépression 45 ; schizophrénie 66 ; anxiété 30. Test réservé non évalué.
+Entropies classiques + LZC agrégées par participant ; tous les canaux de chaque base.
+Comparaison aux modèles précédents limitée : caractéristiques et unité d’apprentissage différentes.
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+12 / 30
+
+SLIDE 13
+PROJET  /  CLASSIFICATION EEG
+COMPARAISON AVEC LA LITTÉRATURE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+13 / 30
+Projet : exactitude équilibrée sur test • articles : exactitude globale publiée
+Dépression
+SVM : 93,9 %
+Xu et al. (2025) : 96,42 % • kNN
+HUSM : 64 sujets dans l’article ; 56 retenus ici.
+Schizophrénie
+LDA : 81,9 %
+Li et al. (2024) : 88,10 % • SVM, canal O1
+Moscou : 84 sujets dans l’article ; 83 retenus ici.
+Anxiété
+Rég. log : 86,7 %
+Sakib et al. (2023) : 94,88 % • SVM
+Article : 40 sujets ; base ici : 38. Shen et al. (2022), autre cohorte : 97,83 % ± 0,40 %.
+Métriques, sujets et protocoles différents : pas de comparaison directe de performance.
+
+SLIDE 14
+PROJET  /  CLASSIFICATION EEG
+SHAP : MEILLEURS MODÈLES BINAIRES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+14 / 30
+Six familles les plus importantes pour la probabilité du trouble
+Dépression
+SVM
+RCMPE
+0,089
+RCMSE
+0,065
+RelPower
+0,057
+LogPower
+0,047
+PermEn
+0,034
+Shannon spectrale
+0,030
+Schizophrénie
+LDA
+RCMPE
+0,107
+FuzzyEn
+0,074
+ApEn
+0,072
+DispEn
+0,068
+RCMSE
+0,067
+PermEn
+0,062
+Anxiété
+Régression logistique
+RCMPE
+0,214
+LogPower
+0,143
+RelPower
+0,075
+PermEn
+0,050
+RCMSE
+0,050
+Shannon spectrale
+0,033
+Moyenne de |SHAP| : 3 fenêtres par sujet test, 3 modèles ; fond : 20 sujets train.
+SHAP groupé par mesure ; probabilités, barres normalisées par panneau. Approximation exploratoire, sans direction ni causalité.
+
+SLIDE 15
+PROJET  /  CLASSIFICATION EEG
+CLASSIFICATION BINAIRE : COMPARAISON DES MODÈLES
+Troubles regroupés vs témoins • 3 bases • CV externe 5 plis groupés, réglage interne 4 plis
+Modèle
+CV (moy. ± ÉT)
+Test réservé
+XGBoost
+87,0 ± 6,7 %
+67,5 %
+LightGBM
+85,5 ± 7,5 %
+73,8 %
+k plus proches voisins (kNN)
+77,9 ± 15,3 %
+73,8 %
+Forêt aléatoire
+77,1 ± 11,2 %
+64,4 %
+Perceptron multicouche (MLP)
+76,7 ± 9,9 %
+71,9 %
+SVM (noyau réglé)
+75,4 ± 12,4 %
+76,3 %
+Régression logistique
+73,5 ± 11,7 %
+63,1 %
+Analyse discriminante linéaire (LDA)
+70,1 ± 10,4 %
+65,6 %
+Meilleure CV : XGBoost. Meilleur score sur le test réservé : SVM (noyau réglé).
+CV : moyenne ± écart-type des 5 plis (pas un intervalle de confiance). Test : 36 sujets (16 témoins, 20 troubles) ; classement descriptif, petit effectif.
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+15 / 30
+
+SLIDE 16
+PROJET  /  CLASSIFICATION EEG
+BINAIRE REGROUPÉ : RÉSEAUX DE NEURONE
+Troubles regroupés vs témoins • exactitude équilibrée (%) • 141 participants train
+Modèle
+CV (moyenne ± ÉT)
+CNN 1D
+69,8 ± 5,7
+CNN + attention
+69,7 ± 5,6
+EEGNet adapté
+68,9 ± 8,0
+FT-Transformer
+71,5 ± 7,8
+TabM
+69,4 ± 5,9
+Moyenne ± écart-type des 5 plis ; réglage sur 4 plis internes (4 configurations).
+10 canaux communs ; entropies classiques + LZC agrégées par participant ; sans harmonisation.
+Test réservé non évalué ; différences de base possibles dans les prédictions.
+Comparaison aux modèles précédents limitée : caractéristiques et unité d’apprentissage différentes.
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+16 / 30
+
+SLIDE 17
+PROJET  /  CLASSIFICATION EEG
+MATRICE DE CONFUSION : MULTICLASSE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+17 / 30
+Machine à vecteurs de support (SVM) + filtrage • test fixe (36 sujets) • somme des 3 matrices
+Prédit
+Réel
+Témoin
+Dépr.
+Schizo.
+Anxiété
+Témoin
+37
+1
+5
+5
+Dépr.
+0
+18
+0
+0
+Schizo.
+3
+0
+24
+0
+Anxiété
+6
+0
+0
+9
+Lecture
+Témoins : 37 / 48
+Dépression : 18 / 18
+Schizophrénie : 24 / 27
+Anxiété : 9 / 15
+Exact. équilibrée : 81,5 %
+Chaque participant test est compté 3 fois ; les 108 prédictions ne sont pas indépendantes.
+
+SLIDE 18
+PROJET  /  CLASSIFICATION EEG
+MULTICLASSE : TOUS LES MODÈLES
+Entropies + puissances • z-score • exactitude équilibrée (%) • 5 plis externes sur train
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+18 / 30
+Modèle
+CV (moyenne ± ÉT)
+Régression logistique
+80,8 ± 5,2
+MLP
+84,0 ± 7,2
+SVM
+81,5 ± 6,0
+kNN
+74,9 ± 9,7
+Forêt aléatoire
+70,4 ± 5,3
+LDA
+81,8 ± 2,8
+XGBoost
+86,8 ± 6,1
+LightGBM
+87,7 ± 3,8
+Moyenne ± écart-type des 5 plis ; — non évalué. Réglage interne : 4 plis ; la référence majoritaire n’est pas réglée.
+Z-score ajusté sur les témoins train de chaque pli ; références amplitude et majoritaire indiquées séparément.
+
+SLIDE 19
+PROJET  /  CLASSIFICATION EEG
+MULTICLASSE: RÉSEAUX DE NEURONE
+Quatre classes • exactitude équilibrée (%) • 141 participants train • z-score par base
+Modèle
+CV (moyenne ± ÉT)
+CNN 1D
+79,1 ± 4,3
+CNN + attention
+73,1 ± 7,4
+EEGNet adapté
+70,4 ± 2,6
+FT-Transformer
+72,8 ± 10,5
+TabM
+72,7 ± 3,7
+Moyenne ± écart-type des 5 plis ; réglage sur 4 plis internes (4 configurations).
+10 canaux communs ; entropies classiques + LZC agrégées par participant.
+Z-score ajusté sur les témoins train du pli ; nécessite la base connue. Test réservé non évalué.
+Comparaison aux modèles précédents limitée : caractéristiques et unité d’apprentissage différentes.
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+19 / 30
+
+SLIDE 20
+PROJET  /  CLASSIFICATION EEG
+SHAP : MEILLEUR MODÈLE MULTICLASSE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+20 / 30
+LightGBM + z-score : 1er en validation croisée (87,7 % ± 3,8 points)
+Importance moyenne : 4 classes
+Principales familles par score de classe
+RCMPE
+0,811
+DispEn
+0,419
+LogPower
+0,378
+RelPower
+0,224
+RCMSE
+0,219
+FuzzyEn
+0,171
+Témoin
+RCMPE  ·  DispEn  ·  LogPower
+Dépression
+RCMPE  ·  RelPower  ·  LZC
+Schizophrénie
+RCMPE  ·  DispEn  ·  ApEn
+Anxiété
+RCMPE  ·  LogPower  ·  DispEn
+TreeSHAP (score brut) : contributions additionnées par famille, puis |SHAP| moyen sur 4 classes.
+3 fenêtres/sujet test · 36 sujets · 3 modèles entraînés sur tout train ; analyse exploratoire.
+Méthode et échelle différentes de la diapo 13 ; pas d’interprétation causale.
+
+SLIDE 21
+PROJET  /  CLASSIFICATION EEG
+CONTRÔLE MULTISITE : TÉMOINS SEULEMENT
+Prédire la base d’origine : 65 témoins train • 3 bases • 5 plis groupés par participant
+Jeu de variables
+Sans harmonisation
+Z-score par base*
+RL
+Forêt
+RL
+Forêt
+Entropies seules
+100,0 %
+96,1 %
+37,0 %
+95,7 %
+Entropies + LZC
+100,0 %
+96,1 %
+35,5 %
+97,8 %
+Entropies + puissances
+100,0 %
+100,0 %
+37,0 %
+97,8 %
+Entropies + LZC + puissances
+100,0 %
+100,0 %
+35,5 %
+96,3 %
+Puissances seules
+100,0 %
+100,0 %
+33,3 %
+79,1 %
+LZC seule
+92,5 %
+88,2 %
+33,3 %
+100,0 %
+Exactitude équilibrée sur les prédictions hors pli regroupées ; hasard = 33,3 %. RL = régression logistique ; sans réglage.
+* Z-score ajusté sur les témoins train du pli et utilisant la base connue en validation : pas une prédiction aveugle.
+Ces résultats montrent un signal lié à la base, pas que les modèles diagnostiques utilisent ces mêmes caractéristiques.
+C’est une source de confusion possible à examiner ; acquisition, population ou autres différences peuvent contribuer.
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+21 / 30
+
+SLIDE 22
+PROJET  /  CLASSIFICATION EEG
+SHAP : PRÉDICTION DE LA BASE
+Forêt aléatoire • jeu complet • 65 témoins train • 5 plis groupés hors pli
+Sans harmonisation
+Familles principales
+SHAP moyen
+LogPower
+0,3254
+DispEn
+0,0364
+PermEn
+0,0344
+FuzzyEn
+0,0250
+Variables principales : canal | bande | mesure
+F8|D3|LogPower
+0,0138
+F4|D2|LogPower
+0,0134
+O2|D3|LogPower
+0,0119
+Z-score par base*
+Familles principales
+SHAP moyen
+DispEn
+0,1498
+RCMPE
+0,0378
+Shannon_spectrale
+0,0209
+FuzzyEn
+0,0189
+Variables principales : canal | bande | mesure
+T8|D2|DispEn
+0,0118
+T7|D1|DispEn
+0,0115
+F8|D2|DispEn
+0,0113
+TreeSHAP : jusqu’à 3 fenêtres hors pli par sujet ; moyenne sur les participants et les 3 sorties de classe.
+Familles : |somme des contributions| ; variables : moyenne des |contributions|. Valeurs en unités de probabilité.
+* Z-score par base ajusté sur les témoins train du pli ; la base du sujet évalué est connue.
+SHAP explique uniquement la forêt de prédiction de base : ni causalité, ni preuve pour les modèles diagnostiques.
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+22 / 30
+
+SLIDE 23
+PROJET  /  CLASSIFICATION EEG
+PROCHAINES ÉTAPES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+23 / 30
+Recrutement multisite
+Recruter témoins et personnes atteintes de chaque trouble dans plusieurs sites, avec une répartition équilibrée et, si possible, aléatoire. avec les mêmes électrodes et un protocole EEG standardisé. 
+
+Objectif : Validation robuste sur plusieurs sites.
+Les résultats binaires au sein d’une base sont encourageants, mais ne garantissent pas la performance sur un nouveau site. 
+
+Un usage diagnostique exige une validation robuste sur plusieurs sites.
+
+SLIDE 24
+Annexe
+24
+
+SLIDE 25
+PROJET  /  CLASSIFICATION EEG
+RÉSEAUX DE NEURONES : ANALYSE OPTIONNELLE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+25 / 30
+Architectures disponibles à l'étape 07
+CNN 1D et CNN + attention
+EEGNet adapté, FT-Transformer, TabM
+Comparaisons sur caractéristiques agrégées par participant
+Portée des résultats
+07 est optionnelle et distincte de 05/06.
+Son protocole n'est pas l'apprentissage sur fenêtres de 05/06.
+Résultats 07 : 5 plis externes et réglage interne à 4 plis.
+
+SLIDE 26
+PROJET  /  CLASSIFICATION EEG
+MÉTHODOLOGIE : VALIDATION CROISÉE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+26 / 30
+CV externe : 5 plis 
+Participants train : chaque groupe est évalué une fois hors pli.
+La dispersion décrit la variabilité entre plis, pas un intervalle de confiance.
+Test réservé
+Partition fixe 80/20 par groupe ; trois graines utilisent les mêmes sujets test.
+Scores du test et de la CV train rapportés séparément.
+CV interne : 4 plis
+Dans chaque pli externe, sélection des hyperparamètres sans utiliser la validation externe.
+But : limiter l’optimisme lié au réglage.
+Portée des sorties disponibles
+CV complémentaire réalisée en 05 et 06 avec puissances.
+Les scores CV train et test réservé sont présentés séparément.
+
+SLIDE 27
+PROJET  /  CLASSIFICATION EEG
+CONTRÔLES ET LIMITES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+27 / 30
+Références 05
+Amplitude et nombre de canaux testés séparément des modèles EEG.
+Le résultat des canaux est une alerte, pas une preuve causale.
+Validation et généralisation
+Test partagé, disjoint par participant ; effectifs réduits.
+Contrôle de site séparé : voir diapo 21 ; LODO 06 non exécuté.
+Site et interprétation
+Chaque trouble provient d’une base différente.
+SHAP décrit les régressions logistiques du test, pas une causalité.
+Fiabilité et analyses manquantes
+Avertissements de convergence pour certains ajustements RL, MLP et SVM.
+Permutations et ablation non exécutées.
+
+SLIDE 28
+PROJET  /  CLASSIFICATION EEG
+HARMONISATION INTER-SITES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+28 / 30
+04 : choisir les canaux communs, fusionner les fenêtres puis séparer les participants train/test.
+06 : après fusion, ajuster l'harmonisation sur les témoins d'entraînement de chaque pli.
+Trouble et base sont confondus : ces méthodes ne garantissent pas la suppression de l'effet de site.
+Méthodes comparées en 06 :
+Z-score témoins
+Par base : centrer et réduire chaque variable selon les témoins d'entraînement.
+Filtrage de site
+Z-score puis ExtraTrees : retirer les 50 % de variables les plus prédictives de la base chez les témoins.
+CORAL
+Z-score, ACP puis alignement des covariances entre bases à partir des témoins.
+Filtrage + CORAL
+Z-score et filtrage de site, puis ACP et alignement CORAL.
+Résultat présenté : SVM + filtrage (z-score puis filtrage des variables liées à la base).
+
+SLIDE 29
+PROJET  /  CLASSIFICATION EEG
+MULTICLASSE : AVEC ET SANS PUISSANCE
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+29 / 30
+Comparaison ciblée
+Avec : entropies + LZC + puissances.
+Sans : mêmes entropies + LZC, sans LogPower ni RelPower.
+Options : etendues_puissances vs etendues.
+État actuel
+Avec puissance : résultats 05/06 disponibles.
+Sans puissance / entropies seules : résultats complets non disponibles.
+La comparaison chiffrée reste à réaliser.
+Pourquoi comparer ?
+Les puissances peuvent refléter l'acquisition et la base.
+Les retirer teste leur contribution ; cela ne supprime pas nécessairement l'effet de site.
+Variante entropies seules
+L’option --entropies-seules retire aussi la LZC.
+Ce n’est pas une ablation des puissances seules.
+Retirer la puissance ne garantit pas l’absence d’effets de site.
+
+SLIDE 30
+PROJET  /  CLASSIFICATION EEG
+PROCHAINES ÉTAPES : DONNÉES MULTISITES
+IFT 7030  /  EEG & APPRENTISSAGE AUTOMATIQUE
+30 / 30
+Diversifier les bases
+Ajouter plusieurs sites ou jeux de données pour chaque trouble.
+Inclure des témoins dans les mêmes sites.
+Comparer les groupes
+Équilibrer autant que possible les effectifs et les caractéristiques pertinentes.
+Vérifier la qualité et les doublons entre jeux de données.
+Réduire la confusion site–diagnostic
+Représenter plusieurs classes par site et chaque trouble dans plusieurs sites, si possible.
+Documenter appareil, protocole, référence et unités.
+Évaluer la généralisation
+Garder tous les enregistrements d'un participant dans le même groupe.
+Réserver un site indépendant ; rapporter classes et incertitude.
+Ces mesures réduisent le risque sans garantir son élimination.
