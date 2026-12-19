@@ -27,19 +27,17 @@ d'entropie et de puissance EEG}}
 
 \section{Introduction}
 L'évaluation de la dépression, de la schizophrénie et de l'anxiété repose sur des
-examen psychologique par des professionnels. L'EEG est une mesure non invasive dont la
+examens psychologiques par des professionnels. L'EEG est une mesure non invasive dont la
 dynamique pourrait fournir des indices complémentaires, sans remplacer cette
 évaluation. Des travaux antérieurs ont utilisé des mesures d'entropie et l'apprentissage
 automatique pour distinguer patients et témoins~\cite{li2024,xu2025,sakib2023}.
 
-Notre objectif est d'étudier plusieurs mesures d'entropies et de puissance provenant des trouvailles provenant de la littérature actuelle.
+Notre objectif est d'étudier plusieurs mesures d'entropies et de puissances provenant de la littérature actuelle.
 Ainsi que plusieurs méthodes d'apprentissage automatique, nous permettant ainsi de cibler la meilleure méthodologie.
 En premier lieu, nous comparons plusieurs classifieurs binaires pour chaque trouble. 
 Ensuite, nous ajoutons une tâche binaire regroupée pour tous les troubles. 
-Finalement, nous considérons une tâche à quatre classes. 
-Pour déterminer si les caractéristiques EEG permettent de distinguer efficacement chaque trouble.
-Nous comparons les performances des différents classifieurs, des modèles classiques et des réseaux de neurones, 
-avec les mêmes variables (mesure d'entropie et de puissance) sur ces trois types de tâches.
+Finalement, nous considérons une tâche à quatre classes (témoins et les trois troubles), pour déterminer si les caractéristiques EEG permettent de distinguer efficacement chaque trouble.
+Nous comparons les performances des différents classifieurs, des modèles classiques et des réseaux de neurones sur ces trois types de tâches.
 Pour l'analyse des résultats, des explications SHAP et un contrôle de prédiction de la base
 chez les témoins servent à explorer les limites d'interprétation.
 
@@ -52,7 +50,7 @@ Les analyses retiennent respectivement 56, 83 et 38 enregistrements.
 Les données de dépression comportent 19 électrodes et sont acquises à 256~Hz ;
 celles de schizophrénie et d'anxiété comportent respectivement 16 et 14 électrodes
 à 128~Hz. L'ordre des électrodes est supposé pour deux bases ; cette incertitude
-limite l'interprétation spatiale.Pour le nettoyages des données, les signaux sont ramenés à 128~Hz et segmentés en fenêtres de 10~s sans chevauchement.
+limite l'interprétation spatiale. Pour le nettoyage des données, les signaux sont ramenés à 128~Hz et segmentés en fenêtres de 10~s sans chevauchement.
 Cela nous permet d'obtenir des segments de données uniformes pour tous les troubles. 
 
 Selon les recommandations de la littérature, les caractéristiques comprennent SampEn, DispEn, FuzzyEn, les entropies de Shannon,
@@ -60,7 +58,7 @@ ApEn, PermEn, la complexité de Lempel--Ziv (LZC), ainsi que la puissance
 logarithmique et relative.
 Les entropies multiéchelles RCMSE et RCMPE sont calculées sur dix échelles en large bande.
 Au total, la représentation étendue comprend 70 variables par segment pour chaque patient.
-Les analyses par trouble utilisent les canaux disponibles dans chaque base ; alors que
+Les analyses par trouble utilisent tous les canaux disponibles dans chaque base ; alors que
 les tâches regroupées emploient dix canaux communs.
 
 Pour les modèles classiques, l'apprentissage est effectué sur les fenêtres et les
@@ -113,8 +111,7 @@ LightGBM & $82,5\pm9,8$ & $87,9\pm6,2$ & $62,5\pm15,3$\\
 \smallskip
 \parbox{\columnwidth}{\footnotesize
 CV : moyenne $\pm$ écart-type des cinq plis externes.
-Test réservé : 36 participants binaire regroupé.
-Quatre classes : aucun modèle n'a été évalué sur le test réservé dans cette présentation.}
+Test réservé : 36 participants binaire regroupé.}
 \end{center}
 
 \newpage
@@ -142,15 +139,15 @@ XGBoost & $87,0\pm6,7$ & $67,5$ & $86,8\pm6,1$\\
 LightGBM & $85,5\pm7,5$ & $73,8$ & $87,7\pm3,8$\\
 \bottomrule
 \end{tabular}
+\parbox{\columnwidth}{\footnotesize
+Quatre classes : aucun modèle n'a été évalué sur le test réservé dans ce rapport.}
 \end{center}
 
 Le tableau~\ref{tab:pooled} reporte aussi les scores binaires obtenus sur le test
 réservé commun de 36 participants.
 XGBoost atteint 67,5~\% d'exactitude équilibrée, tandis que le SVM au noyau réglé
 obtient le meilleur score de 76,3~\%.
-La présentation rapporte aussi 81,5~\% pour un SVM multiclasse avec filtrage.
-Ce dernier score résume trois ajustements sur les mêmes sujets de test ;
-il ne s'agit pas de 108 participants indépendants.
+Un SVM multiclasse avec filtrage de site (z-score sur les témoins d'entrainement) atteint aussi 81,5~\%. Ce dernier score résume trois ajustements sur les mêmes sujets de test ; il ne s'agit pas de 108 participants indépendants.
 
 Pour chaque trouble, les meilleurs modèles \emph{observés sur le test} atteignent
 93,9~\% pour la dépression (SVM ; 11 sujets), 81,9~\% pour la schizophrénie
@@ -229,7 +226,7 @@ parmi les principales familles.
 \label{fig:shap-multiclasse}
 \end{figure}
 
-Pour valider la validité des classifieurs multi classe, et évaluer leur sensibilité aux différences de site, une expérience distincte cherche à prédire la base d'origine des 65 témoins de la
+Pour confirmer la validité des classifieurs multi classe, et évaluer leur sensibilité aux différences de site, une expérience distincte cherche à prédire la base d'origine des 65 témoins de la
 partition train (22 contrôles du site de dépression, 31 contrôles du site de schizophrénie, 12 contrôles du site d'anxiété).
 Cela provient de la nécessité de rigueur scientifique pour vérifier que les modèles ne se basent pas sur des différences de site plutôt que sur des caractéristiques diagnostiques.
 Avec toutes les caractéristiques, la régression logistique et la forêt aléatoire
@@ -280,7 +277,7 @@ d'acquisition sont donc partiellement confondus.
 L'identification de la base chez les témoins confirme la présence d'information
 associée aux jeux de données ; elle ne permet pas de quantifier directement son
 influence sur les autres modèles.
-Les différences démographiques, biologiques et techniques peuvent toutes contribuer, pas seulement le sites d'acquisition.
+Les différences démographiques, biologiques et techniques peuvent toutes contribuer, pas seulement les sites d'acquisition.
 
 La normalisation par base suppose que la base soit connue et que des témoins
 d'entraînement correspondants soient disponibles.
@@ -302,7 +299,7 @@ Les représentations d'entropie, de complexité et de puissance EEG produisent d
 résultats encourageants dans ces données, mais leur interprétation reste contrainte
 par les faibles effectifs ainsi que la diversité des sites et des populations.
 Une validation sur des sites indépendants et une collecte multicohorte équilibrée
-permet de recréer aussi les conditions diagnostiques réelles.
+permettrait de recréer aussi les conditions diagnostiques réelles.
 
 \begin{thebibliography}{9}
 \small
